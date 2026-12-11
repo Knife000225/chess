@@ -5,14 +5,14 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const CATS=["bullet","blitz","rapid","classical"];
 const catOf=k=>{const p=String(k||"600+0").split("+"),e=(+p[0]||600)+40*(+p[1]||0);return e<180?"bullet":e<600?"blitz":e<1800?"rapid":"classical"};
 const pub=u=>({id:u.id,name:u.name,ava:u.ava,img:u.img,country:u.country,bio:u.bio,created:u.created,ratings:{bullet:u.r_bullet,blitz:u.r_blitz,rapid:u.r_rapid,classical:u.r_classical}});
-const V=[0,100,320,330,500,900,0];
+const VAL=[0,100,320,330,500,900,0];
 const KM=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],DG=[[-1,-1],[-1,1],[1,-1],[1,1]],OR=[[-1,0],[1,0],[0,-1],[0,1]],A8=DG.concat(OR);
 const ST=[12,10,11,13,14,11,10,12,9,9,9,9,9,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,3,2,4];
 const pt=p=>p>8?p-8:p,pc=p=>p>8?"b":(p>0?"w":null),sn=i=>"abcdefgh"[i&7]+(8-(i>>3));
 const np=()=>({b:new Int8Array(ST),turn:"w",cas:{wK:1,wQ:1,bK:1,bQ:1},ep:-1,half:0,full:1});
 function att(b,q,by){const r=q>>3,c=q&7,W=by==="w",pv=W?1:9,pd=W?1:-1;
 if(c>0){const z=q+pd*8-1;if(z>=0&&z<64&&b[z]===pv)return 1}
-if(c<7){const z=q+pd*8+1;if(z>=0&&z<64&&b[z]===pv)return 1}
+if(c<7){const z=q+pd*8+1;if(z>=0&&q+pd*8+1<64&&b[z]===pv)return 1}
 const kv=W?2:10;for(let i=0;i<8;i++){const nr=r+KM[i][0],nc=c+KM[i][1];if(nr>=0&&nr<8&&nc>=0&&nc<8&&b[(nr<<3)+nc]===kv)return 1}
 const kg=W?6:14;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const nr=r+dr,nc=c+dc;if(nr>=0&&nr<8&&nc>=0&&nc<8&&b[(nr<<3)+nc]===kg)return 1}
 const rv=W?4:12,bv=W?3:11,qv=W?5:13;
@@ -22,7 +22,8 @@ function kfind(b,c){const k=c==="w"?6:14;for(let i=0;i<64;i++)if(b[i]===k)return
 function inC(p,c){const k=kfind(p.b,c);return k<0?1:att(p.b,k,c==="w"?"b":"w")}
 function gen(p){const b=p.b,W=p.turn==="w",dir=W?-8:8,sr=W?6:1,pr=W?0:7,M=[],PS=[5,4,3,2];
 for(let i=0;i<64;i++){const q=b[i];if(!q||pc(q)!==p.turn)continue;const T=pt(q),r=i>>3,c=i&7;
-if(T===1){const f=i+dir;if(f>=0&&f<64&&!b[f]){if((f>>3)===pr){for(const z of PS)M.push({from:i,to:f,piece:q,promotion:z})}else{M.push({from:i,to:f,piece:q});if(r===sr){const d2=i+2*dir;if(!b[d2])M.push({from:i,to:d2,piece:q,dbl:1})}}}
+if(T===1){const f=i+dir;
+if(f>=0&&f<64&&!b[f]){if((f>>3)===pr){for(const z of PS)M.push({from:i,to:f,piece:q,promotion:z})}else{M.push({from:i,to:f,piece:q});if(r===sr){const d2=i+2*dir;if(d2>=0&&d2<64&&!b[d2])M.push({from:i,to:d2,piece:q,dbl:1})}}}
 for(const dx of[-1,1]){const u=i+dir+dx;if(u<0||u>63||c+dx<0||c+dx>7)continue;const t=b[u];
 if(t&&pc(t)!==p.turn&&pt(t)!==6){if((u>>3)===pr){for(const z of PS)M.push({from:i,to:u,piece:q,captured:t,promotion:z})}else M.push({from:i,to:u,piece:q,captured:t})}
 else if(p.ep>=0&&u===p.ep)M.push({from:i,to:u,piece:q,captured:b[u-dir],isEp:1})}}
@@ -32,7 +33,9 @@ if(W&&i===60){if(p.cas.wK&&!b[61]&&!b[62]&&b[63]===4&&!att(b,60,"b")&&!att(b,61,
 if(p.cas.wQ&&!b[59]&&!b[58]&&!b[57]&&b[56]===4&&!att(b,60,"b")&&!att(b,59,"b")&&!att(b,58,"b"))M.push({from:60,to:58,piece:q,ck:"Q"})}
 if(!W&&i===4){if(p.cas.bK&&!b[5]&&!b[6]&&b[7]===12&&!att(b,4,"w")&&!att(b,5,"w")&&!att(b,6,"w"))M.push({from:4,to:6,piece:q,ck:"K"});
 if(p.cas.bQ&&!b[3]&&!b[2]&&!b[1]&&b[0]===12&&!att(b,4,"w")&&!att(b,3,"w")&&!att(b,2,"w"))M.push({from:4,to:2,piece:q,ck:"Q"})}}
-else{const ds=T===3?DG:T===4?OR:A8;for(const d of ds){let rr=r+d[0],cc=c+d[1];while(rr>=0&&rr<8&&cc>=0&&cc<8){const u=(rr<<3)+cc,t=b[u];if(!t)M.push({from:i,to:u,piece:q});else{if(pc(t)!==p.turn&&pt(t)!==6)M.push({from:i,to:u,piece:q,captured:t});break}rr+=d[0];cc+=d[1]}}}}
+else{const ds=T===3?DG:T===4?OR:A8;
+for(const d of ds){let rr=r+d[0],cc=c+d[1];while(rr>=0&&rr<8&&cc>=0&&cc<8){const u=(rr<<3)+cc,t=b[u];
+if(!t)M.push({from:i,to:u,piece:q});else{if(pc(t)!==p.turn&&pt(t)!==6)M.push({from:i,to:u,piece:q,captured:t});break}rr+=d[0];cc+=d[1]}}}}
 return M}
 function doM(p,m){const b=p.b,u={cap:m.captured||0,wK:p.cas.wK,wQ:p.cas.wQ,bK:p.cas.bK,bQ:p.cas.bQ,ep:p.ep,half:p.half,full:p.full,cs:-1,cp:0};
 const piece=b[m.from],W=pc(piece)==="w";
@@ -88,8 +91,8 @@ const pair=new WebSocketPair();this.st.acceptWebSocket(pair[1]);
 pair[1].serializeAttachment({uid:u.id,tab:url.searchParams.get("tab")||rid(6)});
 return new Response(null,{status:101,webSocket:pair[0]})}
 async webSocketMessage(ws,msg){let d;try{d=JSON.parse(msg)}catch(e){return}
-const a=ws.deserializeAttachment()||{};let q=await this.q();
-const now=Date.now();q=q.filter(x=>now-x.ts<30000&&x.tab!==a.tab);
+const a=ws.deserializeAttachment()||{};let q=await this.q();const now=Date.now();
+q=q.filter(x=>now-x.ts<30000&&x.tab!==a.tab);
 if(d.t==="leave"){await this.put(q);this.bcast({t:"queue",n:q.length});return}
 if(d.t!=="seek"){await this.put(q);return}
 const u=await this.env.DB.prepare("SELECT * FROM users WHERE id=?").bind(a.uid).first();if(!u)return;
@@ -99,14 +102,14 @@ let opp=null;
 for(const x of q){if(x.tck!==me.tck||x.rated!==me.rated)continue;if(Math.abs(x.rating-me.rating)>Math.min(x.win,me.win))continue;opp=x;break}
 if(!opp){q.push(me);await this.put(q);this.bcast({t:"queue",n:q.length});return}
 q=q.filter(x=>x.tab!==opp.tab);await this.put(q);
-const room="r"+rid(10),hc=Math.random()<.5?"w":"b";
-const seed={room,tck:me.tck,rated:me.rated,players:{},moves:[],over:null,started:false,tick:0};
+const room="r"+rid(10),hc=Math.random()<.5?"w":"b",oc=hc==="w"?"b":"w";
+const seed={room,tck:me.tck,rated:me.rated,players:{},moves:[],sans:[],over:null,started:false,tick:0,clock:null,inc:0,left:{}};
 seed.players[hc]={uid:me.uid,name:me.name,ava:me.ava,img:me.img,rating:me.rating};
-seed.players[hc==="w"?"b":"w"]={uid:opp.uid,name:opp.name,ava:opp.ava,img:opp.img,rating:opp.rating};
-await this.env.ROOM.get(this.env.ROOM.idFromName(room)).fetch("https://i/init",{method:"POST",body:JSON.stringify(seed)});
+seed.players[oc]={uid:opp.uid,name:opp.name,ava:opp.ava,img:opp.img,rating:opp.rating};
+try{await this.env.ROOM.get(this.env.ROOM.idFromName(room)).fetch("https://seed/init",{method:"POST",body:JSON.stringify(seed)})}catch(e){}
 for(const ws of this.st.getWebSockets()){const at=ws.deserializeAttachment()||{};
-if(at.tab===me.tab)this.send(ws,{t:"match",room,color:hc,opp:seed.players[hc==="w"?"b":"w"],tck:me.tck,rated:me.rated});
-if(at.tab===opp.tab)this.send(ws,{t:"match",room,color:hc==="w"?"b":"w",opp:seed.players[hc],tck:me.tck,rated:me.rated})}
+if(at.tab===me.tab)this.send(ws,{t:"match",room,color:hc,opp:seed.players[oc],tck:me.tck,rated:me.rated});
+if(at.tab===opp.tab)this.send(ws,{t:"match",room,color:oc,opp:seed.players[hc],tck:me.tck,rated:me.rated})}
 this.bcast({t:"queue",n:q.length})}
 async webSocketClose(ws){const a=ws.deserializeAttachment()||{};const q=(await this.q()).filter(x=>x.tab!==a.tab);await this.put(q);this.bcast({t:"queue",n:q.length})}
 async webSocketError(ws){await this.webSocketClose(ws)}}
@@ -117,45 +120,61 @@ async g(){return await this.st.storage.get("g")}
 async put(g){await this.st.storage.put("g",g)}
 send(ws,o){try{ws.send(JSON.stringify(o))}catch(e){}}
 bcast(o){for(const ws of this.st.getWebSockets())this.send(ws,o)}
+view(g){return{tck:g.tck,rated:g.rated,players:g.players,moves:g.moves,sans:g.sans||[],clock:g.clock,turn:g.turn||"w",over:g.over,started:g.started,tick:g.tick,inc:g.inc||0}}
 async fetch(req){const url=new URL(req.url);
-if(req.method==="POST"&&url.pathname==="/init"){const seed=await req.json();await this.put(seed);return J({ok:1})}
+if(req.method==="POST"&&url.pathname==="/init"){await this.put(await req.json());return J({ok:1})}
 if(req.headers.get("Upgrade")!=="websocket")return J({ok:1,svc:"room"});
 const u=await auth(this.env,url.searchParams.get("token"));if(!u)return new Response("auth",{status:401});
 const g=await this.g();if(!g)return new Response("nogame",{status:404});
-let color=null;if(g.players.w&&g.players.w.uid===u.id)color="w";else if(g.players.b&&g.players.b.uid===u.id)color="b";
+let color=null;
+if(g.players.w&&g.players.w.uid===u.id)color="w";else if(g.players.b&&g.players.b.uid===u.id)color="b";
 if(!color)return new Response("full",{status:403});
 const pair=new WebSocketPair();this.st.acceptWebSocket(pair[1]);pair[1].serializeAttachment({uid:u.id,color});
-g.present=g.present||{};g.present[color]=Date.now();
-if(!g.started&&this.st.getWebSockets().length>=2){g.started=true;g.tick=Date.now();const tc=g.tck.split("+");g.clock={w:(+tc[0]||600)*1000,b:(+tc[0]||600)*1000};g.inc=(+tc[1]||0)*1000;await this.put(g);await this.arm(g);this.bcast({t:"start",g:this.view(g)})}
-else{await this.put(g);this.send(pair[1],{t:"state",g:this.view(g)})}
+g.left=g.left||{};delete g.left[color];
+const tc=g.tck.split("+");
+if(!g.clock)g.clock={w:(+tc[0]||600)*1000,b:(+tc[0]||600)*1000};
+g.inc=(+tc[1]||0)*1000;
+const live=this.st.getWebSockets().length;
+if(!g.started&&live>=2){g.started=true;g.tick=Date.now();await this.put(g);await this.arm(g);this.bcast({t:"start",g:this.view(g)})}
+else{await this.put(g);this.send(pair[1],{t:"state",g:this.view(g)});if(g.started)await this.arm(g)}
 return new Response(null,{status:101,webSocket:pair[0]})}
-view(g){return{tck:g.tck,rated:g.rated,players:g.players,moves:g.moves,sans:g.sans||[],clock:g.clock||null,turn:g.turn||"w",over:g.over,started:g.started,tick:g.tick,inc:g.inc||0}}
-async arm(g){if(g.started&&!g.over&&g.clock)await this.st.storage.setAlarm(g.tick+g.clock[g.turn]+400)}
-async settle(g){if(!g.started||g.over||!g.clock)return;const el=Date.now()-g.tick;
-if(g.clock[g.turn]-el<=0){g.clock[g.turn]=0;await this.finish(g,{res:g.turn==="w"?"b":"w",why:"flag"})}}
+async arm(g){try{await this.st.storage.deleteAlarm()}catch(e){}
+if(g.over)return;
+const times=[];
+if(g.started&&g.clock)times.push(g.tick+g.clock[g.turn||"w"]+500);
+for(const c in (g.left||{}))times.push(g.left[c]+60000);
+if(times.length)await this.st.storage.setAlarm(Math.min.apply(null,times))}
+async settle(g){
+if(g.over)return;
+const now=Date.now();
+for(const c in (g.left||{})){if(now-g.left[c]>=60000){await this.finish(g,{res:c==="w"?"b":"w",why:"leave"});return}}
+if(!g.started||!g.clock)return;
+if(g.clock[g.turn]-(now-g.tick)<=0){g.clock[g.turn]=0;await this.finish(g,{res:g.turn==="w"?"b":"w",why:"flag"})}}
 async webSocketMessage(ws,msg){let d;try{d=JSON.parse(msg)}catch(e){return}
 const g=await this.g();if(!g)return;const a=ws.deserializeAttachment()||{};
-await this.settle(g);if(g.over){this.send(ws,{t:"state",g:this.view(g)});return}
-if(d.t==="ping"){this.send(ws,{t:"state",g:this.view(g)});return}
+await this.settle(g);
+if(g.over){this.send(ws,{t:"state",g:this.view(g)});return}
+if(d.t==="ping"||d.t==="bye"){this.send(ws,{t:"state",g:this.view(g)});return}
 if(d.t==="resign"){await this.finish(g,{res:a.color==="w"?"b":"w",why:"resign"});return}
 if(d.t==="draw?"){g.draw=a.color;await this.put(g);this.bcast({t:"draw?",from:a.color});return}
 if(d.t==="draw-"&&g.draw&&g.draw!==a.color){g.draw=null;await this.put(g);this.bcast({t:"draw-"});return}
 if(d.t==="draw+"&&g.draw&&g.draw!==a.color){await this.finish(g,{res:"draw",why:"agree"});return}
 if(d.t!=="move"||!g.started||g.turn!==a.color)return;
-const {p}=replay(g.moves);const L=legal(p);const m=L.find(x=>uci(x)===d.u);
+const rp=replay(g.moves),p=rp.p,L=legal(p),m=L.find(x=>uci(x)===d.u);
 if(!m){this.send(ws,{t:"illegal"});return}
-const s=san(p,m);const mover=g.turn;
+const s=san(p,m),mover=g.turn;
 g.clock[mover]=Math.max(0,g.clock[mover]-(Date.now()-g.tick))+g.inc;g.tick=Date.now();
 doM(p,m);g.moves.push(d.u);g.sans=(g.sans||[]).concat(s);g.turn=p.turn;g.draw=null;
-const rep=[pkey(np())];const q=np();for(const u of g.moves){const mm=legal(q).find(x=>uci(x)===u);if(mm){doM(q,mm);rep.push(pkey(q))}}
+rp.rep.push(pkey(p));
 const nl=legal(p);let st=null;
 if(!nl.length)st=inC(p,p.turn)?{res:p.turn==="w"?"b":"w",why:"mate"}:{res:"draw",why:"stale"};
 else if(p.half>=100)st={res:"draw",why:"50"};
-else if(rep.filter(x=>x===pkey(p)).length>=3)st={res:"draw",why:"rep"};
+else if(rp.rep.filter(x=>x===pkey(p)).length>=3)st={res:"draw",why:"rep"};
 else if(insuf(p.b))st={res:"draw",why:"mat"};
 await this.put(g);
-if(st){await this.finish(g,st)}else{await this.arm(g);this.bcast({t:"move",u:d.u,san:s,clock:g.clock,turn:g.turn,tick:g.tick})}}
-async alarm(){const g=await this.g();if(!g)return;await this.settle(g);await this.put(g)}
+if(st)await this.finish(g,st);
+else{await this.arm(g);this.bcast({t:"move",u:d.u,san:s,clock:g.clock,turn:g.turn,tick:g.tick})}}
+async alarm(){const g=await this.g();if(!g)return;await this.settle(g);await this.put(g);await this.arm(g)}
 async finish(g,st){if(g.over)return;g.over=st;g.tick=Date.now();await this.put(g);
 try{await this.st.storage.deleteAlarm()}catch(e){}
 this.bcast({t:"over",over:st,g:this.view(g)});
@@ -163,22 +182,24 @@ try{await this.save(g,st)}catch(e){}}
 async save(g,st){const W=g.players.w,B=g.players.b;if(!W||!B)return;
 const cat=catOf(g.tck),moves=JSON.stringify(g.sans||[]),now=Date.now();
 const wr=st.res==="draw"?"draw":st.res==="w"?"win":"loss",br=st.res==="draw"?"draw":st.res==="b"?"win":"loss";
-const dw=await this.delta(W.uid,cat,wr,B.rating),db=await this.delta(B.uid,cat,br,W.rating);
+const dw=await this.delta(g,W.uid,cat,wr,B.rating),db=await this.delta(g,B.uid,cat,br,W.rating);
 await this.env.DB.batch([
 this.env.DB.prepare("INSERT OR IGNORE INTO games (id,user_id,opp,res,why,moves,tck,cat,acc,opening,note,rated,date) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(g.room+"w",W.uid,B.name,wr,st.why,moves,g.tck,cat,null,"","",g.rated?1:0,now),
 this.env.DB.prepare("INSERT OR IGNORE INTO games (id,user_id,opp,res,why,moves,tck,cat,acc,opening,note,rated,date) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(g.room+"b",B.uid,W.name,br,st.why,moves,g.tck,cat,null,"","",g.rated?1:0,now),
 this.env.DB.prepare("UPDATE users SET r_"+cat+"=? WHERE id=?").bind(dw,W.uid),
 this.env.DB.prepare("UPDATE users SET r_"+cat+"=? WHERE id=?").bind(db,B.uid)])}
-async delta(uid,cat,res,oppR){const u=await this.env.DB.prepare("SELECT * FROM users WHERE id=?").bind(uid).first();
-if(!u)return 300;const cur=u["r_"+cat]||300;if(!this.g_rated||res==="draw"){}
-const g=await this.g();if(!g.rated||res==="draw")return cur;
+async delta(g,uid,cat,res,oppR){
+const u=await this.env.DB.prepare("SELECT * FROM users WHERE id=?").bind(uid).first();if(!u)return 300;
+const cur=u["r_"+cat]||300;
+if(!g.rated||res==="draw")return cur;
 const c=await this.env.DB.prepare("SELECT COUNT(*) AS n FROM games WHERE user_id=? AND rated=1").bind(uid).first();
 const big=((c&&c.n)||0)<7,diff=Math.abs(cur-(oppR||300)),step=big?(diff>=100?20:16):(diff>=100?10:8);
 return cl(cur+(res==="win"?step:-step),100,3500)}
-async webSocketClose(ws){const g=await this.g();if(!g||g.over||!g.started)return;
-const a=ws.deserializeAttachment()||{};g.left=g.left||{};g.left[a.color]=Date.now();await this.put(g);
-this.bcast({t:"away",color:a.color});
-await this.st.storage.setAlarm(Date.now()+60000)}
+async webSocketClose(ws){const g=await this.g();if(!g||g.over)return;
+const a=ws.deserializeAttachment()||{};
+if(!g.started)return;
+g.left=g.left||{};g.left[a.color]=Date.now();await this.put(g);
+this.bcast({t:"away",color:a.color});await this.arm(g)}
 async webSocketError(ws){await this.webSocketClose(ws)}}
 
 export async function onRequest(ctx){
@@ -203,18 +224,20 @@ if(await env.DB.prepare("SELECT id FROM users WHERE name_lc=?").bind(lc).first()
 const id="u"+rid(14),salt=rid(16),hash=await sha(salt+":"+pass);
 await env.DB.prepare("INSERT INTO users (id,name,name_lc,salt,hash,ava,img,country,bio,created) VALUES (?,?,?,?,?,?,?,?,?,?)")
 .bind(id,name,lc,salt,hash,String(body.ava||"♞").slice(0,8),typeof body.img==="string"&&body.img.length<300000?body.img:null,String(body.country||"").slice(0,40),String(body.bio||"").slice(0,80),Date.now()).run();
-const token=rid(40);await env.DB.prepare("INSERT INTO sessions (token,user_id,created) VALUES (?,?,?)").bind(token,id,Date.now()).run();
+const token=rid(40);
+await env.DB.prepare("INSERT INTO sessions (token,user_id,created) VALUES (?,?,?)").bind(token,id,Date.now()).run();
 return J({token,user:pub(await env.DB.prepare("SELECT * FROM users WHERE id=?").bind(id).first())})}
 if(route==="login"&&M==="POST"){
 const u=await env.DB.prepare("SELECT * FROM users WHERE name_lc=?").bind(String(body.name||"").trim().toLowerCase()).first();
 if(!u||await sha(u.salt+":"+String(body.pass||""))!==u.hash)return J({error:"bad"},401);
-const token=rid(40);await env.DB.prepare("INSERT INTO sessions (token,user_id,created) VALUES (?,?,?)").bind(token,u.id,Date.now()).run();
+const token=rid(40);
+await env.DB.prepare("INSERT INTO sessions (token,user_id,created) VALUES (?,?,?)").bind(token,u.id,Date.now()).run();
 return J({token,user:pub(u)})}
 if(route==="leaders"&&M==="GET"){
 const cat=CATS.includes(url.searchParams.get("cat"))?url.searchParams.get("cat"):"blitz";
 const r=await env.DB.prepare("SELECT id,name,ava,img,r_"+cat+" AS rating,(SELECT COUNT(*) FROM games g WHERE g.user_id=u.id AND g.rated=1) AS games,(SELECT COUNT(*) FROM games g WHERE g.user_id=u.id AND g.rated=1 AND g.res='win') AS wins FROM users u ORDER BY rating DESC,wins DESC LIMIT 100").all();
 return J({cat,list:r.results||[]})}
-if(route==="logout"&&M==="POST"){const h=request.headers.get("authorization")||"";const tk=h.startsWith("Bearer ")?h.slice(7):"";
+if(route==="logout"&&M==="POST"){const h=request.headers.get("authorization")||"",tk=h.startsWith("Bearer ")?h.slice(7):"";
 if(tk)await env.DB.prepare("DELETE FROM sessions WHERE token=?").bind(tk).run();return J({ok:1})}
 const tk=(request.headers.get("authorization")||"").replace(/^Bearer /,"")||url.searchParams.get("token")||"";
 const u=await auth(env,tk);if(!u)return J({error:"auth"},401);
@@ -229,12 +252,14 @@ if(typeof body.ava==="string")p.ava=body.ava.slice(0,8);
 if(body.img===null)p.img=null;else if(typeof body.img==="string"&&body.img.length<300000)p.img=body.img;
 if(typeof body.country==="string")p.country=body.country.slice(0,40);
 if(typeof body.bio==="string")p.bio=body.bio.slice(0,80);
-const ks=Object.keys(p);if(ks.length)await env.DB.prepare("UPDATE users SET "+ks.map(k=>k+"=?").join(",")+" WHERE id=?").bind(...ks.map(k=>p[k]),u.id).run();
+const ks=Object.keys(p);
+if(ks.length)await env.DB.prepare("UPDATE users SET "+ks.map(k=>k+"=?").join(",")+" WHERE id=?").bind(...ks.map(k=>p[k]),u.id).run();
 return J({user:pub(await env.DB.prepare("SELECT * FROM users WHERE id=?").bind(u.id).first())})}
 if(route==="password"&&M==="POST"){
 if(await sha(u.salt+":"+String(body.old||""))!==u.hash)return J({error:"bad"},401);
 const np2=String(body.next||"");if(np2.length<4)return J({error:"pass"},400);
-const salt=rid(16);await env.DB.prepare("UPDATE users SET salt=?,hash=? WHERE id=?").bind(salt,await sha(salt+":"+np2),u.id).run();
+const salt=rid(16);
+await env.DB.prepare("UPDATE users SET salt=?,hash=? WHERE id=?").bind(salt,await sha(salt+":"+np2),u.id).run();
 await env.DB.prepare("DELETE FROM sessions WHERE user_id=?").bind(u.id).run();return J({ok:1})}
 if(route==="note"&&M==="POST"){await env.DB.prepare("UPDATE games SET note=? WHERE id=? AND user_id=?").bind(String(body.note||"").slice(0,500),String(body.id||""),u.id).run();return J({ok:1})}
 if(route==="game"&&M==="DELETE"){await env.DB.prepare("DELETE FROM games WHERE id=? AND user_id=?").bind(String(url.searchParams.get("id")||""),u.id).run();return J({ok:1})}
