@@ -323,3 +323,4 @@ probeVortex().then(function(ok){if(ok)say("Vortex 1500 (C++/WASM) загруже
 window.addEventListener("beforeunload",function(){if(seeking)stopSeek();if(room)rsend({t:"bye"})});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
+ // redeploy
