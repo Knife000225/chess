@@ -6,6 +6,10 @@ var MAT=[0,1,3,3,5,9,0];
 var live=false,ws=null,room=null,myColor="w",oppMeta=null,curTck="600+0",curRated=1;
 var seeking=false,seekT0=0,seekTimer=null,tickInt=null,srvClock=null,srvTick=0,srvInc=0,netOverData=null;
 var M={tck:"600+0",win:"100",rated:1};
+function sq(i){return "abcdefgh"[i&7]+(8-(i>>3))}
+function uci(m){return sq(m.from)+sq(m.to)+(m.promotion?"pnbrqk"[m.promotion-1]:"")}
+function pt(p){return p>8?p-8:p}
+function pc(p){return p>8?"b":(p>0?"w":null)}
 try{var sm=localStorage.getItem("vo.mm");if(sm)Object.assign(M,JSON.parse(sm))}catch(e){}
 var VX={mod:null,ok:false,engine:"vort"};
 try{var se=localStorage.getItem("vo.engine");if(se)VX.engine=se}catch(e){}
@@ -64,7 +68,7 @@ if(!isNet())return;
 pauseUser=false;pauseNav=false;
 var v=document.getElementById("pauseVeil");if(v)v.classList.remove("on");
 if(!srvClock||over)return;
-var el=Date.now()-srvTick,tn=turnNow();
+var el=Date.now()-srvTick,tn=P.turn;
 var w=tn==="w"?srvClock.w-el:srvClock.w,b=tn==="b"?srvClock.b-el:srvClock.b;
 clock={w:Math.max(0,Math.ceil(w/1000)),b:Math.max(0,Math.ceil(b/1000))};
 try{renderClocks()}catch(e){}},250)}
@@ -73,9 +77,9 @@ try{stopClock()}catch(e){}clearTimeout(botTimer);botBusy=false;
 over=null;sel=null;arrow=null;pendingPromo=null;drawPending=false;netOverData=null;
 pauseUser=false;pauseNav=false;started=true;epoch++;
 P=newPos();HIST=[];cur=-1;REP=[C.key(P)];
-var mv=g.moves||[],sn=g.sans||[];
+var mv=g.moves||[],sans=g.sans||[];
 for(var i=0;i<mv.length;i++){var m=legal(P).find(function(x){return uci(x)===mv[i]});if(!m)break;
-HIST.push({move:m,san:sn[i]||toSAN(P,m),uci:mv[i],badge:null,cpl:null});doMove(P,m);cur++;REP.push(C.key(P))}
+HIST.push({move:m,san:sans[i]||"",uci:mv[i],badge:null,cpl:null});doMove(P,m);cur++;REP.push(C.key(P))}
 refreshLegal();G.mode="net";G.side=myColor;G.savedId=null;
 flipped=myColor==="b";lastEval=0;S.tc=parseInt(curTck,10)||600;
 srvClock=g.clock||{w:S.tc*1000,b:S.tc*1000};srvTick=g.tick||Date.now();srvInc=g.inc||0;
@@ -323,4 +327,3 @@ probeVortex().then(function(ok){if(ok)say("Vortex 1500 (C++/WASM) загруже
 window.addEventListener("beforeunload",function(){if(seeking)stopSeek();if(room)rsend({t:"bye"})});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
- // redeploy
