@@ -1,0 +1,17 @@
+name = "vochess"
+pages_build_output_dir = "./"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vochess"
+database_id = "0348f0cf-2073-4dd8-ab27-6885a73affdc"
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+script_name = "vochess-do"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "GameRoom"
+script_name = "vochess-do"
