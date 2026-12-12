@@ -204,7 +204,6 @@ try{I18N.ru.lead="Лидеры";I18N.en.lead="Leaders";I18N.es.lead="Líderes";I
 var sec=document.createElement("section");sec.className="screen";sec.id="s-leaders";
 sec.innerHTML='<div class="wrap"><div class="panel"><div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-globe"/></svg><h2>Таблица лидеров</h2><span class="grow"></span><span class="n" id="ldN">0</span></div><div class="pb">'+
 '<div class="seg" id="ldCat" style="margin-bottom:10px"><button data-c="bullet">Пуля</button><button data-c="blitz" class="on">Блиц</button><button data-c="rapid">Рапид</button><button data-c="classical">Классика</button></div>'+
-'<div class="note ok" style="margin-bottom:10px">Общий рейтинг с сервера — одинаковый на всех устройствах.</div>'+
 '<div class="tblwrap"><table class="tbl" style="min-width:440px"><thead><tr><th style="width:36px">#</th><th>Игрок</th><th>Рейтинг</th><th>Партий</th><th>Побед</th></tr></thead><tbody id="ldRows"></tbody></table></div>'+
 '<div class="empty" id="ldEmpty" style="display:none">Пока никого.</div></div></div></div>';
 document.querySelector("main").appendChild(sec);
@@ -280,7 +279,10 @@ return _calc(p,opts,info)};
 document.addEventListener("click",function(e){
 var b=e.target.closest("[data-act]");if(!b)return;
 var a=b.dataset.act;
-if(a==="findGame"){e.stopPropagation();e.preventDefault();if(live)startSeek();else say("Сервер недоступен","bad");return}
+if(a==="playMenu"){e.stopPropagation();e.preventDefault();showPlayMenu();return}
+if(a==="playBot"){e.stopPropagation();e.preventDefault();closePlayMenu();go("bot");return}
+if(a==="playNet"){e.stopPropagation();e.preventDefault();closePlayMenu();if(live){go("online");startSeek()}else say("Сервер недоступен","bad");return}
+if(a==="findGame"){e.stopPropagation();e.preventDefault();if(live){go("online");startSeek()}else say("Сервер недоступен","bad");return}
 if(a==="hint"){e.stopPropagation();e.preventDefault();return}
 if(a==="resign"){
 e.stopPropagation();e.preventDefault();
@@ -303,6 +305,19 @@ if(k==="h"){e.stopPropagation();e.preventDefault();return}
 if(k==="escape"&&seeking){stopSeek();return}
 if(isNet()&&(k==="p"||k==="u"||k==="z"||k==="arrowleft"||k==="arrowright"||k==="home"||k==="end")){e.stopPropagation();e.preventDefault()}
 },true);
+function showPlayMenu(){
+var ex=document.getElementById("playMenu");if(ex){ex.remove();return}
+var el=document.createElement("div");el.id="playMenu";
+el.style.cssText="position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(4px)";
+el.innerHTML='<div style="background:var(--bg2);border-radius:12px;padding:24px;max-width:320px;width:90%;text-align:center">'+
+'<h2 style="margin:0 0 16px;font-size:20px">Играть</h2>'+
+'<button class="btn pri w" data-act="playBot" style="margin-bottom:10px;padding:14px;font-size:16px">🤖 С ботом</button>'+
+'<button class="btn w" data-act="playNet" style="padding:14px;font-size:16px">🌐 По сети</button>'+
+'<button class="btn" style="margin-top:12px;padding:8px 16px" onclick="document.getElementById(\'playMenu\').remove()">Отмена</button></div>';
+document.body.appendChild(el);
+el.querySelector('[data-act="playBot"]').onclick=function(){closePlayMenu();go("bot")};
+el.querySelector('[data-act="playNet"]').onclick=function(){closePlayMenu();if(live){go("online");startSeek()}else say("Сервер недоступен","bad")}}
+function closePlayMenu(){var el=document.getElementById("playMenu");if(el)el.remove()}
 function probeVortex(){
 return new Promise(function(res){
 var s=document.createElement("script");s.src="vortex.js";s.async=true;
