@@ -18,8 +18,7 @@
 --sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--void);color:var(--text);font:calc(15px*var(--fs))/1.5 var(--sans);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:none}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:none}
 .bg,.bgg,.bgn{position:fixed;inset:0;pointer-events:none}
 .bg{z-index:-3;background:radial-gradient(120% 90% at 6% -12%,color-mix(in srgb,var(--a1) 14%,var(--pitch)) 0,transparent 55%),radial-gradient(90% 80% at 102% -4%,color-mix(in srgb,var(--a2) 12%,var(--pitch)) 0,transparent 52%),linear-gradient(180deg,var(--pitch),var(--void) 60%)}
 .bg::after{content:"";position:absolute;inset:-22%;filter:blur(48px);opacity:.5;background:radial-gradient(36% 30% at 18% 28%,color-mix(in srgb,var(--a1) 30%,transparent) 0,transparent 70%),radial-gradient(32% 26% at 80% 20%,color-mix(in srgb,var(--a2) 24%,transparent) 0,transparent 70%),radial-gradient(40% 34% at 58% 84%,color-mix(in srgb,var(--a3) 16%,transparent) 0,transparent 70%);animation:drift 36s ease-in-out infinite alternate}
@@ -29,16 +28,14 @@ button{cursor:pointer;background:none;border:none}
 [data-motion="0"] *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 *{scrollbar-width:thin;scrollbar-color:var(--line2) var(--pitch)}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:var(--pitch)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--pitch)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--a1),var(--line2));border:2px solid var(--pitch);border-radius:8px}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--a2),var(--a1))}
 header.top{position:fixed;inset:0 0 auto;height:var(--head);z-index:90;display:flex;align-items:center;gap:9px;padding:0 12px;background:color-mix(in srgb,var(--pitch) 93%,transparent);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line)}
 .mark{width:33px;height:33px;flex:none;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,var(--a1),color-mix(in srgb,var(--a1) 40%,var(--pitch)));box-shadow:0 0 calc(20px*var(--glow)) color-mix(in srgb,var(--a1) 55%,transparent)}
 .mark svg{width:22px;height:22px}
 .brand{display:flex;flex-direction:column;line-height:1.05;flex:none}
-.brand b{font-size:calc(15px*var(--fs));font-weight:800;letter-spacing:.05em}
-.brand b i{color:var(--a1);font-style:normal}
+.brand b{font-size:calc(15px*var(--fs));font-weight:800;letter-spacing:.05em}.brand b i{color:var(--a1);font-style:normal}
 .brand span{font:9px/1.2 var(--mono);color:var(--dim2);letter-spacing:.07em}
 nav.tabs{display:flex;gap:3px;margin-left:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
 nav.tabs::-webkit-scrollbar{height:0}
@@ -59,37 +56,27 @@ nav.tabs::-webkit-scrollbar{height:0}
 .ava{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:17px;flex:none;border:1px solid var(--line2);overflow:hidden;background:var(--surf)}
 .ava img{width:100%;height:100%;object-fit:cover;display:block}
 .ticker{position:fixed;top:var(--head);left:0;right:0;height:25px;z-index:89;display:flex;align-items:center;gap:11px;padding:0 12px;font:11px/1 var(--mono);color:var(--dim);overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,color-mix(in srgb,var(--a1) 13%,var(--pitch)),var(--pitch) 46%);border-bottom:1px solid var(--line)}
-.ticker b{color:var(--text)}
-.ticker .s{color:var(--line2)}
+.ticker b{color:var(--text)}.ticker .s{color:var(--line2)}
 .pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 9px var(--ok)}
 .pulse.hold{background:var(--warn);box-shadow:0 0 9px var(--warn)}
 main{max-width:1180px;margin:0 auto;padding:calc(var(--head) + 36px) 12px 88px}
-.screen{display:none}
-.screen.on{display:block;animation:vin .36s cubic-bezier(.2,.8,.2,1)}
+.screen{display:none}.screen.on{display:block;animation:vin .36s cubic-bezier(.2,.8,.2,1)}
 @keyframes vin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .panel{background:linear-gradient(168deg,var(--surf),var(--pitch));border:1px solid var(--line);border-radius:var(--rad);position:relative;overflow:hidden}
 .panel::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--a1) 65%,transparent),transparent)}
 .ph{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surf2) 65%,transparent)}
 .ph h2,.ph h3{font-size:calc(11px*var(--fs));font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-.ph .grow{flex:1}
-.ph .n{font:10px/1 var(--mono);color:var(--a1);border:1px solid color-mix(in srgb,var(--a1) 40%,var(--line2));padding:3px 6px;border-radius:5px}
-.pb{padding:13px}
-.hint{font-size:calc(12.5px*var(--fs));color:var(--dim2);line-height:1.55}
-.mono{font-family:var(--mono)}
+.ph .grow{flex:1}.ph .n{font:10px/1 var(--mono);color:var(--a1);border:1px solid color-mix(in srgb,var(--a1) 40%,var(--line2));padding:3px 6px;border-radius:5px}
+.pb{padding:13px}.hint{font-size:calc(12.5px*var(--fs));color:var(--dim2);line-height:1.55}.mono{font-family:var(--mono)}
 .stg>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards}
-.stg>*:nth-child(2){animation-delay:.06s}
-.stg>*:nth-child(3){animation-delay:.12s}
-.stg>*:nth-child(4){animation-delay:.18s}
-.stg>*:nth-child(5){animation-delay:.24s}
-.stg>*:nth-child(6){animation-delay:.3s}
+.stg>*:nth-child(2){animation-delay:.06s}.stg>*:nth-child(3){animation-delay:.12s}.stg>*:nth-child(4){animation-delay:.18s}.stg>*:nth-child(5){animation-delay:.24s}.stg>*:nth-child(6){animation-delay:.3s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:calc(var(--rad)*.75);font-size:calc(13px*var(--fs));font-weight:650;background:var(--surf2);border:1px solid var(--line2);color:var(--text);transition:.15s;white-space:nowrap}
 .btn:hover:not(:disabled){background:var(--over);border-color:var(--a1);color:var(--a1);transform:translateY(-1px)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.pri{background:linear-gradient(140deg,var(--a1),color-mix(in srgb,var(--a1) 55%,var(--a3)));color:var(--pitch);border-color:transparent;box-shadow:0 6px 20px color-mix(in srgb,var(--a1) calc(26%*var(--glow)),transparent)}
 .btn.pri:hover:not(:disabled){color:var(--pitch);filter:brightness(1.08)}
-.btn.sm{padding:5px 9px;font-size:calc(12px*var(--fs))}
-.btn.w{width:100%}
+.btn.sm{padding:5px 9px;font-size:calc(12px*var(--fs))}.btn.w{width:100%}
 .btn.dg:hover:not(:disabled){border-color:var(--bad);color:var(--bad)}
 .btn .ico{width:15px;height:15px}
 .hero{text-align:center;padding:14px 0 20px}
@@ -120,8 +107,7 @@ main{max-width:1180px;margin:0 auto;padding:calc(var(--head) + 36px) 12px 88px}
 .pvframe{width:100%;max-width:420px;margin:0 auto}
 .board{width:100%;height:100%;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:calc(var(--rad)*.4);overflow:hidden;border:2px solid color-mix(in srgb,var(--sqD) 50%,#000);position:relative;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .cell{position:relative;display:flex;align-items:center;justify-content:center}
-.cell.l{background:var(--sqL)}
-.cell.d{background:var(--sqD)}
+.cell.l{background:var(--sqL)}.cell.d{background:var(--sqD)}
 .cell.last::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--a1) 38%,transparent)}
 .cell.sel::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--a1) 46%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--a1) 85%,transparent)}
 .cell.chk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,60,50,.85),transparent 72%);animation:chkp 1.1s infinite}
@@ -136,26 +122,16 @@ main{max-width:1180px;margin:0 auto;padding:calc(var(--head) + 36px) 12px 88px}
 .cell.hov:hover .pc{transform:translateY(-2px) scale(1.05)}
 .cell.ghosted .pc{opacity:.22;transform:scale(.9)}
 .cell .gl{font-size:calc(var(--bs)/11);line-height:1;z-index:2;pointer-events:none}
-.gl.w{color:var(--pcW);text-shadow:0 1px 2px #000,0 0 3px #000}
-.gl.b{color:var(--pcB);text-shadow:0 1px 1px rgba(255,255,255,.35)}
+.gl.w{color:var(--pcW);text-shadow:0 1px 2px #000,0 0 3px #000}.gl.b{color:var(--pcB);text-shadow:0 1px 1px rgba(255,255,255,.35)}
 .co{position:absolute;font:700 9px/1 var(--mono);opacity:.7;z-index:4;pointer-events:none}
-.cell.l .co{color:color-mix(in srgb,var(--sqD) 80%,#000)}
-.cell.d .co{color:var(--sqL)}
-.co.f{bottom:2px;right:3px}
-.co.r{top:2px;left:3px}
+.cell.l .co{color:color-mix(in srgb,var(--sqD) 80%,#000)}.cell.d .co{color:var(--sqL)}
+.co.f{bottom:2px;right:3px}.co.r{top:2px;left:3px}
 .bdg{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 3px;border-radius:5px;display:grid;place-items:center;font-size:10.5px;font-weight:900;color:#fff;z-index:6;box-shadow:0 2px 5px rgba(0,0,0,.5);animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-.bdg.book{background:var(--bookc);color:#1a1410}
-.bdg.best{background:var(--best)}
-.bdg.good{background:var(--good);color:#1a1410}
-.bdg.decent{background:var(--decent)}
-.bdg.inacc{background:var(--inacc);color:#12202a}
-.bdg.mist{background:var(--mist);color:#231a06}
-.bdg.blun{background:var(--blun)}
-.bdg.forced{background:var(--forcedc)}
-.fx,.arrows{position:absolute;inset:7px;pointer-events:none}
-.fx{z-index:8}
-.arrows{z-index:7}
+.bdg.book{background:var(--bookc);color:#1a1410}.bdg.best{background:var(--best)}.bdg.good{background:var(--good);color:#1a1410}
+.bdg.decent{background:var(--decent)}.bdg.inacc{background:var(--inacc);color:#12202a}.bdg.mist{background:var(--mist);color:#231a06}
+.bdg.blun{background:var(--blun)}.bdg.forced{background:var(--forcedc)}
+.fx,.arrows{position:absolute;inset:7px;pointer-events:none}.fx{z-index:8}.arrows{z-index:7}
 .pauseveil{position:absolute;inset:7px;z-index:11;display:none;place-items:center;text-align:center;border-radius:calc(var(--rad)*.4);background:color-mix(in srgb,var(--pitch) 86%,transparent);backdrop-filter:blur(5px);padding:16px}
 .pauseveil.on{display:grid;animation:vin .25s ease}
 .pauseveil b{display:block;font-size:calc(22px*var(--fs));margin-bottom:5px}
@@ -181,8 +157,7 @@ main{max-width:1180px;margin:0 auto;padding:calc(var(--head) + 36px) 12px 88px}
 .clock.hold{border-color:var(--warn);color:var(--warn)}
 .status{padding:9px 11px;border-radius:calc(var(--rad)*.75);background:var(--pitch);border:1px solid var(--line);text-align:center;font-weight:650;font-size:calc(13.5px*var(--fs));display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px}
 .status .ico{width:16px;height:16px;color:var(--a1);flex:none}
-.ess{display:flex;gap:5px}
-.ess .btn{flex:1;padding:9px 3px}
+.ess{display:flex;gap:5px}.ess .btn{flex:1;padding:9px 3px}
 .moves{max-height:210px;overflow-y:auto;padding:3px;position:relative}
 .mrow{display:grid;grid-template-columns:30px 1fr 1fr;align-items:center;border-bottom:1px solid var(--line);font:calc(12.5px*var(--fs))/1.4 var(--mono)}
 .mrow .no{text-align:right;padding-right:6px;color:var(--dim2);font-size:11px}
@@ -201,26 +176,504 @@ input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:var(
 input[type=range]::-moz-range-progress{height:6px;border-radius:4px;background:var(--a1)}
 input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--a1);border:2px solid var(--pitch)}
 select,input[type=text],input[type=search],textarea{width:100%;padding:7px 9px;border-radius:calc(var(--rad)*.66);background:var(--pitch);border:1px solid var(--line2);color:var(--text);font-size:calc(13px*var(--fs))}
-select:focus,input:focus,textarea:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 16%,t
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 16%,transparent)}
+textarea{font:calc(12px*var(--fs))/1.5 var(--mono);resize:vertical;min-height:104px}
+input[type=color]{-webkit-appearance:none;appearance:none;width:100%;height:34px;padding:0;border:1px solid var(--line2);border-radius:calc(var(--rad)*.66);background:var(--pitch);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:3px}
+input[type=color]::-webkit-color-swatch{border:none;border-radius:calc(var(--rad)*.45)}
+input[type=color]::-moz-color-swatch{border:none;border-radius:calc(var(--rad)*.45)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;min-width:52px;padding:7px 5px;border-radius:calc(var(--rad)*.6);background:var(--pitch);border:1px solid var(--line2);font-size:calc(12px*var(--fs));font-weight:650;color:var(--dim);transition:.14s}
+.seg button:hover{color:var(--text);border-color:var(--a1)}
+.seg button.on{background:linear-gradient(140deg,var(--a1),var(--a3));color:var(--pitch);border-color:transparent}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:6px 9px;border-radius:calc(var(--rad)*.66);background:var(--pitch);border:1px solid var(--line);font-size:calc(12.5px*var(--fs))}
+.tog.off{opacity:.5}
+.sw{width:38px;height:21px;border-radius:999px;background:var(--over);border:1px solid var(--line2);position:relative;flex:none;transition:.18s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--dim);transition:.18s}
+.sw.on{background:linear-gradient(90deg,var(--a1),var(--a3));border-color:transparent}
+.sw.on::after{left:19px;background:#fff}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px}
+.sws button{height:28px;border-radius:calc(var(--rad)*.55);border:2px solid var(--line2);overflow:hidden;display:flex;transition:.14s}
+.sws button:hover{transform:translateY(-2px)}
+.sws button.on{border-color:var(--a1);box-shadow:0 0 10px color-mix(in srgb,var(--a1) 45%,transparent)}
+.sws i{flex:1}
+.sws.themes button{height:44px;flex-direction:column}
+.sws.themes .tt{flex:1;display:flex}
+.sws.themes .nm{font:8.5px/1 var(--mono);padding:3px 2px;background:var(--pitch);color:var(--dim);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sws.themes button.on .nm{color:var(--a1)}
+.accents{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}
+.accents button{aspect-ratio:1;border-radius:50%;border:2px solid var(--line2);transition:.14s}
+.accents button:hover{transform:scale(1.12)}
+.accents button.on{border-color:var(--text);box-shadow:0 0 0 2px var(--a1)}
+.pset{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.pset button{padding:7px 4px;border-radius:calc(var(--rad)*.66);background:var(--pitch);border:1px solid var(--line2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:.14s}
+.pset button:hover{border-color:var(--a1);transform:translateY(-2px)}
+.pset button.on{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 12%,var(--pitch))}
+.pset .row{display:flex;gap:1px;height:24px;align-items:center}
+.pset .row>*{width:22px;height:22px;flex:none;object-fit:contain}
+.pset .row span{font-size:19px;line-height:22px}
+.pset .nm{font:9.5px/1.2 var(--mono);color:var(--dim);text-align:center}
+.pset button.on .nm{color:var(--a1)}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.kpi{background:linear-gradient(160deg,var(--surf2),var(--pitch));border:1px solid var(--line);border-radius:calc(var(--rad)*.75);padding:8px 9px}
+.kpi .k{font:9px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+.kpi .v{font:800 18px/1.2 var(--mono);color:var(--kc,var(--a1))}
+.log{max-height:190px;overflow-y:auto;font:11px/1.55 var(--mono);padding:8px 10px;background:var(--pitch);border-top:1px solid var(--line)}
+.log div{display:flex;gap:7px}.log time{color:var(--dim2);flex:none}.log .m{word-break:break-word}
+.log .ok .m{color:var(--ok)}.log .warn .m{color:var(--warn)}.log .bad .m{color:var(--bad)}.log .info .m{color:var(--info)}
+.olist{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow-y:auto;padding:3px}
+.oitem{padding:10px 12px;border-radius:calc(var(--rad)*.75);background:var(--surf2);border:1px solid var(--line);border-left:3px solid transparent;text-align:left;transition:.15s;width:100%}
+.oitem:hover{background:var(--over);border-left-color:var(--a1)}
+.oitem.on{border-left-color:var(--a1);background:var(--over)}
+.oitem b{display:block;font-size:calc(13.5px*var(--fs));margin-bottom:2px}
+.oitem span{font:10.5px/1.3 var(--mono);color:var(--dim2)}
+.oitem .eco{float:right;font:9.5px/1 var(--mono);color:var(--a1);border:1px solid color-mix(in srgb,var(--a1) 40%,var(--line2));padding:3px 5px;border-radius:4px}
+.tblwrap{max-height:430px;overflow:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fs));min-width:620px}
+.tbl th{text-align:left;font:10px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);padding:7px 8px;border-bottom:1px solid var(--line2);position:sticky;top:0;background:var(--pitch);z-index:2}
+.tbl td{padding:8px;border-bottom:1px solid var(--line)}
+.tbl tr:hover td{background:color-mix(in srgb,var(--text) 4%,transparent)}
+.tbl tr.sel td{background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.tbl tr.drag td{opacity:.4}
+.pill{display:inline-flex;align-items:center;gap:4px;font:10px/1 var(--mono);padding:4px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--dim)}
+.pill.w{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line2))}
+.pill.l{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line2))}
+.pill.d{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line2))}
+.bar{height:8px;border-radius:5px;background:var(--over);overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.ach{display:flex;gap:10px;align-items:center;padding:9px;border-radius:calc(var(--rad)*.75);background:var(--surf2);border:1px solid var(--line);opacity:.5}
+.ach.got{opacity:1;border-color:color-mix(in srgb,var(--a1) 45%,var(--line2))}
+.ach .em{font-size:21px;flex:none}.ach b{display:block;font-size:calc(12.5px*var(--fs))}.ach span{font-size:11px;color:var(--dim2)}
+.graph{width:100%;height:128px;display:block;background:var(--pitch);border-radius:calc(var(--rad)*.75);border:1px solid var(--line)}
+.glegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.glegend span{display:inline-flex;align-items:center;gap:5px;font:10.5px/1 var(--mono);color:var(--dim)}
+.glegend i{width:9px;height:9px;border-radius:2px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:120;background:linear-gradient(180deg,var(--surf),var(--pitch));border-left:1px solid var(--line2);transform:translateX(103%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;align-items:center;gap:8px;padding:12px 13px;border-bottom:1px solid var(--line)}
+.drawer .db{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:11px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(3px);z-index:110;opacity:0;pointer-events:none;transition:.25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;inset:0;z-index:160;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.84);backdrop-filter:blur(4px)}
+.modal.on{display:flex}
+.mbox{background:linear-gradient(160deg,var(--surf2),var(--pitch));border:1px solid var(--line2);border-radius:calc(var(--rad)*1.2);padding:20px;max-width:470px;width:100%;max-height:88vh;overflow-y:auto;animation:pop .26s cubic-bezier(.2,1.3,.4,1)}
+.mbox h3{font-size:calc(17px*var(--fs));margin-bottom:6px}.mbox p{font-size:calc(13px*var(--fs));color:var(--dim);margin-bottom:14px}
+.promos{display:flex;gap:10px;justify-content:center}
+.promos button{width:64px;height:64px;border-radius:calc(var(--rad)*.8);background:var(--surf);border:2px solid var(--line2);display:grid;place-items:center}
+.promos button:hover{border-color:var(--a1);transform:scale(1.06)}
+.promos button>*{width:48px;height:48px;object-fit:contain}
+.promos button span{font-size:40px;line-height:48px}
+.avapick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.avapick button{aspect-ratio:1;border-radius:calc(var(--rad)*.8);border:2px solid var(--line2);font-size:20px;display:grid;place-items:center}
+.avapick button.on{border-color:var(--a1)}
+.avabig{width:88px;height:88px;border-radius:calc(var(--rad)*1.2);overflow:hidden;border:2px solid var(--line2);display:grid;place-items:center;font-size:42px;background:var(--surf2);flex:none}
+.avabig img{width:100%;height:100%;object-fit:cover}
+.toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(94vw,440px)}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:calc(var(--rad)*.8);background:linear-gradient(140deg,var(--surf2),var(--pitch));border:1px solid var(--line2);font-size:calc(13px*var(--fs));animation:tin .3s cubic-bezier(.2,1.3,.4,1);width:100%}
+.toast.ok{border-color:color-mix(in srgb,var(--ok) 50%,var(--line2))}
+.toast.bad{border-color:color-mix(in srgb,var(--bad) 50%,var(--line2))}
+.toast.warn{border-color:color-mix(in srgb,var(--warn) 50%,var(--line2))}
+.toast .grow{flex:1}
+@keyframes tin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.empty{padding:24px 14px;text-align:center;color:var(--dim2);font-size:calc(13px*var(--fs))}
+.empty .big{font-size:32px;margin-bottom:8px;opacity:.5}
+.srch{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.srch input[type=search]{flex:1;min-width:140px}.srch select{width:auto;min-width:112px}
+.views{display:flex;gap:5px;flex-wrap:wrap}
+.views button{padding:5px 10px;border-radius:999px;background:var(--pitch);border:1px solid var(--line2);font-size:11.5px;color:var(--dim)}
+.views button.on{background:color-mix(in srgb,var(--a1) 22%,transparent);color:var(--a1);border-color:var(--a1)}
+.bulk{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:calc(var(--rad)*.75);background:color-mix(in srgb,var(--a1) 12%,var(--pitch));border:1px solid color-mix(in srgb,var(--a1) 40%,var(--line2));font-size:12.5px}
+.bulk .grow{flex:1}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointer}
+.omoves{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.omoves button{font:11.5px/1 var(--mono);padding:5px 7px;border-radius:6px;background:var(--pitch);border:1px solid var(--line2);color:var(--dim)}
+.omoves button.on{background:color-mix(in srgb,var(--a1) 26%,transparent);color:var(--text);border-color:var(--a1);font-weight:700}
+.note{padding:10px 12px;border-radius:calc(var(--rad)*.75);font-size:calc(12.5px*var(--fs));line-height:1.55;border:1px solid var(--line2);background:var(--pitch)}
+.note.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line2));background:color-mix(in srgb,var(--ok) 10%,var(--pitch))}
+.note.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line2));background:color-mix(in srgb,var(--warn) 10%,var(--pitch))}
+.maxbadge{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:calc(var(--rad)*.8);background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 18%,var(--pitch)),var(--pitch));border:1px solid color-mix(in srgb,var(--a1) 45%,var(--line2))}
+.maxbadge .em{font-size:22px}
+.maxbadge b{display:block;font-size:calc(13.5px*var(--fs))}
+.maxbadge span{font:10.5px/1.4 var(--mono);color:var(--dim2)}
+.swatchrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:9px}
+#disclaimer{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);cursor:pointer}
+#disclaimer.on{display:flex;animation:vin .3s ease}
+#disclaimer .dbox{background:linear-gradient(160deg,var(--surf2),var(--pitch));border:1px solid color-mix(in srgb,var(--a1) 45%,var(--line2));border-radius:calc(var(--rad)*1.2);padding:22px;max-width:520px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+#disclaimer h3{font-size:calc(19px*var(--fs));margin-bottom:12px}
+#disclaimer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+#disclaimer li{font-size:calc(13px*var(--fs));line-height:1.5;color:var(--dim);display:flex;gap:8px}
+#disclaimer li b{color:var(--a1);flex:none}
+#disclaimer .df{margin-top:14px;font:10.5px/1 var(--mono);color:var(--dim2);text-align:center}
+@media(max-width:760px){.brand span{display:none}select,input[type=text],input[type=search],textarea{font-size:16px}}
+@media(max-width:520px){.tab span{display:none}.tab{padding:7px 9px}.topr .chip{display:none}.tray .who{max-width:38%}}
+</style>
+</head>
+<body data-motion="1" data-drag="1">
+<div class="bg"></div><div class="bgg"></div><div class="bgn"></div>
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1z"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 3v18"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16V9M11 16V5M16 16v-4M21 16v-7"/></symbol>
+<symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></symbol>
+<symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 010 8"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a7 7 0 010 14H8"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3 11v3h6v-3a6 6 0 00-3-11z"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></symbol>
+<symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 010 18z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V9M7 13l5-5 5 5M4 3h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-3-6.2"/><path d="M20 4v5h-5"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M12 12h.01"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-first" viewBox="0 0 24 24"><path d="M18 5l-7 7 7 7M6 5v14"/></symbol>
+<symbol id="i-last" viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M18 5v14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 20c3 1 6-1 6-4 0-2-2-3-3-2s-2 4-3 6z"/><path d="M10 14l9-9 2 2-9 9"/><path d="M17 3l4 4"/></symbol>
+</svg>
+
+<header class="top">
+<div class="mark"><svg viewBox="0 0 45 45"><path d="M21.5 9.5c6.4 0 11.6 5.4 11.6 12.6 0 9.4-3.2 12.4-3.2 15.4H14.6c0-6.4 3.2-9.6 7.4-12.6 2-1.5 2.2-3 1-4.2l-4.4 3.2-4-3.2 3.2-6.4z" fill="currentColor" style="color:var(--pitch)"/></svg></div>
+<div class="brand"><b>Vo<i>Chess</i></b><span id="brandSub">free · custom</span></div>
+<nav class="tabs" id="tabs"></nav>
+<div class="topr">
+<span class="chip ok" id="chipBot">Vort 1000</span>
+<button class="ib live" id="btnSound"><svg class="ico"><use href="#i-snd"/></svg></button>
+<button class="ava" id="btnAva" data-act="go" data-v="profile">♟</button>
+</div>
+</header>
+<div class="ticker" id="ticker"><span class="pulse"></span><b>VoChess</b></div>
+
+<main>
+<section class="screen on" id="s-home">
+<div class="hero">
+<h1>Vo<i>Chess</i></h1>
+<p id="heroTag"></p>
+<div class="row"><span class="chip ok" id="heroFree"></span><span class="chip ok" id="heroThemes"></span><span class="chip ok" id="heroBoards"></span><span class="chip ok" id="heroPieces"></span><span class="chip" id="heroAcc"></span></div>
+</div>
+<div class="cards stg" id="homeCards"></div>
+</section>
+
+<section class="screen" id="s-new">
+<div class="wrap">
+<div class="panel stg">
+<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-play"/></svg><h2 id="ngTitle"></h2></div>
+<div class="pb ctl">
+<div class="crow"><div class="clab"><span id="lbMode"></span></div><div class="seg" id="segMode">
+<button data-act="mode" data-v="bot"></button><button data-act="mode" data-v="self"></button><button data-act="mode" data-v="watch"></button></div></div>
+<div class="maxbadge"><span class="em">🛡</span><div><b id="botMaxT"></b><span id="botMaxS"></span></div></div>
+<div class="crow" id="rowSide"><div class="clab"><span id="lbColor"></span></div><div class="seg" id="segSide">
+<button data-act="side" data-v="w"></button><button data-act="side" data-v="b"></button><button data-act="side" data-v="r"></button></div></div>
+<div class="crow"><div class="clab"><span id="lbTime"></span></div><div class="seg" id="segTC">
+<button data-act="tc" data-v="0">∞</button><button data-act="tc" data-v="60">1+0</button><button data-act="tc" data-v="180">3+0</button><button data-act="tc" data-v="300">5+0</button><button data-act="tc" data-v="600">10+0</button><button data-act="tc" data-v="1800">30+0</button></div></div>
+<div class="note" id="newNote"></div>
+<button class="btn pri w" data-act="start" style="padding:12px"><svg class="ico"><use href="#i-play"/></svg><span id="btnStartT"></span></button>
+</div></div>
+</div>
+</section>
+
+<section class="screen" id="s-play">
+<div class="playwrap stg">
+<div class="tray"><span class="who" id="whoTop"></span><div class="pcs" id="capTop"></div><span class="adv" id="advTop" style="display:none"></span><span class="clock" id="clkTop">10:00</span></div>
+<div class="brow">
+<div class="ebar" id="ebar"><div class="wf" id="ebw"></div><div class="mid"></div><div class="num" id="ebn">0.0</div></div>
+<div class="frame" id="frame">
+<div class="board" id="board"></div><svg class="arrows" id="arrows"></svg><div class="fx" id="fx"></div>
+<div class="pauseveil" id="pauseVeil"><div><b id="pvT"></b><span id="pvS"></span><button class="btn pri" data-act="resume"><svg class="ico"><use href="#i-play"/></svg><span id="pvB"></span></button></div></div>
+</div>
+</div>
+<div class="tray"><span class="who" id="whoBot"></span><div class="pcs" id="capBot"></div><span class="adv" id="advBot" style="display:none"></span><span class="clock" id="clkBot">10:00</span></div>
+<div class="status" id="status"></div>
+<div class="ess">
+<button class="btn" data-act="nav" data-d="first"><svg class="ico"><use href="#i-first"/></svg></button>
+<button class="btn" data-act="nav" data-d="prev"><svg class="ico"><use href="#i-prev"/></svg></button>
+<button class="btn" data-act="nav" data-d="next"><svg class="ico"><use href="#i-next"/></svg></button>
+<button class="btn" data-act="nav" data-d="last"><svg class="ico"><use href="#i-last"/></svg></button>
+<button class="btn" data-act="flip"><svg class="ico"><use href="#i-flip"/></svg></button>
+<button class="btn" data-act="undo"><svg class="ico"><use href="#i-undo"/></svg></button>
+</div>
+<div class="ess">
+<button class="btn" id="btnPause" data-act="pause"><svg class="ico"><use href="#i-pause"/></svg></button>
+<button class="btn" data-act="hint"><svg class="ico"><use href="#i-bulb"/></svg></button>
+<button class="btn" data-act="drawOffer"><svg class="ico"><use href="#i-half"/></svg></button>
+<button class="btn dg" data-act="resign"><svg class="ico"><use href="#i-flag"/></svg></button>
+<button class="btn" data-act="pgn"><svg class="ico"><use href="#i-copy"/></svg></button>
+<button class="btn pri" data-act="go" data-v="new"><svg class="ico"><use href="#i-refresh"/></svg></button>
+</div>
+<div class="panel"><div class="ph"><h3 id="movesT"></h3><span class="grow"></span><span class="n" id="mvCount">0</span></div><div class="moves" id="moves"></div></div>
+<div class="hint" id="playHint" style="text-align:center"></div>
+</div>
+</section>
+
+<section class="screen" id="s-pult">
+<div class="grid2 stg">
+<div class="panel">
+<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-brush"/></svg><h2 id="pvHead"></h2><span class="grow"></span><span class="n" id="pvName">—</span></div>
+<div class="pb">
+<div class="frame pvframe"><div class="board" id="pvBoard"></div></div>
+<div class="hint" id="pvNote" style="text-align:center;margin-top:10px"></div>
+<div class="swatchrow" style="margin-top:11px">
+<div class="kpi"><div class="k" id="kBg"></div><div class="v mono" id="pvBg" style="font-size:13px">—</div></div>
+<div class="kpi" style="--kc:var(--a2)"><div class="k" id="kAcc"></div><div class="v mono" id="pvAcc" style="font-size:13px">—</div></div>
+<div class="kpi" style="--kc:var(--ok)"><div class="k" id="kCon"></div><div class="v mono" id="pvContrast" style="font-size:13px">—</div></div>
+<div class="kpi" style="--kc:var(--a3)"><div class="k" id="kPcs"></div><div class="v" id="pvPieces" style="font-size:12px">—</div></div>
+</div>
+<div class="ess" style="margin-top:11px">
+<button class="btn" data-act="randomTheme"><svg class="ico"><use href="#i-dice"/></svg></button>
+<button class="btn" data-act="exportTheme"><svg class="ico"><use href="#i-dl"/></svg></button>
+<button class="btn" data-act="importTheme"><svg class="ico"><use href="#i-up"/></svg></button>
+<button class="btn" data-act="shareTheme"><svg class="ico"><use href="#i-copy"/></svg></button>
+<button class="btn dg" data-act="resetTheme"><svg class="ico"><use href="#i-refresh"/></svg></button>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:13px">
+<div class="panel">
+<div class="ph"><h2 id="hAppearance"></h2><span class="grow"></span><span class="n" id="themeCount">—</span></div>
+<div class="pb ctl">
+<div class="sws themes" id="stThemes"></div>
+<div class="crow"><div class="clab"><span id="lbAccent"></span><b id="stAccVal">—</b></div><div class="accents" id="stAccents"></div><input type="color" id="stAcc"></div>
+<div class="crow"><div class="clab"><span id="lbBg"></span><b id="stBgVal">—</b></div><div class="accents" id="stBgs"></div><input type="color" id="stBg"></div>
+<div class="tog"><span id="lbAutoSurf"></span><button class="sw" data-act="th" data-k="autoSurf"></button></div>
+<div class="crow" id="surfRow"><div class="clab"><span id="lbPanel"></span></div><input type="color" id="stSurf"></div>
+<div class="tog"><span id="lbAutoText"></span><button class="sw" data-act="th" data-k="autoText"></button></div>
+<div class="crow" id="textRow"><div class="clab"><span id="lbText"></span></div><input type="color" id="stText"></div>
+</div>
+</div>
+<div class="panel">
+<div class="ph"><h2 id="hBoard"></h2><span class="grow"></span><span class="n" id="boardCount">—</span></div>
+<div class="pb ctl">
+<div class="sws" id="stBoards"></div>
+<div class="swatchrow">
+<div class="crow"><div class="clab"><span id="lbLight"></span></div><input type="color" id="stSqL"></div>
+<div class="crow"><div class="clab"><span id="lbDark"></span></div><input type="color" id="stSqD"></div>
+</div>
+<div class="crow"><div class="clab"><span id="lbBoardSize"></span><b id="lblSize">640</b></div><input type="range" id="rSize" min="280" max="820" step="10" value="640"></div>
+<div class="tog"><span id="lbCoords"></span><button class="sw" data-act="th" data-k="coords"></button></div>
+<div class="tog"><span id="lbEvalBar"></span><button class="sw" data-act="th" data-k="evalBar"></button></div>
+</div>
+</div>
+<div class="panel">
+<div class="ph"><h2 id="hPieces"></h2><span class="grow"></span><span class="n" id="pieceCount">—</span></div>
+<div class="pb ctl">
+<div class="pset" id="stPieces"></div>
+<div class="swatchrow">
+<div class="crow"><div class="clab"><span id="lbWhiteP"></span></div><input type="color" id="stPcW"></div>
+<div class="crow"><div class="clab"><span id="lbBlackP"></span></div><input type="color" id="stPcB"></div>
+</div>
+<div class="crow"><div class="clab"><span id="lbOutline"></span></div><input type="color" id="stPcO"></div>
+<div class="crow"><div class="clab"><span id="lbPScale"></span><b id="lblPsc">93%</b></div><input type="range" id="rPsc" min="70" max="100" step="1" value="93"></div>
+</div>
+</div>
+<div class="panel">
+<div class="ph"><h2 id="hIface"></h2></div>
+<div class="pb ctl">
+<div class="crow"><div class="clab"><span id="lbLang"></span></div><select id="selLang"></select></div>
+<div class="crow"><div class="clab"><span id="lbFont"></span><b id="lblFs">100%</b></div><input type="range" id="rFs" min="85" max="130" step="5" value="100"></div>
+<div class="crow"><div class="clab"><span id="lbRadius"></span><b id="lblRad">12</b></div><input type="range" id="rRad" min="0" max="24" step="2" value="12"></div>
+<div class="crow"><div class="clab"><span id="lbGlow"></span><b id="lblGlow">60%</b></div><input type="range" id="rGlow" min="0" max="100" step="5" value="60"></div>
+<div class="crow"><div class="clab"><span id="lbGrain"></span><b id="lblGrain">5%</b></div><input type="range" id="rGrain" min="0" max="15" step="1" value="5"></div>
+<div class="crow"><div class="clab"><span id="lbAnim"></span><b id="lblAnim">100%</b></div><input type="range" id="rAnim" min="0" max="200" step="10" value="100"></div>
+<div class="crow"><div class="clab"><span id="lbVol"></span><b id="lblVol">60%</b></div><input type="range" id="rVol" min="0" max="100" step="5" value="60"></div>
+<div class="tog"><span id="lbMotion"></span><button class="sw" data-act="th" data-k="motion"></button></div>
+<div class="tog"><span id="lbSound"></span><button class="sw" data-act="th" data-k="sound"></button></div>
+<div class="tog"><span id="lbFx"></span><button class="sw" data-act="th" data-k="dragFx"></button></div>
+<div class="tog" id="togDrag"><span id="lbDrag"></span><button class="sw" data-act="th" data-k="drag"></button></div>
+<div class="note" id="dragNote"></div>
+<div class="tog"><span id="lbAutoQ"></span><button class="sw" data-act="th" data-k="autoQueen"></button></div>
+<div class="tog"><span id="lbBook"></span><button class="sw" data-act="th" data-k="useBook"></button></div>
+<div class="tog"><span id="lbTactics"></span><button class="sw" data-act="th" data-k="tactics"></button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="s-open">
+<div class="grid2 stg">
+<div class="panel">
+<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-book"/></svg><h2 id="hOpen"></h2><span class="grow"></span><span class="n" id="bookCount">0</span></div>
+<div class="pb">
+<div class="srch" style="margin-bottom:10px"><input type="search" id="oSearch"><select id="oSide"><option value="all"></option><option value="white"></option><option value="black"></option></select></div>
+<div class="olist" id="oList"></div>
+</div>
+</div>
+<div class="panel">
+<div class="ph"><h2 id="oTitle">—</h2><span class="grow"></span><span class="n" id="oEco">—</span><span class="n" id="oStep">0/0</span></div>
+<div class="pb">
+<p class="hint" id="oDesc" style="margin-bottom:10px"></p>
+<div class="omoves" id="oMoves"></div>
+<div class="frame" id="oFrame" style="margin:0 auto 11px"><div class="board" id="oboard"></div></div>
+<div class="ess" style="margin-bottom:9px">
+<button class="btn" data-act="onav" data-d="first"><svg class="ico"><use href="#i-first"/></svg></button>
+<button class="btn" data-act="onav" data-d="prev"><svg class="ico"><use href="#i-prev"/></svg></button>
+<button class="btn" data-act="onav" data-d="next"><svg class="ico"><use href="#i-next"/></svg></button>
+<button class="btn" data-act="onav" data-d="last"><svg class="ico"><use href="#i-last"/></svg></button>
+<button class="btn" data-act="oauto" id="btnOAuto">▶</button>
+<button class="btn" data-act="oflip"><svg class="ico"><use href="#i-flip"/></svg></button>
+</div>
+<button class="btn pri w" data-act="oplay"><svg class="ico"><use href="#i-play"/></svg><span id="btnPlayHere"></span></button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="s-analyze">
+<div class="grid2 stg">
+<div class="panel">
+<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-chart"/></svg><h2 id="hAn"></h2><span class="grow"></span><span class="n" id="anState">—</span></div>
+<div class="pb">
+<p class="hint" id="anHint" style="margin-bottom:8px"></p>
+<textarea id="pgnIn" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 a6…"></textarea>
+<div class="ess" style="margin-top:10px"><button class="btn pri" data-act="anPgn" id="btnAnPgn"></button><button class="btn" data-act="anCur" id="btnAnCur"></button></div>
+<div id="anProg" style="margin-top:10px;display:none"><div class="bar"><i id="anBar" style="width:0;background:linear-gradient(90deg,var(--a1),var(--a2))"></i></div><div class="hint mono" id="anTxt" style="margin-top:6px"></div></div>
+</div>
+</div>
+<div class="panel">
+<div class="ph"><h2 id="hGraph"></h2><span class="grow"></span><span class="n" id="anAcc">—</span></div>
+<div class="pb">
+<svg class="graph" id="graph" viewBox="0 0 600 128" preserveAspectRatio="none"></svg>
+<div class="glegend" id="anLegend"></div>
+<div class="grid3" id="anSummary" style="margin-top:11px"></div>
+</div>
+</div>
+</div>
+<div class="panel" style="margin-top:13px">
+<div class="ph"><h2 id="hAnMoves"></h2><span class="grow"></span><button class="btn sm" data-act="anExport"><svg class="ico"><use href="#i-dl"/></svg>PGN</button></div>
+<div class="pb tblwrap" style="max-height:330px"><table class="tbl"><thead><tr><th>№</th><th id="thW"></th><th id="thEw"></th><th id="thB"></th><th id="thEb"></th><th id="thLoss"></th></tr></thead><tbody id="anRows"></tbody></table></div>
+</div>
+</section>
+
+<section class="screen" id="s-games">
+<div class="panel stg">
+<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-lib"/></svg><h2 id="hGames"></h2><span class="grow"></span><span class="n" id="gCount">0</span></div>
+<div class="pb">
+<div class="srch" style="margin-bottom:9px">
+<input type="search" id="gSearch">
+<select id="gRes"><option value="all"></option><option value="win"></option><option value="loss"></option><option value="draw"></option></select>
+<select id="gSort"><option value="date"></option><option value="old"></option><option value="acc"></option><option value="moves"></option><option value="manual"></option></select>
+</div>
+<div class="views" id="gViews" style="margin-bottom:9px"></div>
+<div class="bulk" id="gBulk" style="display:none;margin-bottom:9px"><span class="grow" id="gBulkTxt"></span><button class="btn sm" data-act="gSaveView" id="btnSaveFilter"></button><button class="btn sm dg" data-act="gDel"><svg class="ico"><use href="#i-trash"/></svg></button><button class="btn sm" data-act="gClear" id="btnClearSel"></button></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th style="width:30px"><input type="checkbox" id="gAll"></th><th id="thDate"></th><th id="thOpp"></th><th id="thRes"></th><th id="thMoves"></th><th id="thAcc"></th><th id="thOpen"></th><th></th></tr></thead><tbody id="gRows"></tbody></table></div>
+<div class="empty" id="gEmpty" style="display:none"><div class="big">♟</div><span id="gEmptyT"></span></div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="s-profile">
+<div id="profGate" class="wrap stg" style="display:none">
+<div class="panel">
+<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-user"/></svg><h2 id="hProf"></h2></div>
+<div class="pb ctl">
+<p class="hint" id="profHint"></p>
+<div class="crow"><div class="clab"><span id="lbName"></span></div><input type="text" id="regName" maxlength="18"></div>
+<div class="crow"><div class="clab"><span id="lbAvatar"></span></div>
+<div style="display:flex;gap:12px;align-items:center">
+<div class="avabig" id="regAvaBig">♞</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<button class="btn w" data-act="avaPickFile"><svg class="ico"><use href="#i-img"/></svg><span id="btnUpload"></span></button>
+<button class="btn sm w" data-act="avaClear" id="btnRemoveImg"></button>
+<div class="hint" id="imgHint"></div>
+</div>
+</div>
+<div class="avapick" id="avaPick" style="margin-top:8px"></div>
+</div>
+<div class="crow"><div class="clab"><span id="lbCountry"></span></div><select id="regCountry"></select></div>
+<div class="crow"><div class="clab"><span id="lbBio"></span></div><input type="text" id="regBio" maxlength="80"></div>
+<button class="btn pri w" data-act="regCreate" style="padding:11px" id="btnCreate"></button>
+</div>
+</div>
+<div class="panel" style="margin-top:13px">
+<div class="ph"><h3 id="hProfilesHere"></h3><span class="grow"></span><span class="n" id="accN">0</span></div>
+<div class="pb" id="accList" style="display:flex;flex-direction:column;gap:7px"></div>
+</div>
+</div>
+<div id="profBody" style="display:none">
+<div class="grid2 stg">
+<div class="panel">
+<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-user"/></svg><h2 id="hProf2"></h2><span class="grow"></span><button class="btn sm" data-act="profEdit"><svg class="ico"><use href="#i-edit"/></svg></button></div>
+<div class="pb">
+<div style="display:flex;gap:13px;align-items:center;margin-bottom:12px">
+<div class="avabig" id="pAva">♞</div>
+<div style="min-width:0"><div style="font-size:calc(19px*var(--fs));font-weight:800" id="pName"></div>
+<div class="mono" style="color:var(--a1);font-size:13px">ELO <b id="pElo">300</b> · <span id="pTitle"></span></div>
+<div class="hint" id="pMeta"></div></div>
+</div>
+<p class="hint" id="pBio" style="margin-bottom:11px"></p>
+<div class="ess" style="margin-bottom:11px"><button class="btn" data-act="avaPickFile"><svg class="ico"><use href="#i-img"/></svg></button><button class="btn" data-act="avaClear"><svg class="ico"><use href="#i-x"/></svg></button></div>
+<svg id="spark" viewBox="0 0 300 34" preserveAspectRatio="none" style="width:100%;height:34px;display:block"></svg>
+<div class="grid3" style="margin-top:11px" id="pStats"></div>
+<div class="grid3" style="margin-top:9px" id="pRatings"></div>
+<div class="note" id="ratingNote" style="margin-top:11px"></div>
+<div class="ess" style="margin-top:11px"><button class="btn" data-act="go" data-v="games"><svg class="ico"><use href="#i-lib"/></svg></button><button class="btn" data-act="profSwitch" id="btnSwitch"></button></div>
+<div class="ess" style="margin-top:6px"><button class="btn" data-act="profExport"><svg class="ico"><use href="#i-dl"/></svg></button><button class="btn dg" data-act="profDelete"><svg class="ico"><use href="#i-trash"/></svg></button></div>
+</div>
+</div>
+<div class="panel">
+<div class="ph"><h2 id="hAch"></h2><span class="grow"></span><span class="n" id="achN">0/8</span></div>
+<div class="pb" style="display:flex;flex-direction:column;gap:8px" id="achList"></div>
+</div>
+</div>
+<div class="panel" style="margin-top:13px"><div class="ph"><h3 id="hRecent"></h3></div><div class="pb" id="pRecent" style="display:flex;flex-direction:column;gap:6px"></div></div>
+</div>
+<input type="file" id="avaFile" accept="image/*" style="display:none">
+</section>
+
+<section class="screen" id="s-online">
+<div class="wrap stg">
+<div class="panel">
+<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-globe"/></svg><h2 id="hOnline"></h2></div>
+<div class="pb ctl">
+<div class="crow"><div class="clab"><span id="lbWindow"></span></div><div class="seg" id="segWin">
+<button data-act="win" data-v="50"></button><button data-act="win" data-v="100"></button><button data-act="win" data-v="any"></button></div></div>
+<div class="crow"><div class="clab"><span id="lbCat"></span></div><div class="seg" id="segCat">
+<button data-act="cat" data-v="bullet"></button><button data-act="cat" data-v="blitz"></button><button data-act="cat" data-v="rapid"></button><button data-act="cat" data-v="classical"></button></div></div>
+<div class="crow"><div class="clab"><span id="lbRated"></span></div><div class="seg" id="segRated">
+<button data-act="rated" data-v="1"></button><button data-act="rated" data-v="0"></button></div></div>
+<div class="note warn" id="onlineStatus"></div>
+<button class="btn pri w" data-act="findGame" disabled><svg class="ico"><use href="#i-globe"/></svg><span id="btnFind"></span></button>
+<div class="hint" id="onlineHint"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<div id="dragLayer"></div>
+<div class="scrim" id="scrim" data-act="closeDrawer"></div>
+<aside class="drawer" id="drawer"><div class="dh"><h3 id="dTitle" style="font-size:14px;flex:1"></h3><button class="ib" data-act="closeDrawer"><svg class="ico"><use href="#i-x"/></svg></button></div><div class="db" id="dBody"></div></aside>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toasts" id="toasts"></div>
+<div id="disclaimer"><div class="dbox"><h3 id="discT"></h3><ul id="discList"></ul><div class="df" id="discHint"></div></div></div>
+
+<script>
+"use strict";
+/* ═════ i18n ═════ */
+const I18N={
+ru:{home:"Меню",play:"Игра",pult:"Пульт",open:"Дебюты",analyze:"Разбор",games:"Партии",profile:"Профиль",engine:"Движок",online:"Онлайн",back:"Назад",close:"Закрыть",save:"Сохранить",cancel:"Отмена",del:"Удалить",undo:"Отменить ход",reset:"Сброс",random:"Случайно",export:"Экспорт",import:"Импорт",copy:"Копировать",copied:"Скопировано",search:"Поиск",tagline:"Начинающий шахматный проект. Полностью бесплатный и настраивается под себя целиком: цвета сайта, фон, доска, фигуры, аватар.",free:"100% бесплатно",themesN:"тем",boardsN:"досок",piecesN:"фигур",guest:"Гость",cNew:"Новая партия",cNewS:"Vort (1000) играет на максимуме. Выберите цвет и контроль времени.",cPult:"Пульт и настройки",cPultS:"Темы, фон, доска, фигуры, язык, звук и поведение — всё в одном месте.",cOpen:"Дебюты",cOpenS:"20 дебютов с кодами ECO, точными линиями и объяснением каждого хода.",cAn:"Разбор партии",cAnS:"Вставьте PGN — получите оценку каждого хода, график и точность.",cProf:"Профиль",cProfS:"Свой аватар картинкой, ник, рейтинг, статистика и достижения.",cGames:"Библиотека партий",cGamesS:"Поиск, фильтры, заметки, разбор, свой порядок и удаление с отменой.",cOnline:"Онлайн",cOnlineS:"Настройки подбора сохраняются. Сервер появится позже.",continueG:"Продолжить партию",pausedS:"на паузе · часы стоят",runningS:"партия идёт",newGame:"Новая партия",mode:"Режим",vsBot:"🤖 Против Vort",selfPlay:"🤝 Сам с собой",botVsBot:"👁 Vort vs Vort",botMaxT:"Vort (1000) — всегда максимум",botMaxS:"глубина до 8 · 1800 мс · SEE-размены · без поддавков",color:"Ваш цвет",white:"Белые",black:"Чёрные",rnd:"Случайно",timeCtrl:"Контроль времени",start:"Начать партию",mouseHint:"🖱 Зажмите фигуру и тяните либо нажмите на неё, потом на клетку.",touchHint:"📱 Тап по фигуре → тап по клетке. Перетаскивание на телефоне отключено.",pauseHint:"⏸ Выход в меню или на другую вкладку ставит партию на паузу: часы стоят, Vort не ходит.",yourTurn:"Ваш ход",botThink:"Vort думает…",paused:"Пауза",pausedLong:"Часы остановлены, Vort не ходит. Партия ждёт вас.",resume:"Продолжить",pause:"Пауза",resign:"Сдаться",draw:"Ничья",hint:"Подсказка",pgn:"PGN",flip:"Перевернуть",movesTitle:"Ходы",check:"Шах!",mateW:"Мат! Победа белых",mateB:"Мат! Победа чёрных",stale:"Пат — ничья",d50:"Ничья: правило 50 ходов",dRep:"Ничья: троекратное повторение",dMat:"Ничья: недостаточно материала",timeout:"Время вышло",resignedS:"Партия сдана",agreedDraw:"Ничья по соглашению",noMoves:"Нет ходов",undone:"Ход отменён",offerSent:"Ничья предложена — Vort думает",offerAuto:"Предложение снято: соперник сделал ход",appearance:"Тема сайта",accent:"Акцент",bg:"Цвет заднего фона",autoSurf:"🎨 Панели от фона автоматически",panelC:"Цвет панелей",autoText:"🔤 Текст автоматически",textC:"Цвет текста",boardT:"Доска",lightSq:"Светлые клетки",darkSq:"Тёмные клетки",boardSize:"Размер доски в партии",piecesT:"Фигуры",whiteP:"Белые фигуры",blackP:"Чёрные фигуры",outline:"Обводка",pScale:"Размер фигур",iface:"Интерфейс и атмосфера",fontS:"Масштаб текста",radius:"Скругление углов",glow:"Свечение",grain:"Зерно фона",anim:"Скорость анимации",vol:"Громкость",coords:"🔤 Координаты на доске",evalBar:"📊 Полоса оценки",autoQ:"♛ Авто-ферзь",book:"📖 Дебютная книга",tactics:"🛡 Тактический контроль",dragM:"🖐 Перетаскивание мышью",dragTouch:"На телефоне перетаскивание отключено: конфликтует с прокруткой. Ходите двумя касаниями.",dragMouse:"Перетаскивание работает мышью: зажмите фигуру и тяните. Касания на телефоне всегда два тапа.",lang:"Язык интерфейса",preview:"Живой предпросмотр",previewNote:"Начальная позиция. Доска выглядит точно как в партии — та же рамка, клетки, фигуры и координаты.",contrast:"Контраст текста",lockedMsg:"У вас нет нужных прав для использования этой функции",onlineT:"Онлайн-подбор",windowR:"Разница рейтинга",w50:"±50",w100:"±100",wAny:"Любая",category:"Категория времени",bullet:"Пуля",blitz:"Блиц",rapid:"Рапид",classical:"Классика",rated:"Рейтинговая",unrated:"Без рейтинга",serverOff:"Сервер ещё не подключён",serverOffS:"Настройки подбора уже сохраняются и будут использованы, когда появится онлайн.",findGame:"Найти игру",profT:"Профиль",createP:"Создать профиль",name:"Имя игрока",avatar:"Аватар",upload:"Загрузить свою картинку",removeImg:"Убрать картинку",imgHint:"JPG, PNG, WebP или GIF до 8 МБ. Обрежется по центру до 160×160 и останется в браузере.",country:"Страна",bio:"О себе",signIn:"Войти",signOut:"Сменить профиль",delProf:"Удалить профиль",editP:"Изменить",profilesHere:"Профили на этом устройстве",noProfiles:"Пока нет ни одного профиля.",rating:"Рейтинг",wins:"Победы",losses:"Поражения",draws:"Ничьи",gamesN:"Партий",avgAcc:"Ср. точность",streak:"Серия",achv:"Достижения",recent:"Последние партии",ratingNote:"Рейтинг меняется только в онлайн-партиях. Партии с Vort — тренировка: они влияют на статистику, но не на рейтинг.",library:"Библиотека партий",result:"Результат",date:"Дата",opponent:"Соперник",accuracy:"Точность",opening:"Дебют",note:"Заметка",saveNote:"Сохранить заметку",toBoard:"На доску",analyzeThis:"Разобрать",deleted:"Удалено партий",selected:"выбрано",saveFilter:"Сохранить фильтр",emptyG:"Партий пока нет. Сыграйте партию — она сохранится в вашем профиле.",analyzeT:"Разбор партии",pastePgn:"Вставьте PGN или разберите текущую партию. Каждый ход сравнивается с лучшим ходом Vort.",anPgn:"Разобрать PGN",anCur:"Текущую партию",analyzing:"идёт…",graph:"График оценки",best:"Лучший ход",good:"Хороший ход",decent:"Неплохой ход",inacc:"Неточность",mistake:"Ошибка",blunder:"Зевок",forced:"Вынужденный",theory:"Теория",needPgn:"Вставьте PGN",noGame:"Сначала сыграйте партию",openingsT:"Изучение дебютов",asWhite:"За белых",asBlack:"За чёрных",autoPlay:"Авто",stopAuto:"Стоп",playHere:"Играть отсюда",discT:"⚠️ Добро пожаловать в VoChess",disc1:"Проект начинающий: рейтинг может отниматься и постоянно меняться.",disc2:"В разделе «Дебюты» возможны ошибки.",disc3:"За читерство и нечестную накрутку рейтинг сбрасывается до 100.",disc4:"Популярные шахматисты могут получить свой ник и титул — напишите тикет с доказательством.",discHint:"Закроется через 2.5 сек · нажмите, чтобы закрыть",nameShort:"Имя минимум 2 символа",nameTaken:"Такое имя уже есть",imgBad:"Нужна картинка: JPG, PNG, WebP или GIF",imgBig:"Файл больше 8 МБ",restored:"Восстановлено",ready:"Готово",demo:"демо",manual:"Свой порядок",newest:"Сначала новые",oldest:"Сначала старые",byAcc:"По точности",byLen:"По длине",allRes:"Любой результат",vAll:"Все",vWins:"Победы",vClean:"Точность >85%",vWeek:"За неделю",loss:"Потеря",evalT:"Оценка",done:"готово",achA:"Первая победа",achB:"Без зевков",achC:"Знаток теории",achD:"Три победы",achE:"Серия из трёх",achF:"Марафон",achG:"Рейтинг 400",achH:"Свой стиль"},
+en:{home:"Menu",play:"Play",pult:"Console",open:"Openings",analyze:"Analysis",games:"Games",profile:"Profile",engine:"Engine",online:"Online",back:"Back",close:"Close",save:"Save",cancel:"Cancel",del:"Delete",undo:"Undo move",reset:"Reset",random:"Random",export:"Export",import:"Import",copy:"Copy",copied:"Copied",search:"Search",tagline:"A young chess project. Completely free and fully customisable: site colours, background, board, pieces, avatar.",free:"100% free",themesN:"themes",boardsN:"boards",piecesN:"piece sets",guest:"Guest",cNew:"New game",cNewS:"Vort (1000) always plays at full strength. Pick a colour and time control.",cPult:"Console & settings",cPultS:"Themes, background, board, pieces, language, sound and behaviour — all in one place.",cOpen:"Openings",cOpenS:"20 openings with ECO codes, verified lines and an explanation for every move.",cAn:"Game analysis",cAnS:"Paste a PGN — get a verdict for every move, a graph and accuracy.",cProf:"Profile",cProfS:"Your own picture avatar, nickname, rating, stats and achievements.",cGames:"Game library",cGamesS:"Search, filters, notes, analysis, custom order and delete with undo.",cOnline:"Online",cOnlineS:"Matchmaking settings are saved. The server comes later.",continueG:"Continue game",pausedS:"paused · clock stopped",runningS:"game running",newGame:"New game",mode:"Mode",vsBot:"🤖 vs Vort",selfPlay:"🤝 Play yourself",botVsBot:"👁 Vort vs Vort",botMaxT:"Vort (1000) — always maximum",botMaxS:"depth up to 8 · 1800 ms · SEE trades · no handicaps",color:"Your colour",white:"White",black:"Black",rnd:"Random",timeCtrl:"Time control",start:"Start game",mouseHint:"🖱 Hold a piece and drag, or tap it and then the target square.",touchHint:"📱 Tap a piece → tap a square. Dragging is disabled on phones.",pauseHint:"⏸ Leaving to the menu or another tab pauses the game: the clock stops and Vort waits.",yourTurn:"Your turn",botThink:"Vort is thinking…",paused:"Paused",pausedLong:"Clock stopped, Vort is waiting. The game is on hold for you.",resume:"Resume",pause:"Pause",resign:"Resign",draw:"Draw",hint:"Hint",pgn:"PGN",flip:"Flip",movesTitle:"Moves",check:"Check!",mateW:"Checkmate! White wins",mateB:"Checkmate! Black wins",stale:"Stalemate — draw",d50:"Draw: 50-move rule",dRep:"Draw: threefold repetition",dMat:"Draw: insufficient material",timeout:"Time out",resignedS:"Game resigned",agreedDraw:"Draw by agreement",noMoves:"No moves",undone:"Move undone",offerSent:"Draw offered — Vort is thinking",offerAuto:"Offer withdrawn: the opponent moved",appearance:"Site theme",accent:"Accent",bg:"Background colour",autoSurf:"🎨 Derive panels from background",panelC:"Panel colour",autoText:"🔤 Automatic text colour",textC:"Text colour",boardT:"Board",lightSq:"Light squares",darkSq:"Dark squares",boardSize:"Board size in game",piecesT:"Pieces",whiteP:"White pieces",blackP:"Black pieces",outline:"Outline",pScale:"Piece size",iface:"Interface & atmosphere",fontS:"Text scale",radius:"Corner radius",glow:"Glow",grain:"Background grain",anim:"Animation speed",vol:"Volume",coords:"🔤 Board coordinates",evalBar:"📊 Evaluation bar",autoQ:"♛ Auto-queen",book:"📖 Opening book",tactics:"🛡 Tactical check",dragM:"🖐 Mouse dragging",dragTouch:"Dragging is disabled on phones: it fights with scrolling. Use two taps.",dragMouse:"Dragging works with a mouse: hold a piece and drag. Touch always uses two taps.",lang:"Interface language",preview:"Live preview",previewNote:"Starting position. The board looks exactly like in a game — same frame, squares, pieces and coordinates.",contrast:"Text contrast",lockedMsg:"You do not have the required permissions to use this feature",onlineT:"Online matchmaking",windowR:"Rating difference",w50:"±50",w100:"±100",wAny:"Any",category:"Time category",bullet:"Bullet",blitz:"Blitz",rapid:"Rapid",classical:"Classical",rated:"Rated",unrated:"Unrated",serverOff:"Server not connected yet",serverOffS:"Your matchmaking settings are already saved and will be used once online goes live.",findGame:"Find game",profT:"Profile",createP:"Create profile",name:"Player name",avatar:"Avatar",upload:"Upload your own picture",removeImg:"Remove picture",imgHint:"JPG, PNG, WebP or GIF up to 8 MB. Centre-cropped to 160×160 and kept in this browser.",country:"Country",bio:"About you",signIn:"Sign in",signOut:"Switch profile",delProf:"Delete profile",editP:"Edit",profilesHere:"Profiles on this device",noProfiles:"No profiles yet.",rating:"Rating",wins:"Wins",losses:"Losses",draws:"Draws",gamesN:"Games",avgAcc:"Avg accuracy",streak:"Streak",achv:"Achievements",recent:"Recent games",ratingNote:"Rating only changes in online games. Games against Vort are training: they affect stats but not rating.",library:"Game library",result:"Result",date:"Date",opponent:"Opponent",accuracy:"Accuracy",opening:"Opening",note:"Note",saveNote:"Save note",toBoard:"To board",analyzeThis:"Analyse",deleted:"Games deleted",selected:"selected",saveFilter:"Save filter",emptyG:"No games yet. Play one — it will be saved to your profile.",analyzeT:"Game analysis",pastePgn:"Paste a PGN or analyse the current game. Every move is compared with Vort's best move.",anPgn:"Analyse PGN",anCur:"Current game",analyzing:"running…",graph:"Evaluation graph",best:"Best move",good:"Good move",decent:"Decent move",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",forced:"Forced",theory:"Book",needPgn:"Paste a PGN",noGame:"Play a game first",openingsT:"Opening study",asWhite:"As White",asBlack:"As Black",autoPlay:"Auto",stopAuto:"Stop",playHere:"Play from here",discT:"⚠️ Welcome to VoChess",disc1:"This is a young project: rating may be deducted and keep changing.",disc2:"The Openings section may contain mistakes.",disc3:"Cheating or unfair rating boosting resets your rating to 100.",disc4:"Popular chess players can claim their nickname and title — send a ticket with proof.",discHint:"Closes in 2.5 s · tap to close",nameShort:"Name needs at least 2 characters",nameTaken:"That name already exists",imgBad:"Need an image: JPG, PNG, WebP or GIF",imgBig:"File is larger than 8 MB",restored:"Restored",ready:"Ready",demo:"demo",manual:"Custom order",newest:"Newest first",oldest:"Oldest first",byAcc:"By accuracy",byLen:"By length",allRes:"Any result",vAll:"All",vWins:"Wins",vClean:"Accuracy >85%",vWeek:"This week",loss:"Loss",evalT:"Eval",done:"done",achA:"First win",achB:"No blunders",achC:"Theory expert",achD:"Three wins",achE:"Streak of three",achF:"Marathon",achG:"Rating 400",achH:"Own style"},
+es:{home:"Menú",play:"Jugar",pult:"Panel",open:"Aperturas",analyze:"Análisis",games:"Partidas",profile:"Perfil",engine:"Motor",online:"En línea",back:"Volver",close:"Cerrar",save:"Guardar",cancel:"Cancelar",del:"Eliminar",undo:"Deshacer",reset:"Reiniciar",random:"Aleatorio",export:"Exportar",import:"Importar",copy:"Copiar",copied:"Copiado",search:"Buscar",tagline:"Un proyecto de ajedrez joven. Totalmente gratis y personalizable: colores, fondo, tablero, piezas y avatar.",free:"100% gratis",themesN:"temas",boardsN:"tableros",piecesN:"piezas",guest:"Invitado",cNew:"Nueva partida",cNewS:"Vort (1000) juega siempre al máximo. Elige color y control de tiempo.",cPult:"Panel y ajustes",cPultS:"Temas, fondo, tablero, piezas, idioma, sonido y comportamiento en un solo lugar.",cOpen:"Aperturas",cOpenS:"20 aperturas con códigos ECO, líneas verificadas y explicación de cada jugada.",cAn:"Análisis",cAnS:"Pega un PGN y obtén el veredicto de cada jugada, gráfico y precisión.",cProf:"Perfil",cProfS:"Avatar con tu propia imagen, apodo, rating, estadísticas y logros.",cGames:"Biblioteca",cGamesS:"Búsqueda, filtros, notas, análisis, orden propio y borrado con deshacer.",cOnline:"En línea",cOnlineS:"Los ajustes de emparejamiento se guardan. El servidor llegará después.",continueG:"Continuar partida",pausedS:"en pausa · reloj parado",runningS:"partida en curso",newGame:"Nueva partida",mode:"Modo",vsBot:"🤖 contra Vort",selfPlay:"🤝 Solo",botVsBot:"👁 Vort vs Vort",botMaxT:"Vort (1000) — siempre al máximo",botMaxS:"profundidad 8 · 1800 ms · cambios SEE · sin ventajas",color:"Tu color",white:"Blancas",black:"Negras",rnd:"Aleatorio",timeCtrl:"Control de tiempo",start:"Empezar",mouseHint:"🖱 Mantén la pieza y arrastra, o toca la pieza y luego la casilla.",touchHint:"📱 Toca pieza → toca casilla. Arrastrar está desactivado en móviles.",pauseHint:"⏸ Salir al menú o cambiar de pestaña pausa la partida: el reloj se detiene y Vort espera.",yourTurn:"Tu turno",botThink:"Vort piensa…",paused:"Pausa",pausedLong:"Reloj detenido, Vort espera. La partida te aguarda.",resume:"Continuar",pause:"Pausa",resign:"Rendirse",draw:"Tablas",hint:"Pista",pgn:"PGN",flip:"Girar",movesTitle:"Jugadas",check:"¡Jaque!",mateW:"¡Mate! Ganan blancas",mateB:"¡Mate! Ganan negras",stale:"Ahogado — tablas",d50:"Tablas: regla de 50 jugadas",dRep:"Tablas: triple repetición",dMat:"Tablas: material insuficiente",timeout:"Tiempo agotado",resignedS:"Partida abandonada",agreedDraw:"Tablas por acuerdo",noMoves:"Sin jugadas",undone:"Jugada deshecha",offerSent:"Tablas ofrecidas — Vort piensa",offerAuto:"Oferta retirada: el rival jugó",appearance:"Tema del sitio",accent:"Acento",bg:"Color de fondo",autoSurf:"🎨 Paneles desde el fondo",panelC:"Color de paneles",autoText:"🔤 Texto automático",textC:"Color del texto",boardT:"Tablero",lightSq:"Casillas claras",darkSq:"Casillas oscuras",boardSize:"Tamaño del tablero",piecesT:"Piezas",whiteP:"Piezas blancas",blackP:"Piezas negras",outline:"Contorno",pScale:"Tamaño de piezas",iface:"Interfaz y atmósfera",fontS:"Escala del texto",radius:"Radio de esquinas",glow:"Brillo",grain:"Grano del fondo",anim:"Velocidad de animación",vol:"Volumen",coords:"🔤 Coordenadas",evalBar:"📊 Barra de evaluación",autoQ:"♛ Auto-dama",book:"📖 Libro de aperturas",tactics:"🛡 Control táctico",dragM:"🖐 Arrastrar con ratón",dragTouch:"Arrastrar está desactivado en móviles: choca con el scroll. Usa dos toques.",dragMouse:"Arrastrar funciona con ratón. En móvil siempre dos toques.",lang:"Idioma",preview:"Vista previa",previewNote:"Posición inicial. El tablero se ve igual que en la partida: mismo marco, casillas, piezas y coordenadas.",contrast:"Contraste",lockedMsg:"No tienes los permisos necesarios para usar esta función",onlineT:"Emparejamiento",windowR:"Diferencia de rating",w50:"±50",w100:"±100",wAny:"Cualquiera",category:"Categoría",bullet:"Bala",blitz:"Blitz",rapid:"Rápida",classical:"Clásica",rated:"Con rating",unrated:"Sin rating",serverOff:"Servidor aún no conectado",serverOffS:"Tus ajustes ya se guardan y se usarán cuando el servidor esté listo.",findGame:"Buscar partida",profT:"Perfil",createP:"Crear perfil",name:"Nombre",avatar:"Avatar",upload:"Subir tu imagen",removeImg:"Quitar imagen",imgHint:"JPG, PNG, WebP o GIF hasta 8 MB. Se recorta a 160×160 y queda en este navegador.",country:"País",bio:"Sobre ti",signIn:"Entrar",signOut:"Cambiar perfil",delProf:"Eliminar perfil",editP:"Editar",profilesHere:"Perfiles en este dispositivo",noProfiles:"Aún no hay perfiles.",rating:"Rating",wins:"Victorias",losses:"Derrotas",draws:"Tablas",gamesN:"Partidas",avgAcc:"Precisión media",streak:"Racha",achv:"Logros",recent:"Partidas recientes",ratingNote:"El rating solo cambia en partidas en línea. Contra Vort es entrenamiento: afecta a las estadísticas, no al rating.",library:"Biblioteca",result:"Resultado",date:"Fecha",opponent:"Rival",accuracy:"Precisión",opening:"Apertura",note:"Nota",saveNote:"Guardar nota",toBoard:"Al tablero",analyzeThis:"Analizar",deleted:"Partidas eliminadas",selected:"seleccionadas",saveFilter:"Guardar filtro",emptyG:"Aún no hay partidas. Juega una y se guardará en tu perfil.",analyzeT:"Análisis",pastePgn:"Pega un PGN o analiza la partida actual. Cada jugada se compara con la mejor de Vort.",anPgn:"Analizar PGN",anCur:"Partida actual",analyzing:"en curso…",graph:"Gráfico",best:"Mejor jugada",good:"Buena",decent:"Aceptable",inacc:"Imprecisión",mistake:"Error",blunder:"Grave",forced:"Forzada",theory:"Libro",needPgn:"Pega un PGN",noGame:"Juega una partida primero",openingsT:"Estudio de aperturas",asWhite:"Con blancas",asBlack:"Con negras",autoPlay:"Auto",stopAuto:"Parar",playHere:"Jugar desde aquí",discT:"⚠️ Bienvenido a VoChess",disc1:"Proyecto joven: el rating puede bajar y cambiar constantemente.",disc2:"La sección de aperturas puede contener errores.",disc3:"Hacer trampa o inflar el rating lo reinicia a 100.",disc4:"Los ajedrecistas conocidos pueden pedir su apodo y título enviando un ticket con pruebas.",discHint:"Se cierra en 2.5 s · toca para cerrar",nameShort:"Mínimo 2 caracteres",nameTaken:"Ese nombre ya existe",imgBad:"Necesitas una imagen: JPG, PNG, WebP o GIF",imgBig:"Archivo mayor de 8 MB",restored:"Restaurado",ready:"Listo",demo:"demo",manual:"Orden propio",newest:"Más nuevas",oldest:"Más antiguas",byAcc:"Por precisión",byLen:"Por duración",allRes:"Cualquiera",vAll:"Todas",vWins:"Victorias",vClean:"Precisión >85%",vWeek:"Esta semana",loss:"Pérdida",evalT:"Eval",done:"listo",achA:"Primera victoria",achB:"Sin errores",achC:"Experto en teoría",achD:"Tres victorias",achE:"Racha de tres",achF:"Maratón",achG:"Rating 400",achH:"Estilo propio"},
+fr:{home:"Menu",play:"Jouer",pult:"Console",open:"Ouvertures",analyze:"Analyse",games:"Parties",profile:"Profil",engine:"Moteur",online:"En ligne",back:"Retour",close:"Fermer",save:"Enregistrer",cancel:"Annuler",del:"Supprimer",undo:"Annuler le coup",reset:"Réinitialiser",random:"Aléatoire",export:"Exporter",import:"Importer",copy:"Copier",copied:"Copié",search:"Recherche",tagline:"Un jeune projet d'échecs. Entièrement gratuit et personnalisable : couleurs, fond, échiquier, pièces, avatar.",free:"100% gratuit",themesN:"thèmes",boardsN:"échiquiers",piecesN:"jeux de pièces",guest:"Invité",cNew:"Nouvelle partie",cNewS:"Vort (1000) joue toujours au maximum. Choisissez couleur et cadence.",cPult:"Console et réglages",cPultS:"Thèmes, fond, échiquier, pièces, langue, son et comportement au même endroit.",cOpen:"Ouvertures",cOpenS:"20 ouvertures avec codes ECO, lignes vérifiées et explication de chaque coup.",cAn:"Analyse",cAnS:"Collez un PGN : verdict par coup, graphique et précision.",cProf:"Profil",cProfS:"Avatar avec votre image, pseudo, classement, stats et succès.",cGames:"Bibliothèque",cGamesS:"Recherche, filtres, notes, analyse, ordre personnalisé et suppression annulable.",cOnline:"En ligne",cOnlineS:"Les réglages d'appariement sont enregistrés. Le serveur viendra plus tard.",continueG:"Reprendre la partie",pausedS:"en pause · pendule arrêtée",runningS:"partie en cours",newGame:"Nouvelle partie",mode:"Mode",vsBot:"🤖 contre Vort",selfPlay:"🤝 Seul",botVsBot:"👁 Vort vs Vort",botMaxT:"Vort (1000) — toujours au maximum",botMaxS:"profondeur 8 · 1800 ms · échanges SEE · sans handicap",color:"Votre couleur",white:"Blancs",black:"Noirs",rnd:"Aléatoire",timeCtrl:"Cadence",start:"Commencer",mouseHint:"🖱 Maintenez la pièce et glissez, ou touchez la pièce puis la case.",touchHint:"📱 Touchez la pièce → touchez la case. Le glisser est désactivé sur mobile.",pauseHint:"⏸ Quitter vers le menu ou un autre onglet met la partie en pause : pendule arrêtée, Vort attend.",yourTurn:"À vous",botThink:"Vort réfléchit…",paused:"Pause",pausedLong:"Pendule arrêtée, Vort attend. La partie vous attend.",resume:"Reprendre",pause:"Pause",resign:"Abandonner",draw:"Nulle",hint:"Indice",pgn:"PGN",flip:"Inverser",movesTitle:"Coups",check:"Échec !",mateW:"Mat ! Les Blancs gagnent",mateB:"Mat ! Les Noirs gagnent",stale:"Pat — nulle",d50:"Nulle : règle des 50 coups",dRep:"Nulle : triple répétition",dMat:"Nulle : matériel insuffisant",timeout:"Temps écoulé",resignedS:"Partie abandonnée",agreedDraw:"Nulle par accord",noMoves:"Aucun coup",undone:"Coup annulé",offerSent:"Nulle proposée — Vort réfléchit",offerAuto:"Offre retirée : l'adversaire a joué",appearance:"Thème du site",accent:"Accent",bg:"Couleur de fond",autoSurf:"🎨 Panneaux dérivés du fond",panelC:"Couleur des panneaux",autoText:"🔤 Texte automatique",textC:"Couleur du texte",boardT:"Échiquier",lightSq:"Cases claires",darkSq:"Cases sombres",boardSize:"Taille de l'échiquier",piecesT:"Pièces",whiteP:"Pièces blanches",blackP:"Pièces noires",outline:"Contour",pScale:"Taille des pièces",iface:"Interface et atmosphère",fontS:"Échelle du texte",radius:"Arrondi des angles",glow:"Lueur",grain:"Grain du fond",anim:"Vitesse d'animation",vol:"Volume",coords:"🔤 Coordonnées",evalBar:"📊 Barre d'évaluation",autoQ:"♛ Dame automatique",book:"📖 Livre d'ouvertures",tactics:"🛡 Contrôle tactique",dragM:"🖐 Glisser à la souris",dragTouch:"Le glisser est désactivé sur mobile : conflit avec le défilement. Deux touches.",dragMouse:"Le glisser fonctionne à la souris. Sur mobile, toujours deux touches.",lang:"Langue",preview:"Aperçu en direct",previewNote:"Position initiale. L'échiquier est identique à celui de la partie : cadre, cases, pièces, coordonnées.",contrast:"Contraste",lockedMsg:"Vous n'avez pas les droits requis pour utiliser cette fonction",onlineT:"Appariement",windowR:"Écart de classement",w50:"±50",w100:"±100",wAny:"Peu importe",category:"Catégorie",bullet:"Bullet",blitz:"Blitz",rapid:"Rapide",classical:"Classique",rated:"Classée",unrated:"Non classée",serverOff:"Serveur pas encore connecté",serverOffS:"Vos réglages sont déjà enregistrés et serviront dès la mise en ligne.",findGame:"Trouver une partie",profT:"Profil",createP:"Créer un profil",name:"Nom",avatar:"Avatar",upload:"Téléverser votre image",removeImg:"Retirer l'image",imgHint:"JPG, PNG, WebP ou GIF jusqu'à 8 Mo. Recadré en 160×160, conservé dans ce navigateur.",country:"Pays",bio:"À propos",signIn:"Entrer",signOut:"Changer de profil",delProf:"Supprimer le profil",editP:"Modifier",profilesHere:"Profils sur cet appareil",noProfiles:"Aucun profil pour l'instant.",rating:"Classement",wins:"Victoires",losses:"Défaites",draws:"Nulles",gamesN:"Parties",avgAcc:"Précision moy.",streak:"Série",achv:"Succès",recent:"Parties récentes",ratingNote:"Le classement ne change qu'en ligne. Contre Vort c'est l'entraînement : stats oui, classement non.",library:"Bibliothèque",result:"Résultat",date:"Date",opponent:"Adversaire",accuracy:"Précision",opening:"Ouverture",note:"Note",saveNote:"Enregistrer la note",toBoard:"Sur l'échiquier",analyzeThis:"Analyser",deleted:"Parties supprimées",selected:"sélectionnées",saveFilter:"Enregistrer le filtre",emptyG:"Aucune partie. Jouez-en une : elle sera enregistrée dans votre profil.",analyzeT:"Analyse",pastePgn:"Collez un PGN ou analysez la partie en cours. Chaque coup est comparé au meilleur de Vort.",anPgn:"Analyser le PGN",anCur:"Partie en cours",analyzing:"en cours…",graph:"Graphique",best:"Meilleur coup",good:"Bon",decent:"Correct",inacc:"Imprécision",mistake:"Erreur",blunder:"Gaffe",forced:"Forcé",theory:"Livre",needPgn:"Collez un PGN",noGame:"Jouez d'abord une partie",openingsT:"Étude des ouvertures",asWhite:"Avec les Blancs",asBlack:"Avec les Noirs",autoPlay:"Auto",stopAuto:"Arrêt",playHere:"Jouer d'ici",discT:"⚠️ Bienvenue sur VoChess",disc1:"Jeune projet : le classement peut baisser et changer souvent.",disc2:"La section ouvertures peut contenir des erreurs.",disc3:"Triche ou gonflage du classement : remise à 100.",disc4:"Les joueurs connus peuvent demander pseudo et titre via un ticket avec preuve.",discHint:"Fermeture dans 2,5 s · touchez pour fermer",nameShort:"Au moins 2 caractères",nameTaken:"Ce nom existe déjà",imgBad:"Image requise : JPG, PNG, WebP ou GIF",imgBig:"Fichier de plus de 8 Mo",restored:"Restauré",ready:"Prêt",demo:"démo",manual:"Ordre perso",newest:"Plus récentes",oldest:"Plus anciennes",byAcc:"Par précision",byLen:"Par longueur",allRes:"Tous",vAll:"Toutes",vWins:"Victoires",vClean:"Précision >85%",vWeek:"Cette semaine",loss:"Perte",evalT:"Éval",done:"terminé",achA:"Première victoire",achB:"Sans gaffe",achC:"Expert en théorie",achD:"Trois victoires",achE:"Série de trois",achF:"Marathon",achG:"Classement 400",achH:"Style perso"},
 de:{home:"Menü",play:"Spielen",pult:"Konsole",open:"Eröffnungen",analyze:"Analyse",games:"Partien",profile:"Profil",engine:"Engine",online:"Online",back:"Zurück",close:"Schließen",save:"Speichern",cancel:"Abbrechen",del:"Löschen",undo:"Zug zurück",reset:"Zurücksetzen",random:"Zufall",export:"Export",import:"Import",copy:"Kopieren",copied:"Kopiert",search:"Suche",tagline:"Ein junges Schachprojekt. Völlig kostenlos und frei anpassbar: Farben, Hintergrund, Brett, Figuren, Avatar.",free:"100% kostenlos",themesN:"Themen",boardsN:"Bretter",piecesN:"Figurensätze",guest:"Gast",cNew:"Neue Partie",cNewS:"Vort (1000) spielt immer mit voller Stärke. Farbe und Zeit wählen.",cPult:"Konsole & Einstellungen",cPultS:"Themen, Hintergrund, Brett, Figuren, Sprache, Klang und Verhalten an einem Ort.",cOpen:"Eröffnungen",cOpenS:"20 Eröffnungen mit ECO-Codes, geprüften Linien und Erklärung jedes Zuges.",cAn:"Analyse",cAnS:"PGN einfügen — Bewertung pro Zug, Grafik und Genauigkeit.",cProf:"Profil",cProfS:"Eigenes Bild als Avatar, Name, Wertung, Statistik und Erfolge.",cGames:"Bibliothek",cGamesS:"Suche, Filter, Notizen, Analyse, eigene Reihenfolge, Löschen mit Rückgängig.",cOnline:"Online",cOnlineS:"Matchmaking-Einstellungen werden gespeichert. Der Server kommt später.",continueG:"Partie fortsetzen",pausedS:"pausiert · Uhr steht",runningS:"Partie läuft",newGame:"Neue Partie",mode:"Modus",vsBot:"🤖 gegen Vort",selfPlay:"🤝 Allein",botVsBot:"👁 Vort vs Vort",botMaxT:"Vort (1000) — immer Maximum",botMaxS:"Tiefe 8 · 1800 ms · SEE-Abtäusche · ohne Vorgabe",color:"Deine Farbe",white:"Weiß",black:"Schwarz",rnd:"Zufall",timeCtrl:"Zeitkontrolle",start:"Partie starten",mouseHint:"🖱 Figur halten und ziehen oder Figur und dann Feld antippen.",touchHint:"📱 Figur antippen → Feld antippen. Ziehen ist auf Handys aus.",pauseHint:"⏸ Menü oder anderer Tab pausiert die Partie: Uhr steht, Vort wartet.",yourTurn:"Du bist dran",botThink:"Vort denkt…",paused:"Pause",pausedLong:"Uhr steht, Vort wartet. Die Partie wartet auf dich.",resume:"Fortsetzen",pause:"Pause",resign:"Aufgeben",draw:"Remis",hint:"Tipp",pgn:"PGN",flip:"Drehen",movesTitle:"Züge",check:"Schach!",mateW:"Matt! Weiß gewinnt",mateB:"Matt! Schwarz gewinnt",stale:"Patt — Remis",d50:"Remis: 50-Züge-Regel",dRep:"Remis: dreifache Wiederholung",dMat:"Remis: zu wenig Material",timeout:"Zeit abgelaufen",resignedS:"Partie aufgegeben",agreedDraw:"Remis nach Vereinbarung",noMoves:"Keine Züge",undone:"Zug zurückgenommen",offerSent:"Remis angeboten — Vort denkt",offerAuto:"Angebot zurück: Gegner hat gezogen",appearance:"SeitentHEMA",accent:"Akzent",bg:"Hintergrundfarbe",autoSurf:"🎨 Flächen aus Hintergrund",panelC:"Flächenfarbe",autoText:"🔤 Text automatisch",textC:"Textfarbe",boardT:"Brett",lightSq:"Helle Felder",darkSq:"Dunkle Felder",boardSize:"Brettgröße im Spiel",piecesT:"Figuren",whiteP:"Weiße Figuren",blackP:"Schwarze Figuren",outline:"Kontur",pScale:"Figurengröße",iface:"Oberfläche & Atmosphäre",fontS:"Textgröße",radius:"Eckenradius",glow:"Leuchten",grain:"Hintergrundkorn",anim:"Animationsgeschwindigkeit",vol:"Lautstärke",coords:"🔤 Koordinaten",evalBar:"📊 Bewertungsleiste",autoQ:"♛ Auto-Dame",book:"📖 Eröffnungsbuch",tactics:"🛡 Taktikprüfung",dragM:"🖐 Ziehen mit Maus",dragTouch:"Ziehen ist auf Handys aus: Konflikt mit Scrollen. Zwei Tipps nutzen.",dragMouse:"Ziehen geht mit der Maus. Auf dem Handy immer zwei Tipps.",lang:"Sprache",preview:"Live-Vorschau",previewNote:"Startstellung. Das Brett sieht genau wie im Spiel aus: Rahmen, Felder, Figuren, Koordinaten.",contrast:"Kontrast",lockedMsg:"Du hast nicht die nötigen Rechte für diese Funktion",onlineT:"Matchmaking",windowR:"Wertungsabstand",w50:"±50",w100:"±100",wAny:"Beliebig",category:"Zeitkategorie",bullet:"Bullet",blitz:"Blitz",rapid:"Schnell",classical:"Klassisch",rated:"Gewertet",unrated:"Ungewertet",serverOff:"Server noch nicht verbunden",serverOffS:"Deine Einstellungen sind gespeichert und werden genutzt, sobald online startet.",findGame:"Partie finden",profT:"Profil",createP:"Profil erstellen",name:"Name",avatar:"Avatar",upload:"Eigenes Bild hochladen",removeImg:"Bild entfernen",imgHint:"JPG, PNG, WebP oder GIF bis 8 MB. Mittig auf 160×160 zugeschnitten, bleibt im Browser.",country:"Land",bio:"Über dich",signIn:"Anmelden",signOut:"Profil wechseln",delProf:"Profil löschen",editP:"Bearbeiten",profilesHere:"Profile auf diesem Gerät",noProfiles:"Noch keine Profile.",rating:"Wertung",wins:"Siege",losses:"Niederlagen",draws:"Remis",gamesN:"Partien",avgAcc:"Ø Genauigkeit",streak:"Serie",achv:"Erfolge",recent:"Letzte Partien",ratingNote:"Die Wertung ändert sich nur online. Gegen Vort ist Training: Statistik ja, Wertung nein.",library:"Bibliothek",result:"Ergebnis",date:"Datum",opponent:"Gegner",accuracy:"Genauigkeit",opening:"Eröffnung",note:"Notiz",saveNote:"Notiz speichern",toBoard:"Aufs Brett",analyzeThis:"Analysieren",deleted:"Partien gelöscht",selected:"ausgewählt",saveFilter:"Filter speichern",emptyG:"Noch keine Partien. Spiele eine — sie wird im Profil gespeichert.",analyzeT:"Analyse",pastePgn:"PGN einfügen oder laufende Partie analysieren. Jeder Zug wird mit Vorts bestem Zug verglichen.",anPgn:"PGN analysieren",anCur:"Laufende Partie",analyzing:"läuft…",graph:"Grafik",best:"Bester Zug",good:"Gut",decent:"Solide",inacc:"Ungenauigkeit",mistake:"Fehler",blunder:"Patzer",forced:"Erzwungen",theory:"Buch",needPgn:"PGN einfügen",noGame:"Zuerst eine Partie spielen",openingsT:"Eröffnungsstudium",asWhite:"Mit Weiß",asBlack:"Mit Schwarz",autoPlay:"Auto",stopAuto:"Stopp",playHere:"Von hier spielen",discT:"⚠️ Willkommen bei VoChess",disc1:"Junges Projekt: Die Wertung kann abgezogen werden und sich laufend ändern.",disc2:"Der Eröffnungsbereich kann Fehler enthalten.",disc3:"Cheating oder unfaires Hochpushen setzt die Wertung auf 100.",disc4:"Bekannte Schachspieler können Name und Titel per Ticket mit Nachweis beantragen.",discHint:"Schließt in 2,5 s · tippen zum Schließen",nameShort:"Mindestens 2 Zeichen",nameTaken:"Dieser Name existiert schon",imgBad:"Bild nötig: JPG, PNG, WebP oder GIF",imgBig:"Datei größer als 8 MB",restored:"Wiederhergestellt",ready:"Bereit",demo:"Demo",manual:"Eigene Ordnung",newest:"Neueste zuerst",oldest:"Älteste zuerst",byAcc:"Nach Genauigkeit",byLen:"Nach Länge",allRes:"Alle",vAll:"Alle",vWins:"Siege",vClean:"Genauigkeit >85%",vWeek:"Diese Woche",loss:"Verlust",evalT:"Bew.",done:"fertig",achA:"Erster Sieg",achB:"Keine Patzer",achC:"Theoriekenner",achD:"Drei Siege",achE:"Dreierserie",achF:"Marathon",achG:"Wertung 400",achH:"Eigener Stil"},
-pt:{home:"Menu",play:"Jogar",pult:"Painel",open:"Aberturas",analyze:"Análise",games:"Partidas",profile:"Perfil",engine:"Motor",online:"Online",back:"Voltar",close:"Fechar",save:"Salvar",cancel:"Cancelar",del:"Excluir",undo:"Desfazer lance",reset:"Redefinir",random:"Aleatório",export:"Exportar",import:"Importar",copy:"Copiar",copied:"Copiado",search:"Buscar",tagline:"Um projeto de xadrez jovem. Totalmente grátis e personalizável: cores, fundo, tabuleiro, peças e avatar.",free:"100% grátis",themesN:"temas",boardsN:"tabuleiros",piecesN:"peças",guest:"Convidado",cNew:"Nova partida",cNewS:"Vort (1000) joga sempre no máximo. Escolha cor e ritmo.",cPult:"Painel e ajustes",cPultS:"Temas, fundo, tabuleiro, peças, idioma, som e comportamento num só lugar.",cOpen:"Aberturas",cOpenS:"20 aberturas com códigos ECO, linhas verificadas e explicação de cada lance.",cAn:"Análise",cAnS:"Cole um PGN e receba veredito por lance, gráfico e precisão.",cProf:"Perfil",cProfS:"Avatar com sua imagem, apelido, rating, estatísticas e conquistas.",cGames:"Biblioteca",cGamesS:"Busca, filtros, notas, análise, ordem própria e exclusão com desfazer.",cOnline:"Online",cOnlineS:"As configurações de pareamento são salvas. O servidor vem depois.",continueG:"Continuar partida",pausedS:"pausada · relógio parado",runningS:"partida em curso",newGame:"Nova partida",mode:"Modo",vsBot:"🤖 contra Vort",selfPlay:"🤝 Sozinho",botVsBot:"👁 Vort vs Vort",botMaxT:"Vort(1000) — sempre no máximo",botMaxS:"profundidade 8 · 1800 ms · trocas SEE · sem handicap",color:"Sua cor",white:"Brancas",black:"Pretas",rnd:"Aleatório",timeCtrl:"Ritmo",start:"Começar",mouseHint:"🖱 Segure a peça e arraste, ou toque na peça e depois na casa.",touchHint:"📱 Toque na peça → toque na casa. Arrastar está desativado no celular.",pauseHint:"⏸ Sair para o menu ou outra aba pausa a partida: relógio parado, Vort espera.",yourTurn:"Sua vez",botThink:"Vort pensando…",paused:"Pausa",pausedLong:"Relógio parado, Vort espera. A partida aguarda você.",resume:"Continuar",pause:"Pausar",resign:"Desistir",draw:"Empate",hint:"Dica",pgn:"PGN",flip:"Inverter",movesTitle:"Lances",check:"Xeque!",mateW:"Mate! Brancas vencem",mateB:"Mate! Pretas vencem",stale:"Afogamento — empate",d50:"Empate: regra dos 50 lances",dRep:"Empate: tripla repetição",dMat:"Empate: material insuficiente",timeout:"Tempo esgotado",resignedS:"Partida abandonada",agreedDraw:"Empate por acordo",noMoves:"Sem lances",undone:"Lance desfeito",offerSent:"Empate oferecido — Vort pensa",offerAuto:"Oferta retirada: o rival jogou",appearance:"Tema do site",accent:"Acento",bg:"Cor de fundo",autoSurf:"🎨 Painéis a partir do fundo",panelC:"Cor dos painéis",autoText:"🔤 Texto automático",textC:"Cor do texto",boardT:"Tabuleiro",lightSq:"Casas claras",darkSq:"Casas escuras",boardSize:"Tamanho do tabuleiro",piecesT:"Peças",whiteP:"Peças brancas",blackP:"Peças pretas",outline:"Contorno",pScale:"Tamanho das peças",iface:"Interface e atmosfera",fontS:"Escala do texto",radius:"Arredondamento",glow:"Brilho",grain:"Grão do fundo",anim:"Velocidade da animação",vol:"Volume",coords:"🔤 Coordenadas",evalBar:"📊 Barra de avaliação",autoQ:"♛ Dama automática",book:"📖 Livro de aberturas",tactics:"🛡 Controle tático",dragM:"🖐 Arrastar com mouse",dragTouch:"Arrastar está desativado no celular: conflita com a rolagem. Use dois toques.",dragMouse:"Arrastar funciona com mouse. No celular, sempre dois toques.",lang:"Idioma",preview:"Pré-visualização",previewNote:"Posição inicial. O tabuleiro é idêntico ao da partida: moldura, casas, peças e coordenadas.",contrast:"Contraste",lockedMsg:"Você não tem as permissões necessárias para usar esta função",onlineT:"Pareamento",windowR:"Diferença de rating",w50:"±50",w100:"±100",wAny:"Qualquer",category:"Categoria",bullet:"Bullet",blitz:"Blitz",rapid:"Rápida",classical:"Clássica",rated:"Com rating",unrated:"Sem rating",serverOff:"Servidor ainda não conectado",serverOffS:"Suas configurações já estão salvas e serão usadas quando o online chegar.",findGame:"Buscar partida",profT:"Perfil",createP:"Criar perfil",name:"Nome",avatar:"Avatar",upload:"Enviar sua imagem",removeImg:"Remover imagem",imgHint:"JPG, PNG, WebP ou GIF até 8 MB. Cortado em 160×160 e guardado neste navegador.",country:"País",bio:"Sobre você",signIn:"Entrar",signOut:"Trocar perfil",delProf:"Excluir perfil",editP:"Editar",profilesHere:"Perfis neste dispositivo",noProfiles:"Ainda não há perfis.",rating:"Rating",wins:"Vitórias",losses:"Derrotas",draws:"Empates",gamesN:"Partidas",avgAcc:"Precisão média",streak:"Sequência",achv:"Conquistas",recent:"Partidas recentes",ratingNote:"O rating só muda em partidas online. Contra Vort é treino: afeta estatísticas, não o rating.",library:"Biblioteca",result:"Resultado",date:"Data",opponent:"Adversário",accuracy:"Precisão",opening:"Abertura",note:"Nota",saveNote:"Salvar nota",toBoard:"No tabuleiro",analyzeThis:"Analisar",deleted:"Partidas excluídas",selected:"selecionadas",saveFilter:"Salvar filtro",emptyG:"Ainda sem partidas. Jogue uma e ela será salva no seu perfil.",analyzeT:"Análise",pastePgn:"Cole um PGN ou analise a partida atual. Cada lance é comparado ao melhor do Vort.",anPgn:"Analisar PGN",anCur:"Partida atual",analyzing:"em curso…",graph:"Gráfico",best:"Melhor lance",good:"Bom",decent:"Razoável",inacc:"Imprecisão",mistake:"Erro",blunder:"Grave",forced:"Forçado",theory:"Livro",needPgn:"Cole um PGN",noGame:"Jogue uma partida primeiro",openingsT:"Estudo de aberturas",asWhite:"Com brancas",asBlack:"Com pretas",autoPlay:"Auto",stopAuto:"Parar",playHere:"Jogar daqui",discT:"⚠️ Bem-vindo ao VoChess",disc1:"Projeto jovem: o rating pode ser descontado e mudar sempre.",disc2:"A seção de aberturas pode conter erros.",disc3:"Trapaça ou inflar rating redefine para 100.",disc4:"Xadristas conhecidos podem pedir apelido e título por ticket com prova.",discHint:"Fecha em 2,5 s · toque para fechar",nameShort:"Mínimo 2 caracteres",nameTaken:"Esse nome já existe",imgBad:"Precisa de imagem: JPG, PNG, WebP ou GIF",imgBig:"Arquivo maior que 8 MB",restored:"Restaurado",ready:"Pronto",demo:"demo",manual:"Ordem própria",newest:"Mais novas",oldest:"Mais antigas",byAcc:"Por precisão",byLen:"Por duração",allRes:"Qualquer",vAll:"Todas",vWins:"Vitórias",vClean:"Precisão >85%",vWeek:"Esta semana",loss:"Perda",evalT:"Aval",done:"pronto",achA:"Primeira vitória",achB:"Sem erros",achC:"Expert em teoria",achD:"Três vitórias",achE:"Sequência de três",achF:"Maratona",achG:"Rating 400",achH:"Estilo próprio"},
+pt:{home:"Menu",play:"Jogar",pult:"Painel",open:"Aberturas",analyze:"Análise",games:"Partidas",profile:"Perfil",engine:"Motor",online:"Online",back:"Voltar",close:"Fechar",save:"Salvar",cancel:"Cancelar",del:"Excluir",undo:"Desfazer lance",reset:"Redefinir",random:"Aleatório",export:"Exportar",import:"Importar",copy:"Copiar",copied:"Copiado",search:"Buscar",tagline:"Um projeto de xadrez jovem. Totalmente grátis e personalizável: cores, fundo, tabuleiro, peças e avatar.",free:"100% grátis",themesN:"temas",boardsN:"tabuleiros",piecesN:"peças",guest:"Convidado",cNew:"Nova partida",cNewS:"Vort (1000) joga sempre no máximo. Escolha cor e ritmo.",cPult:"Painel e ajustes",cPultS:"Temas, fundo, tabuleiro, peças, idioma, som e comportamento num só lugar.",cOpen:"Aberturas",cOpenS:"20 aberturas com códigos ECO, linhas verificadas e explicação de cada lance.",cAn:"Análise",cAnS:"Cole um PGN e receba veredito por lance, gráfico e precisão.",cProf:"Perfil",cProfS:"Avatar com sua imagem, apelido, rating, estatísticas e conquistas.",cGames:"Biblioteca",cGamesS:"Busca, filtros, notas, análise, ordem própria e exclusão com desfazer.",cOnline:"Online",cOnlineS:"As configurações de pareamento são salvas. O servidor vem depois.",continueG:"Continuar partida",pausedS:"pausada · relógio parado",runningS:"partida em curso",newGame:"Nova partida",mode:"Modo",vsBot:"🤖 contra Vort",selfPlay:"🤝 Sozinho",botVsBot:"👁 Vort vs Vort",botMaxT:"Vort (1000) — sempre no máximo",botMaxS:"profundidade 8 · 1800 ms · trocas SEE · sem handicap",color:"Sua cor",white:"Brancas",black:"Pretas",rnd:"Aleatório",timeCtrl:"Ritmo",start:"Começar",mouseHint:"🖱 Segure a peça e arraste, ou toque na peça e depois na casa.",touchHint:"📱 Toque na peça → toque na casa. Arrastar está desativado no celular.",pauseHint:"⏸ Sair para o menu ou outra aba pausa a partida: relógio parado, Vort espera.",yourTurn:"Sua vez",botThink:"Vort pensando…",paused:"Pausa",pausedLong:"Relógio parado, Vort espera. A partida aguarda você.",resume:"Continuar",pause:"Pausar",resign:"Desistir",draw:"Empate",hint:"Dica",pgn:"PGN",flip:"Inverter",movesTitle:"Lances",check:"Xeque!",mateW:"Mate! Brancas vencem",mateB:"Mate! Pretas vencem",stale:"Afogamento — empate",d50:"Empate: regra dos 50 lances",dRep:"Empate: tripla repetição",dMat:"Empate: material insuficiente",timeout:"Tempo esgotado",resignedS:"Partida abandonada",agreedDraw:"Empate por acordo",noMoves:"Sem lances",undone:"Lance desfeito",offerSent:"Empate oferecido — Vort pensa",offerAuto:"Oferta retirada: o rival jogou",appearance:"Tema do site",accent:"Acento",bg:"Cor de fundo",autoSurf:"🎨 Painéis a partir do fundo",panelC:"Cor dos painéis",autoText:"🔤 Texto automático",textC:"Cor do texto",boardT:"Tabuleiro",lightSq:"Casas claras",darkSq:"Casas escuras",boardSize:"Tamanho do tabuleiro",piecesT:"Peças",whiteP:"Peças brancas",blackP:"Peças pretas",outline:"Contorno",pScale:"Tamanho das peças",iface:"Interface e atmosfera",fontS:"Escala do texto",radius:"Arredondamento",glow:"Brilho",grain:"Grão do fundo",anim:"Velocidade da animação",vol:"Volume",coords:"🔤 Coordenadas",evalBar:"📊 Barra de avaliação",autoQ:"♛ Dama automática",book:"📖 Livro de aberturas",tactics:"🛡 Controle tático",dragM:"🖐 Arrastar com mouse",dragTouch:"Arrastar está desativado no celular: conflita com a rolagem. Use dois toques.",dragMouse:"Arrastar funciona com mouse. No celular, sempre dois toques.",lang:"Idioma",preview:"Pré-visualização",previewNote:"Posição inicial. O tabuleiro é idêntico ao da partida: moldura, casas, peças e coordenadas.",contrast:"Contraste",lockedMsg:"Você não tem as permissões necessárias para usar esta função",onlineT:"Pareamento",windowR:"Diferença de rating",w50:"±50",w100:"±100",wAny:"Qualquer",category:"Categoria",bullet:"Bullet",blitz:"Blitz",rapid:"Rápida",classical:"Clássica",rated:"Com rating",unrated:"Sem rating",serverOff:"Servidor ainda não conectado",serverOffS:"Suas configurações já estão salvas e serão usadas quando o online chegar.",findGame:"Buscar partida",profT:"Perfil",createP:"Criar perfil",name:"Nome",avatar:"Avatar",upload:"Enviar sua imagem",removeImg:"Remover imagem",imgHint:"JPG, PNG, WebP ou GIF até 8 MB. Cortado em 160×160 e guardado neste navegador.",country:"País",bio:"Sobre você",signIn:"Entrar",signOut:"Trocar perfil",delProf:"Excluir perfil",editP:"Editar",profilesHere:"Perfis neste dispositivo",noProfiles:"Ainda não há perfis.",rating:"Rating",wins:"Vitórias",losses:"Derrotas",draws:"Empates",gamesN:"Partidas",avgAcc:"Precisão média",streak:"Sequência",achv:"Conquistas",recent:"Partidas recentes",ratingNote:"O rating só muda em partidas online. Contra Vort é treino: afeta estatísticas, não o rating.",library:"Biblioteca",result:"Resultado",date:"Data",opponent:"Adversário",accuracy:"Precisão",opening:"Abertura",note:"Nota",saveNote:"Salvar nota",toBoard:"No tabuleiro",analyzeThis:"Analisar",deleted:"Partidas excluídas",selected:"selecionadas",saveFilter:"Salvar filtro",emptyG:"Ainda sem partidas. Jogue uma e ela será salva no seu perfil.",analyzeT:"Análise",pastePgn:"Cole um PGN ou analise a partida atual. Cada lance é comparado ao melhor do Vort.",anPgn:"Analisar PGN",anCur:"Partida atual",analyzing:"em curso…",graph:"Gráfico",best:"Melhor lance",good:"Bom",decent:"Razoável",inacc:"Imprecisão",mistake:"Erro",blunder:"Grave",forced:"Forçado",theory:"Livro",needPgn:"Cole um PGN",noGame:"Jogue uma partida primeiro",openingsT:"Estudo de aberturas",asWhite:"Com brancas",asBlack:"Com pretas",autoPlay:"Auto",stopAuto:"Parar",playHere:"Jogar daqui",discT:"⚠️ Bem-vindo ao VoChess",disc1:"Projeto jovem: o rating pode ser descontado e mudar sempre.",disc2:"A seção de aberturas pode conter erros.",disc3:"Trapaça ou inflar rating redefine para 100.",disc4:"Xadristas conhecidos podem pedir apelido e título por ticket com prova.",discHint:"Fecha em 2,5 s · toque para fechar",nameShort:"Mínimo 2 caracteres",nameTaken:"Esse nome já existe",imgBad:"Precisa de imagem: JPG, PNG, WebP ou GIF",imgBig:"Arquivo maior que 8 MB",restored:"Restaurado",ready:"Pronto",demo:"demo",manual:"Ordem própria",newest:"Mais novas",oldest:"Mais antigas",byAcc:"Por precisão",byLen:"Por duração",allRes:"Qualquer",vAll:"Todas",vWins:"Vitórias",vClean:"Precisão >85%",vWeek:"Esta semana",loss:"Perda",evalT:"Aval",done:"pronto",achA:"Primeira vitória",achB:"Sem erros",achC:"Expert em teoria",achD:"Três vitórias",achE:"Sequência de três",achF:"Maratona",achG:"Rating 400",achH:"Estilo próprio"},
 it:{home:"Menu",play:"Gioca",pult:"Pannello",open:"Aperture",analyze:"Analisi",games:"Partite",profile:"Profilo",engine:"Motore",online:"Online",back:"Indietro",close:"Chiudi",save:"Salva",cancel:"Annulla",del:"Elimina",undo:"Annulla mossa",reset:"Ripristina",random:"Casuale",export:"Esporta",import:"Importa",copy:"Copia",copied:"Copiato",search:"Cerca",tagline:"Un giovane progetto di scacchi. Completamente gratuito e personalizzabile: colori, sfondo, scacchiera, pezzi, avatar.",free:"100% gratis",themesN:"temi",boardsN:"scacchiere",piecesN:"set di pezzi",guest:"Ospite",cNew:"Nuova partita",cNewS:"Vort (1000) gioca sempre al massimo. Scegli colore e tempo.",cPult:"Pannello e impostazioni",cPultS:"Temi, sfondo, scacchiera, pezzi, lingua, audio e comportamento in un posto.",cOpen:"Aperture",cOpenS:"20 aperture con codici ECO, linee verificate e spiegazione di ogni mossa.",cAn:"Analisi",cAnS:"Incolla un PGN: verdetto per mossa, grafico e precisione.",cProf:"Profilo",cProfS:"Avatar con la tua immagine, nickname, rating, statistiche e obiettivi.",cGames:"Libreria",cGamesS:"Ricerca, filtri, note, analisi, ordine personale ed eliminazione annullabile.",cOnline:"Online",cOnlineS:"Le impostazioni di abbinamento vengono salvate. Il server arriverà dopo.",continueG:"Continua partita",pausedS:"in pausa · orologio fermo",runningS:"partita in corso",newGame:"Nuova partita",mode:"Modalità",vsBot:"🤖 contro Vort",selfPlay:"🤝 Da solo",botVsBot:"👁 Vort vs Vort",botMaxT:"Vort (1000) — sempre al massimo",botMaxS:"profondità 8 · 1800 ms · cambi SEE · senza handicap",color:"Il tuo colore",white:"Bianchi",black:"Neri",rnd:"Casuale",timeCtrl:"Tempo",start:"Inizia",mouseHint:"🖱 Tieni il pezzo e trascina, oppure tocca pezzo e casa.",touchHint:"📱 Tocca pezzo → tocca casa. Il trascinamento è disattivato su telefono.",pauseHint:"⏸ Uscire al menu o in un'altra scheda mette in pausa: orologio fermo, Vort attende.",yourTurn:"Tocca a te",botThink:"Vort pensa…",paused:"Pausa",pausedLong:"Orologio fermo, Vort attende. La partita ti aspetta.",resume:"Continua",pause:"Pausa",resign:"Abbandona",draw:"Patta",hint:"Suggerimento",pgn:"PGN",flip:"Ruota",movesTitle:"Mosse",check:"Scacco!",mateW:"Matto! Vincono i Bianchi",mateB:"Matto! Vincono i Neri",stale:"Stallo — patta",d50:"Patta: regola delle 50 mosse",dRep:"Patta: tripla ripetizione",dMat:"Patta: materiale insufficiente",timeout:"Tempo scaduto",resignedS:"Partita abbandonata",agreedDraw:"Patta per accordo",noMoves:"Nessuna mossa",undone:"Mossa annullata",offerSent:"Patta offerta — Vort pensa",offerAuto:"Offerta ritirata: l'avversario ha mosso",appearance:"Tema del sito",accent:"Accento",bg:"Colore di sfondo",autoSurf:"🎨 Pannelli dallo sfondo",panelC:"Colore pannelli",autoText:"🔤 Testo automatico",textC:"Colore testo",boardT:"Scacchiera",lightSq:"Case chiare",darkSq:"Case scure",boardSize:"Dimensione scacchiera",piecesT:"Pezzi",whiteP:"Pezzi bianchi",blackP:"Pezzi neri",outline:"Contorno",pScale:"Dimensione pezzi",iface:"Interfaccia e atmosfera",fontS:"Scala testo",radius:"Raggio angoli",glow:"Bagliore",grain:"Grana sfondo",anim:"Velocità animazione",vol:"Volume",coords:"🔤 Coordinate",evalBar:"📊 Barra valutazione",autoQ:"♛ Donna automatica",book:"📖 Libro aperture",tactics:"🛡 Controllo tattico",dragM:"🖐 Trascina col mouse",dragTouch:"Trascinamento disattivato su telefono: conflitto con lo scroll. Due tocchi.",dragMouse:"Il trascinamento va col mouse. Su telefono sempre due tocchi.",lang:"Lingua",preview:"Anteprima live",previewNote:"Posizione iniziale. La scacchiera è identica a quella in partita: cornice, case, pezzi, coordinate.",contrast:"Contrasto",lockedMsg:"Non hai i permessi necessari per usare questa funzione",onlineT:"Abbinamento",windowR:"Differenza rating",w50:"±50",w100:"±100",wAny:"Qualsiasi",category:"Categoria",bullet:"Bullet",blitz:"Blitz",rapid:"Rapid",classical:"Classica",rated:"Con rating",unrated:"Senza rating",serverOff:"Server non ancora collegato",serverOffS:"Le impostazioni sono già salvate e saranno usate all'avvio dell'online.",findGame:"Trova partita",profT:"Profilo",createP:"Crea profilo",name:"Nome",avatar:"Avatar",upload:"Carica la tua immagine",removeImg:"Rimuovi immagine",imgHint:"JPG, PNG, WebP o GIF fino a 8 MB. Ritagliata 160×160 e salvata in questo browser.",country:"Paese",bio:"Su di te",signIn:"Entra",signOut:"Cambia profilo",delProf:"Elimina profilo",editP:"Modifica",profilesHere:"Profili su questo dispositivo",noProfiles:"Ancora nessun profilo.",rating:"Rating",wins:"Vittorie",losses:"Sconfitte",draws:"Patte",gamesN:"Partite",avgAcc:"Precisione media",streak:"Serie",achv:"Obiettivi",recent:"Partite recenti",ratingNote:"Il rating cambia solo online. Contro Vort è allenamento: statistiche sì, rating no.",library:"Libreria",result:"Risultato",date:"Data",opponent:"Avversario",accuracy:"Precisione",opening:"Apertura",note:"Nota",saveNote:"Salva nota",toBoard:"In scacchiera",analyzeThis:"Analizza",deleted:"Partite eliminate",selected:"selezionate",saveFilter:"Salva filtro",emptyG:"Ancora nessuna partita. Giocane una: sarà salvata nel profilo.",analyzeT:"Analisi",pastePgn:"Incolla un PGN o analizza la partita attuale. Ogni mossa è confrontata con la migliore di Vort.",anPgn:"Analizza PGN",anCur:"Partita attuale",analyzing:"in corso…",graph:"Grafico",best:"Mossa migliore",good:"Buona",decent:"Discreta",inacc:"Imprecisione",mistake:"Errore",blunder:"Sbaglio",forced:"Forzata",theory:"Libro",needPgn:"Incolla un PGN",noGame:"Gioca prima una partita",openingsT:"Studio aperture",asWhite:"Con i Bianchi",asBlack:"Con i Neri",autoPlay:"Auto",stopAuto:"Stop",playHere:"Gioca da qui",discT:"⚠️ Benvenuto su VoChess",disc1:"Progetto giovane: il rating può essere sottratto e cambiare di continuo.",disc2:"La sezione aperture può contenere errori.",disc3:"Cheating o gonfiaggio del rating: reset a 100.",disc4:"Gli scacchisti noti possono chiedere nickname e titolo con un ticket e una prova.",discHint:"Si chiude in 2,5 s · tocca per chiudere",nameShort:"Almeno 2 caratteri",nameTaken:"Nome già esistente",imgBad:"Serve un'immagine: JPG, PNG, WebP o GIF",imgBig:"File oltre 8 MB",restored:"Ripristinato",ready:"Pronto",demo:"demo",manual:"Ordine personale",newest:"Più recenti",oldest:"Più vecchie",byAcc:"Per precisione",byLen:"Per lunghezza",allRes:"Qualsiasi",vAll:"Tutte",vWins:"Vittorie",vClean:"Precisione >85%",vWeek:"Questa settimana",loss:"Perdita",evalT:"Val",done:"fatto",achA:"Prima vittoria",achB:"Senza sbagli",achC:"Esperto di teoria",achD:"Tre vittorie",achE:"Serie di tre",achF:"Maratona",achG:"Rating 400",achH:"Stile proprio"},
 zh:{home:"菜单",play:"对局",pult:"控制台",open:"开局",analyze:"分析",games:"棋局",profile:"资料",engine:"引擎",online:"在线",back:"返回",close:"关闭",save:"保存",cancel:"取消",del:"删除",undo:"撤销着法",reset:"重置",random:"随机",export:"导出",import:"导入",copy:"复制",copied:"已复制",search:"搜索",tagline:"一个年轻的国际象棋项目。完全免费，可全面自定义：站点配色、背景、棋盘、棋子、头像。",free:"100% 免费",themesN:"主题",boardsN:"棋盘",piecesN:"棋子套装",guest:"访客",cNew:"新对局",cNewS:"Vort（1000）始终全力对弈。选择颜色与时限。",cPult:"控制台与设置",cPultS:"主题、背景、棋盘、棋子、语言、声音与行为，集中一处。",cOpen:"开局",cOpenS:"20 个开局，含 ECO 编码、校验过的线路与每步讲解。",cAn:"对局分析",cAnS:"粘贴 PGN，获得每步评价、曲线与准确率。",cProf:"资料",cProfS:"自定义图片头像、昵称、等级分、统计与成就。",cGames:"棋局库",cGamesS:"搜索、筛选、备注、分析、自定义排序与可撤销删除。",cOnline:"在线",cOnlineS:"匹配设置已保存，服务器稍后接入。",continueG:"继续对局",pausedS:"已暂停 · 计时停止",runningS:"对局进行中",newGame:"新对局",mode:"模式",vsBot:"🤖 对战 Vort",selfPlay:"🤝 自我对弈",botVsBot:"👁 Vort 对 Vort",botMaxT:"Vort（1000）— 始终最强",botMaxS:"深度 8 · 1800 毫秒 · SEE 兑子 · 不让子",color:"你的颜色",white:"白方",black:"黑方",rnd:"随机",timeCtrl:"时限",start:"开始对局",mouseHint:"🖱 按住棋子拖动，或点击棋子再点目标格。",touchHint:"📱 点击棋子 → 点击格子。手机上已禁用拖动。",pauseHint:"⏸ 返回菜单或切换标签会暂停对局：计时停止，Vort 等待。",yourTurn:"轮到你",botThink:"Vort 思考中…",paused:"暂停",pausedLong:"计时已停，Vort 等待。对局为你保留。",resume:"继续",pause:"暂停",resign:"认输",draw:"和棋",hint:"提示",pgn:"PGN",flip:"翻转",movesTitle:"着法",check:"将军！",mateW:"将死！白方胜",mateB:"将死！黑方胜",stale:"逼和 — 平局",d50:"和棋：50 步规则",dRep:"和棋：三次重复",dMat:"和棋：子力不足",timeout:"超时",resignedS:"已认输",agreedDraw:"协议和棋",noMoves:"无着法",undone:"已撤销",offerSent:"已提和 — Vort 思考中",offerAuto:"提和取消：对手已走子",appearance:"站点主题",accent:"强调色",bg:"背景颜色",autoSurf:"🎨 面板色由背景推导",panelC:"面板颜色",autoText:"🔤 文字自动配色",textC:"文字颜色",boardT:"棋盘",lightSq:"浅色格",darkSq:"深色格",boardSize:"对局棋盘尺寸",piecesT:"棋子",whiteP:"白棋颜色",blackP:"黑棋颜色",outline:"描边",pScale:"棋子大小",iface:"界面与氛围",fontS:"文字缩放",radius:"圆角",glow:"光晕",grain:"背景颗粒",anim:"动画速度",vol:"音量",coords:"🔤 棋盘坐标",evalBar:"📊 评估条",autoQ:"♛ 自动升后",book:"📖 开局库",tactics:"🛡 战术检查",dragM:"🖐 鼠标拖动",dragTouch:"手机已禁用拖动：与滚动冲突。请用两次点击。",dragMouse:"拖动仅支持鼠标。手机上始终两次点击。",lang:"界面语言",preview:"实时预览",previewNote:"初始局面。棋盘与对局中完全一致：边框、格子、棋子与坐标。",contrast:"文字对比度",lockedMsg:"你没有使用此功能所需的权限",onlineT:"在线匹配",windowR:"等级分差",w50:"±50",w100:"±100",wAny:"任意",category:"时间类别",bullet:"超快棋",blitz:"快棋",rapid:"慢棋",classical:"古典",rated:"计分",unrated:"不计分",serverOff:"服务器尚未接入",serverOffS:"匹配设置已保存，上线后即可使用。",findGame:"寻找对局",profT:"资料",createP:"创建资料",name:"昵称",avatar:"头像",upload:"上传自己的图片",removeImg:"移除图片",imgHint:"JPG、PNG、WebP 或 GIF，最大 8 MB。居中裁剪为 160×160，保存在本浏览器。",country:"国家",bio:"简介",signIn:"登录",signOut:"切换资料",delProf:"删除资料",editP:"编辑",profilesHere:"本设备上的资料",noProfiles:"暂无资料。",rating:"等级分",wins:"胜",losses:"负",draws:"和",gamesN:"对局数",avgAcc:"平均准确率",streak:"连胜",achv:"成就",recent:"最近对局",ratingNote:"等级分只在在线对局中变动。与 Vort 的对局是训练：影响统计，不影响等级分。",library:"棋局库",result:"结果",date:"日期",opponent:"对手",accuracy:"准确率",opening:"开局",note:"备注",saveNote:"保存备注",toBoard:"放到棋盘",analyzeThis:"分析",deleted:"已删除对局",selected:"已选",saveFilter:"保存筛选",emptyG:"暂无对局。下一局后会保存到你的资料。",analyzeT:"对局分析",pastePgn:"粘贴 PGN 或分析当前对局。每步都与 Vort 的最佳着法比较。",anPgn:"分析 PGN",anCur:"当前对局",analyzing:"进行中…",graph:"评估曲线",best:"最佳着法",good:"好棋",decent:"尚可",inacc:"不精确",mistake:"失误",blunder:"严重失误",forced:"强制",theory:"开局库",needPgn:"请粘贴 PGN",noGame:"请先下一局",openingsT:"开局学习",asWhite:"执白",asBlack:"执黑",autoPlay:"自动",stopAuto:"停止",playHere:"从此处开始",discT:"⚠️ 欢迎来到 VoChess",disc1:"项目尚新：等级分可能被扣除并持续变化。",disc2:"开局部分可能存在错误。",disc3:"作弊或不当刷分将把等级分重置为 100。",disc4:"知名棋手可申请昵称与头衔 — 请提交带证明的工单。",discHint:"2.5 秒后关闭 · 点击可关闭",nameShort:"至少 2 个字符",nameTaken:"该昵称已存在",imgBad:"需要图片：JPG、PNG、WebP 或 GIF",imgBig:"文件超过 8 MB",restored:"已恢复",ready:"就绪",demo:"演示",manual:"自定义排序",newest:"最新优先",oldest:"最旧优先",byAcc:"按准确率",byLen:"按长度",allRes:"任意结果",vAll:"全部",vWins:"胜局",vClean:"准确率 >85%",vWeek:"本周",loss:"损失",evalT:"评估",done:"完成",achA:"首胜",achB:"零失误",achC:"理论专家",achD:"三胜",achE:"三连胜",achF:"马拉松",achG:"等级分 400",achH:"自定义风格"},
 ja:{home:"メニュー",play:"対局",pult:"コンソール",open:"定跡",analyze:"解析",games:"棋譜",profile:"プロフィール",engine:"エンジン",online:"オンライン",back:"戻る",close:"閉じる",save:"保存",cancel:"キャンセル",del:"削除",undo:"手を戻す",reset:"リセット",random:"ランダム",export:"書き出し",import:"読み込み",copy:"コピー",copied:"コピーしました",search:"検索",tagline:"生まれたばかりのチェスプロジェクト。完全無料で、サイト色・背景・盤・駒・アバターをすべて自由に設定できます。",free:"100% 無料",themesN:"テーマ",boardsN:"盤面",piecesN:"駒セット",guest:"ゲスト",cNew:"新規対局",cNewS:"Vort（1000）は常に全力。色と持ち時間を選択。",cPult:"コンソールと設定",cPultS:"テーマ・背景・盤・駒・言語・音・挙動を一か所に。",cOpen:"定跡",cOpenS:"20 の定跡。ECO コード、検証済み手順、各手の解説付き。",cAn:"対局解析",cAnS:"PGN を貼ると各手の評価、グラフ、精度が出ます。",cProf:"プロフィール",cProfS:"自分の画像アバター、名前、レーティング、統計、実績。",cGames:"棋譜ライブラリ",cGamesS:"検索、絞り込み、メモ、解析、並べ替え、取り消せる削除。",cOnline:"オンライン",cOnlineS:"マッチ設定は保存されます。サーバーは後日。",continueG:"対局を続ける",pausedS:"一時停止 · 時計停止",runningS:"対局中",newGame:"新規対局",mode:"モード",vsBot:"🤖 Vort と対局",selfPlay:"🤝 一人で",botVsBot:"👁 Vort 同士",botMaxT:"Vort（1000）— 常に最大",botMaxS:"深さ 8 · 1800ms · SEE 交換 · 手加減なし",color:"あなたの色",white:"白",black:"黒",rnd:"ランダム",timeCtrl:"持ち時間",start:"対局開始",mouseHint:"🖱 駒を長押ししてドラッグ、または駒→マスの順にタップ。",touchHint:"📱 駒をタップ → マスをタップ。スマホではドラッグ無効。",pauseHint:"⏸ メニューや別タブへ移ると一時停止。時計が止まり Vort は待ちます。",yourTurn:"あなたの番",botThink:"Vort 思考中…",paused:"一時停止",pausedLong:"時計停止、Vort は待機中。対局は保持されています。",resume:"再開",pause:"一時停止",resign:"投了",draw:"引き分け",hint:"ヒント",pgn:"PGN",flip:"反転",movesTitle:"手順",check:"王手！",mateW:"詰み！白の勝ち",mateB:"詰み！黒の勝ち",stale:"ステイルメイト — 引き分け",d50:"引き分け：50 手ルール",dRep:"引き分け：三回同形",dMat:"引き分け：駒不足",timeout:"時間切れ",resignedS:"投了しました",agreedDraw:"合意による引き分け",noMoves:"手がありません",undone:"手を戻しました",offerSent:"引き分け提案 — Vort 思考中",offerAuto:"提案取消：相手が指しました",appearance:"サイトテーマ",accent:"アクセント",bg:"背景色",autoSurf:"🎨 パネル色を背景から生成",panelC:"パネル色",autoText:"🔤 文字色を自動",textC:"文字色",boardT:"盤",lightSq:"明るいマス",darkSq:"暗いマス",boardSize:"対局の盤サイズ",piecesT:"駒",whiteP:"白駒の色",blackP:"黒駒の色",outline:"輪郭",pScale:"駒の大きさ",iface:"UI と雰囲気",fontS:"文字サイズ",radius:"角の丸み",glow:"グロー",grain:"背景の粒子",anim:"アニメ速度",vol:"音量",coords:"🔤 座標",evalBar:"📊 評価バー",autoQ:"♛ 自動クイーン",book:"📖 定跡ブック",tactics:"🛡 戦術チェック",dragM:"🖐 マウスでドラッグ",dragTouch:"スマホではドラッグ無効：スクロールと競合します。2 回タップで。",dragMouse:"ドラッグはマウス用。スマホは常に 2 回タップ。",lang:"表示言語",preview:"ライブプレビュー",previewNote:"初期局面。対局と同じ枠・マス・駒・座標で表示されます。",contrast:"文字コントラスト",lockedMsg:"この機能を使う権限がありません",onlineT:"オンラインマッチ",windowR:"レーティング差",w50:"±50",w100:"±100",wAny:"指定なし",category:"時間カテゴリ",bullet:"バレット",blitz:"ブリッツ",rapid:"ラピッド",classical:"クラシカル",rated:"レート対象",unrated:"レート対象外",serverOff:"サーバー未接続",serverOffS:"設定は保存済みで、オンライン開始時に使われます。",findGame:"対局を探す",profT:"プロフィール",createP:"プロフィール作成",name:"名前",avatar:"アバター",upload:"自分の画像をアップロード",removeImg:"画像を外す",imgHint:"JPG/PNG/WebP/GIF、8MB まで。中央 160×160 に切り抜き、このブラウザに保存。",country:"国",bio:"自己紹介",signIn:"ログイン",signOut:"プロフィール切替",delProf:"プロフィール削除",editP:"編集",profilesHere:"この端末のプロフィール",noProfiles:"まだありません。",rating:"レーティング",wins:"勝",losses:"敗",draws:"分",gamesN:"対局数",avgAcc:"平均精度",streak:"連勝",achv:"実績",recent:"最近の対局",ratingNote:"レーティングはオンライン対局でのみ変動。Vort 戦は練習で、統計には反映されますがレートは動きません。",library:"棋譜ライブラリ",result:"結果",date:"日付",opponent:"相手",accuracy:"精度",opening:"定跡",note:"メモ",saveNote:"メモを保存",toBoard:"盤へ",analyzeThis:"解析",deleted:"対局を削除",selected:"選択中",saveFilter:"絞り込みを保存",emptyG:"まだ対局がありません。一局指すとプロフィールに保存されます。",analyzeT:"対局解析",pastePgn:"PGN を貼るか現在の対局を解析。各手を Vort の最善手と比較します。",anPgn:"PGN を解析",anCur:"現在の対局",analyzing:"実行中…",graph:"評価グラフ",best:"最善手",good:"良い手",decent:"まずまず",inacc:"不正確",mistake:"悪手",blunder:"大悪手",forced:"強制手",theory:"定跡",needPgn:"PGN を貼ってください",noGame:"先に対局してください",openingsT:"定跡学習",asWhite:"白番",asBlack:"黒番",autoPlay:"自動",stopAuto:"停止",playHere:"ここから対局",discT:"⚠️ VoChess へようこそ",disc1:"新しいプロジェクトです。レーティングは減ったり変わり続けます。",disc2:"定跡セクションには誤りがある場合があります。",disc3:"不正やレート操作はレーティングを 100 にリセットします。",disc4:"著名な棋士は名前と称号を申請できます。証明付きチケットをお送りください。",discHint:"2.5 秒で閉じます · タップで閉じる",nameShort:"2 文字以上",nameTaken:"その名前は既にあります",imgBad:"画像が必要：JPG/PNG/WebP/GIF",imgBig:"8MB を超えています",restored:"復元しました",ready:"準備完了",demo:"デモ",manual:"手動順",newest:"新しい順",oldest:"古い順",byAcc:"精度順",byLen:"手数順",allRes:"すべて",vAll:"すべて",vWins:"勝利",vClean:"精度 >85%",vWeek:"今週",loss:"損失",evalT:"評価",done:"完了",achA:"初勝利",achB:"大悪手なし",achC:"定跡の達人",achD:"3 勝",achE:"3 連勝",achF:"マラソン",achG:"レート 400",achH:"自分のスタイル"},
 ko:{home:"메뉴",play:"대국",pult:"콘솔",open:"오프닝",analyze:"분석",games:"기보",profile:"프로필",engine:"엔진",online:"온라인",back:"뒤로",close:"닫기",save:"저장",cancel:"취소",del:"삭제",undo:"수 무르기",reset:"초기화",random:"무작위",export:"내보내기",import:"가져오기",copy:"복사",copied:"복사됨",search:"검색",tagline:"이제 시작한 체스 프로젝트. 완전 무료이며 사이트 색, 배경, 보드, 기물, 아바타를 모두 자유롭게 설정할 수 있습니다.",free:"100% 무료",themesN:"테마",boardsN:"보드",piecesN:"기물 세트",guest:"게스트",cNew:"새 대국",cNewS:"Vort(1000)는 항상 전력으로 둡니다. 색과 시간 제한을 고르세요.",cPult:"콘솔 및 설정",cPultS:"테마, 배경, 보드, 기물, 언어, 소리, 동작을 한곳에서.",cOpen:"오프닝",cOpenS:"ECO 코드와 검증된 수순, 수마다 해설이 있는 20개 오프닝.",cAn:"대국 분석",cAnS:"PGN을 붙이면 수별 평가, 그래프, 정확도가 나옵니다.",cProf:"프로필",cProfS:"내 이미지 아바타, 닉네임, 레이팅, 통계, 업적.",cGames:"기보 라이브러리",cGamesS:"검색, 필터, 메모, 분석, 사용자 정렬, 되돌릴 수 있는 삭제.",cOnline:"온라인",cOnlineS:"매칭 설정은 저장됩니다. 서버는 나중에 연결됩니다.",continueG:"대국 이어하기",pausedS:"일시정지 · 시계 멈춤",runningS:"대국 진행 중",newGame:"새 대국",mode:"모드",vsBot:"🤖 Vort와 대국",selfPlay:"🤝 혼자 두기",botVsBot:"👁 Vort 대 Vort",botMaxT:"Vort(1000) — 항상 최대",botMaxS:"깊이 8 · 1800ms · SEE 교환 · 양보 없음",color:"내 색",white:"백",black:"흑",rnd:"무작위",timeCtrl:"시간 제한",start:"대국 시작",mouseHint:"🖱 기물을 눌러 끌거나, 기물 → 칸 순서로 누르세요.",touchHint:"📱 기물 누르기 → 칸 누르기. 휴대폰에서는 끌기 비활성화.",pauseHint:"⏸ 메뉴나 다른 탭으로 나가면 일시정지됩니다. 시계가 멈추고 Vort가 기다립니다.",yourTurn:"당신 차례",botThink:"Vort 생각 중…",paused:"일시정지",pausedLong:"시계가 멈추고 Vort가 기다립니다. 대국은 그대로입니다.",resume:"계속",pause:"일시정지",resign:"기권",draw:"무승부",hint:"힌트",pgn:"PGN",flip:"뒤집기",movesTitle:"수순",check:"체크!",mateW:"체크메이트! 백 승",mateB:"체크메이트! 흑 승",stale:"스테일메이트 — 무승부",d50:"무승부: 50수 규칙",dRep:"무승부: 3회 반복",dMat:"무승부: 기물 부족",timeout:"시간 초과",resignedS:"기권했습니다",agreedDraw:"합의 무승부",noMoves:"수가 없습니다",undone:"수를 물렀습니다",offerSent:"무승부 제안 — Vort 생각 중",offerAuto:"제안 철회: 상대가 두었습니다",appearance:"사이트 테마",accent:"강조색",bg:"배경색",autoSurf:"🎨 배경에서 패널색 생성",panelC:"패널색",autoText:"🔤 글자색 자동",textC:"글자색",boardT:"보드",lightSq:"밝은 칸",darkSq:"어두운 칸",boardSize:"대국 보드 크기",piecesT:"기물",whiteP:"백 기물색",blackP:"흑 기물색",outline:"외곽선",pScale:"기물 크기",iface:"인터페이스와 분위기",fontS:"글자 크기",radius:"모서리 둥글기",glow:"광채",grain:"배경 그레인",anim:"애니메이션 속도",vol:"음량",coords:"🔤 좌표",evalBar:"📊 평가 바",autoQ:"♛ 자동 퀸",book:"📖 오프닝 북",tactics:"🛡 전술 검사",dragM:"🖐 마우스로 끌기",dragTouch:"휴대폰에서는 끌기 비활성화: 스크롤과 충돌합니다. 두 번 누르세요.",dragMouse:"끌기는 마우스 전용입니다. 휴대폰은 항상 두 번 누르기.",lang:"언어",preview:"실시간 미리보기",previewNote:"시작 위치. 대국과 동일한 틀, 칸, 기물, 좌표로 보입니다.",contrast:"글자 대비",lockedMsg:"이 기능을 사용할 권한이 없습니다",onlineT:"온라인 매칭",windowR:"레이팅 차이",w50:"±50",w100:"±100",wAny:"제한 없음",category:"시간 분류",bullet:"불릿",blitz:"블리츠",rapid:"래피드",classical:"클래식",rated:"레이팅 반영",unrated:"레이팅 미반영",serverOff:"서버 아직 미연결",serverOffS:"설정은 이미 저장되며 온라인이 열리면 사용됩니다.",findGame:"대국 찾기",profT:"프로필",createP:"프로필 만들기",name:"이름",avatar:"아바타",upload:"내 이미지 올리기",removeImg:"이미지 제거",imgHint:"JPG/PNG/WebP/GIF, 최대 8MB. 가운데 160×160으로 잘라 이 브라우저에 저장됩니다.",country:"국가",bio:"소개",signIn:"들어가기",signOut:"프로필 전환",delProf:"프로필 삭제",editP:"수정",profilesHere:"이 기기의 프로필",noProfiles:"아직 프로필이 없습니다.",rating:"레이팅",wins:"승",losses:"패",draws:"무",gamesN:"대국 수",avgAcc:"평균 정확도",streak:"연승",achv:"업적",recent:"최근 대국",ratingNote:"레이팅은 온라인 대국에서만 변합니다. Vort전은 훈련으로 통계에는 반영되지만 레이팅은 그대로입니다.",library:"기보 라이브러리",result:"결과",date:"날짜",opponent:"상대",accuracy:"정확도",opening:"오프닝",note:"메모",saveNote:"메모 저장",toBoard:"보드로",analyzeThis:"분석",deleted:"대국 삭제됨",selected:"선택됨",saveFilter:"필터 저장",emptyG:"아직 대국이 없습니다. 한 판 두면 프로필에 저장됩니다.",analyzeT:"대국 분석",pastePgn:"PGN을 붙이거나 현재 대국을 분석하세요. 각 수를 Vort의 최선 수와 비교합니다.",anPgn:"PGN 분석",anCur:"현재 대국",analyzing:"진행 중…",graph:"평가 그래프",best:"최선 수",good:"좋은 수",decent:"무난",inacc:"부정확",mistake:"실수",blunder:"큰 실수",forced:"강제 수",theory:"정석",needPgn:"PGN을 붙여주세요",noGame:"먼저 대국을 두세요",openingsT:"오프닝 학습",asWhite:"백으로",asBlack:"흑으로",autoPlay:"자동",stopAuto:"정지",playHere:"여기서 두기",discT:"⚠️ VoChess에 오신 것을 환영합니다",disc1:"초기 프로젝트입니다. 레이팅은 깎이거나 계속 변할 수 있습니다.",disc2:"오프닝 부분에는 오류가 있을 수 있습니다.",disc3:"치팅이나 부당한 레이팅 상승은 레이팅을 100으로 초기화합니다.",disc4:"유명棋사는 증빙이 있는 티켓으로 닉네임과 칭호를 신청할 수 있습니다.",discHint:"2.5초 후 닫힘 · 눌러서 닫기",nameShort:"2자 이상",nameTaken:"이미 있는 이름입니다",imgBad:"이미지 필요: JPG/PNG/WebP/GIF",imgBig:"8MB를 넘습니다",restored:"복원됨",ready:"준비",demo:"데모",manual:"사용자 정렬",newest:"최신순",oldest:"오래된순",byAcc:"정확도순",byLen:"길이순",allRes:"모든 결과",vAll:"전체",vWins:"승리",vClean:"정확도 >85%",vWeek:"이번 주",loss:"손실",evalT:"평가",done:"완료",achA:"첫 승",achB:"큰 실수 없음",achC:"정석 전문가",achD:"3승",achE:"3연승",achF:"마라톤",achG:"레이팅 400",achH:"나만의 스타일"}
 };
-const EXTRA={
-ru:{brilliant:"Блестящий",excellent:"Отличный",playMenu:"Играть",playMenuS:"С ботом или по сети",playBot:"С ботом",playNet:"По сети",srvPlayer:"Игрок сервера"},
-en:{brilliant:"Brilliant",excellent:"Excellent",playMenu:"Play",playMenuS:"Vs bot or online",playBot:"Vs bot",playNet:"Online",srvPlayer:"Server player"},
-es:{brilliant:"Brillante",excellent:"Excelente",playMenu:"Jugar",playMenuS:"Con bot o en línea",playBot:"Con bot",playNet:"En línea",srvPlayer:"Jugador del servidor"},
-fr:{brilliant:"Brillant",excellent:"Excellent",playMenu:"Jouer",playMenuS:"Contre bot ou en ligne",playBot:"Contre bot",playNet:"En ligne",srvPlayer:"Joueur serveur"},
-de:{brilliant:"Brillant",excellent:"Exzellent",playMenu:"Spielen",playMenuS:"Gegen Bot oder online",playBot:"Gegen Bot",playNet:"Online",srvPlayer:"Server-Spieler"},
-pt:{brilliant:"Brilhante",excellent:"Excelente",playMenu:"Jogar",playMenuS:"Com bot ou online",playBot:"Com bot",playNet:"Online",srvPlayer:"Jogador do servidor"},
-it:{brilliant:"Brillante",excellent:"Eccellente",playMenu:"Gioca",playMenuS:"Con bot o online",playBot:"Con bot",playNet:"Online",srvPlayer:"Giocatore server"},
-zh:{brilliant:"精彩",excellent:"优秀",playMenu:"对局",playMenuS:"与bot或在线",playBot:"与bot",playNet:"在线",srvPlayer:"服务器玩家"},
-ja:{brilliant:"好手",excellent:"秀逸",playMenu:"対局",playMenuS:"ボットまたはオンライン",playBot:"ボットと",playNet:"オンライン",srvPlayer:"サーバーのプレイヤー"},
-ko:{brilliant:"환상수",excellent:"우수",playMenu:"대국",playMenuS:"봇 또는 온라인",playBot:"봇과",playNet:"온라인",srvPlayer:"서버 플레이어"}};
-for(const ek in EXTRA)Object.assign(I18N[ek],EXTRA[ek]);
 const LANGS={ru:"🇷🇺 Русский",en:"🇬🇧 English",es:"🇪🇸 Español",fr:"🇫🇷 Français",de:"🇩🇪 Deutsch",pt:"🇵🇹 Português",it:"🇮🇹 Italiano",zh:"🇨🇳 中文",ja:"🇯🇵 日本語",ko:"🇰🇷 한국어"};
 const COUNTRIES=["🇷🇺 Россия","🇺🇦 Україна","🇧🇾 Беларусь","🇰🇿 Қазақстан","🇺🇸 USA","🇬🇧 UK","🇩🇪 Deutschland","🇫🇷 France","🇪🇸 España","🇮🇹 Italia","🇵🇱 Polska","🇮🇳 India","🇨🇳 中国","🇯🇵 日本","🇰🇷 한국","🌍 Other"];
 function detectLang(){
@@ -244,6 +697,7 @@ function hsl2h(h,s,l){h=((h%360)+360)%360;const c=(1-Math.abs(2*l-1))*s,x=c*(1-M
 if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}
 return r2h((r+m)*255,(g+m)*255,(b+m)*255)}
 function rotate(hex,deg,ds,dl){const[r,g,b]=h2r(hex);const[h,s,l]=r2hsl(r,g,b);return hsl2h(h+deg,clamp(s+(ds||0),0,1),clamp(l+(dl||0),.08,.92))}
+
 /* ═════ настройки ═════ */
 const THEMES=[
 {id:'espresso',n:'Espresso',bg:'#0b0908',acc:'#ffab2e',sqL:'#efd9b4',sqD:'#a97a52',pw:'#fffaf0',pb:'#2a211a',po:'#4a3524'},
@@ -315,6 +769,7 @@ st.setProperty('--glow',T.glow/100);st.setProperty('--grain',T.grain/100);st.set
 st.setProperty('--rad',T.rad+'px');st.setProperty('--fs',T.fs/100);st.setProperty('--psc',T.psc);
 document.body.dataset.motion=T.motion?'1':'0';document.body.dataset.drag=(T.drag&&!COARSE)?'1':'0';
 const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',bg)}
+
 /* ═════ ядро ═════ */
 function VortexCore(){
 var VAL=[0,100,320,330,500,900,0],MATE=30000,INF=1e9;
@@ -535,7 +990,89 @@ const C=VortexCore();
 const pt=C.pt,pc=C.pc,sqName=C.sqName,sqIndex=C.sqIndex,legal=C.legal,doMove=C.doMove,undoMove=C.undoMove,
 inCheck=C.inCheck,findKing=C.findKing,toFEN=C.toFEN,fromFEN=C.fromFEN,uci=C.uci,toSAN=C.toSAN,parseSAN=C.parseSAN,
 newPos=C.newPos,cloneP=p=>C.mk(C.snap(p)),VAL=C.VAL;
-const fenKey=p=>{const f=toFEN(p).split(" ");return f[0]+" "+f[1]+" "+f[2]+" "+f[3]
+const fenKey=p=>{const f=toFEN(p).split(" ");return f[0]+" "+f[1]+" "+f[2]+" "+f[3]};
+let WK=null,wkJobs=new Map(),wkId=0;
+(function(){try{
+const glue='var C=('+VortexCore.toString()+')();self.onmessage=function(e){var d=e.data;'+
+'if(d.t==="s"){var r;try{r=C.search(C.mk(d.p),d.o,function(i){self.postMessage({id:d.id,t:"i",i:i})})}catch(x){r=C.quick(C.mk(d.p))}self.postMessage({id:d.id,t:"d",r:r});return}'+
+'if(d.t==="p"){try{self.postMessage({id:d.id,t:"d",r:{n:C.perft(C.mk(d.p),d.d)}})}catch(x){self.postMessage({id:d.id,t:"d",r:{n:0}})}}};';
+WK=new Worker(URL.createObjectURL(new Blob([glue],{type:"text/javascript"})));
+WK.onmessage=e=>{const d=e.data,j=wkJobs.get(d.id);if(!j)return;
+if(d.t==="i"){if(j.info)j.info(d.i);return}wkJobs.delete(d.id);clearTimeout(j.to);j.res(d.r)};
+WK.onerror=()=>{WK=null}}catch(e){WK=null}})();
+function calc(p,opts,info){
+const st=C.snap(p),o=Object.assign({tactics:!!T.tactics},opts);
+const fb=()=>C.search(cloneP(p),Object.assign({},o,{time:420,depth:4}));
+if(WK)return new Promise(res=>{const id=++wkId;
+const to=setTimeout(()=>{wkJobs.delete(id);res(fb())},(o.time||1800)+4500);
+wkJobs.set(id,{res:r=>{clearTimeout(to);res(r)},info,to});
+try{WK.postMessage({t:"s",id,p:st,o})}catch(e){wkJobs.delete(id);clearTimeout(to);res(fb())}});
+return new Promise(res=>setTimeout(()=>res(C.search(cloneP(p),Object.assign({},o,{time:Math.min(o.time||600,600)}),info)),10))}
+
+/* ═════ фигуры ═════ */
+const SHAPES={
+P:'<circle cx="22.5" cy="13" r="5.6"/><path d="M17.4 19h10.2l-1.4 6c3 3 4.6 7 5.1 12H13.7c.5-5 2.1-9 5.1-12z"/><rect x="11" y="36.5" width="23" height="5" rx="2.2"/>',
+R:'<path d="M12 11H16.5V14.3H20.25V11H24.75V14.3H28.5V11H33V19.5L28 22.5V33.5L31 37H14L17 33.5V22.5L12 19.5Z"/><rect x="10.5" y="36.5" width="24" height="5" rx="2.2"/>',
+N:'<path d="M21.5 9.5c6.4 0 11.6 5.4 11.6 12.6 0 9.4-3.2 12.4-3.2 15.4H14.6c0-6.4 3.2-9.6 7.4-12.6 2-1.5 2.2-3 1-4.2l-4.4 3.2-4-3.2 3.2-6.4z"/><rect x="11" y="36.5" width="23" height="5" rx="2.2"/>',
+B:'<circle cx="22.5" cy="8.6" r="2.7"/><path d="M22.5 12c5.2 4.2 8.2 8.4 8.2 13.2 0 4.2-3.2 7.2-8.2 7.2s-8.2-3-8.2-7.2C14.3 20.4 17.3 16.2 22.5 12z"/><path d="M15.4 32h14.2l1.8 4.5H13.6z"/><rect x="11" y="36.5" width="23" height="5" rx="2.2"/>',
+Q:'<circle cx="9" cy="12.4" r="2.5"/><circle cx="16" cy="9.4" r="2.5"/><circle cx="22.5" cy="7.8" r="2.7"/><circle cx="29" cy="9.4" r="2.5"/><circle cx="36" cy="12.4" r="2.5"/><path d="M9 15.6l3.2 13.6h20.6L36 15.6l-6 6.2-3.8-9.2-3.7 9.2-3.7-9.2-3.8 9.2z"/><path d="M12.6 30.4h19.8l1.2 6.1H11.4z"/><rect x="10.5" y="36.5" width="24" height="5" rx="2.2"/>',
+K:'<path d="M22.5 5.4v8.4M18.6 9.4h7.8" stroke-width="3"/><path d="M22.5 14.2c-6.2-4.2-12.4 0-12.4 6.2 0 5.2 5.2 8.2 12.4 12.4 7.2-4.2 12.4-7.2 12.4-12.4 0-6.2-6.2-10.4-12.4-6.2z"/><rect x="10.5" y="36.5" width="24" height="5" rx="2.2"/>'};
+const NEO={
+P:'<circle cx="22.5" cy="15" r="6"/><path d="M16 22h13l3 12H13z"/><rect x="11" y="34" width="23" height="4"/>',
+R:'<path d="M12 10h4v4h5v-4h3v4h5v-4h4v8H12z"/><rect x="16" y="18" width="13" height="16"/><rect x="12" y="34" width="21" height="4"/>',
+N:'<path d="M15 34V23l7-8-3-4 4-5h5l6 8v20z"/><rect x="12" y="34" width="21" height="4"/>',
+B:'<path d="M22.5 7l7.5 13-7.5 8-7.5-8z"/><rect x="15" y="28" width="15" height="4"/><rect x="12" y="34" width="21" height="4"/>',
+Q:'<path d="M11 13l4 9 3.5-11 4 11 4-11 3.5 11 4-9-3 21H14z"/><rect x="12" y="34" width="21" height="4"/>',
+K:'<path d="M20 5h5v5h5v5h-5v5h-5v-5h-5v-5h5z"/><path d="M14 21h17l-2 13H16z"/><rect x="12" y="34" width="21" height="4"/>'};
+const GLYPH={w:{P:"♙",N:"♘",B:"♗",R:"♖",Q:"♕",K:"♔"},b:{P:"♟",N:"♞",B:"♝",R:"♜",Q:"♛",K:"♚"}};
+let gid=0;
+function pieceNode(code,cls,setOverride){
+const set=PSETS.find(p=>p.id===(setOverride||T.piece))||PSETS[0];
+const L="PNBRQK"[pt(code)-1],W=pc(code)==="w";
+if(set.kind==='glyph'){const s=document.createElement("span");s.className=(cls?cls+" ":"")+"gl "+(W?"w":"b");s.textContent=GLYPH[W?"w":"b"][L];return s}
+if(set.kind==='cdn'){const img=document.createElement("img");img.className=cls||"pc";img.alt="";img.draggable=false;
+img.width=45;img.height=45;
+img.src="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/"+set.id+"/"+(W?"w":"b")+L+".svg";
+img.onerror=function(){this.replaceWith(pieceNode(code,cls,'vo'))};return img}
+const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+svg.setAttribute("viewBox","0 0 45 45");svg.setAttribute("class",cls||"pc");
+const shapes=(set.style==='neo'||set.style==='neoflat')?NEO:SHAPES,base=W?T.pcW:T.pcB;
+if(set.style==='outline')svg.innerHTML='<g fill="none" stroke="'+base+'" stroke-width="2.4" stroke-linejoin="round">'+shapes[L]+'</g>';
+else if(set.style==='flat'||set.style==='neoflat')svg.innerHTML='<g fill="'+base+'" stroke="'+T.pcO+'" stroke-width="1.1" stroke-linejoin="round">'+shapes[L]+'</g>';
+else{const id="pg"+(++gid);
+svg.innerHTML='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+mix(base,'#ffffff',.18)+'"/><stop offset="1" stop-color="'+mix(base,'#000000',.16)+'"/></linearGradient></defs><g fill="url(#'+id+')" stroke="'+T.pcO+'" stroke-width="1.5" stroke-linejoin="round">'+shapes[L]+'</g>'}
+return svg}
+
+/* ═════ звук ═════ */
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,d,g,type,delay,slide){const c=ac();if(!c||!T.sound)return;
+const t0=c.currentTime+(delay||0),o=c.createOscillator(),v=c.createGain();
+o.type=type||"sine";o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,slide),t0+d);
+v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g*(T.vol/100),t0+.008);v.gain.exponentialRampToValueAtTime(.0008,t0+d);
+o.connect(v).connect(c.destination);o.start(t0);o.stop(t0+d+.02)}
+function noise(d,g,f,delay,q){const c=ac();if(!c||!T.sound)return;
+const t0=c.currentTime+(delay||0),len=Math.max(1,Math.floor(c.sampleRate*d)),buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);
+for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
+const src=c.createBufferSource();src.buffer=buf;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q||1.1;
+const v=c.createGain();v.gain.setValueAtTime(g*(T.vol/100),t0);v.gain.exponentialRampToValueAtTime(.0008,t0+d);
+src.connect(bp).connect(v).connect(c.destination);src.start(t0)}
+const SFX={move(){noise(.05,.42,980);tone(196,.07,.14,"triangle")},
+capture(){noise(.045,.2,1700,0,.8);tone(146,.17,.2,"sine",0,74);tone(392,.2,.115,"triangle",.014);tone(587.33,.26,.075,"sine",.032);tone(784,.16,.035,"sine",.05)},
+castle(){noise(.05,.4,900);noise(.05,.4,780,.085)},check(){tone(720,.13,.18,"square");tone(970,.16,.14,"square",.06)},
+book(){tone(880,.1,.11,"sine");tone(1320,.12,.07,"sine",.05)},mate(){[523,659,784,1046].forEach((f,i)=>tone(f,.42,.18,"sine",i*.13))},
+err(){tone(150,.16,.18,"sawtooth",0,90)},ui(){noise(.03,.2,1600)},pick(){tone(660,.06,.09,"sine")},low(){tone(1200,.05,.09,"square")},
+pause(){tone(440,.12,.1,"sine");tone(330,.16,.08,"sine",.07)},resume(){tone(330,.12,.1,"sine");tone(494,.16,.09,"sine",.07)}};
+const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
+
+/* ═════ тосты ═════ */
+function toast(msg,kind,undo){const box=document.createElement("div");box.className="toast "+(kind||"");
+box.innerHTML='<span class="grow">'+esc(msg)+"</span>";
+if(undo){const b=document.createElement("button");b.className="btn sm";b.textContent=t('undo');
+b.onclick=()=>{undo();box.remove();toast(t('restored'),"ok")};box.appendChild(b)}
+$("toasts").appendChild(box);
+setTimeout(()=>{box.style.transition="opacity .3s,transform .3s";box.style.opacity="0";box.style.transform="translateY(10px)";setTimeout(()=>box.remove(),320)},undo?7000:3200)}
+
 /* ═════ дебюты ═════ */
 const OPENINGS=[
 {id:"italian",side:"white",eco:"C54",moves:["e4","e5","Nf3","Nc6","Bc4","Bc5","c3","Nf6","d4","exd4","cxd4","Bb4+"],
@@ -655,6 +1192,7 @@ function detectOpening(){let best="—",bn=0;
 for(const o of OPENINGS){const q=newPos();let ok=0;
 for(let i=0;i<o.moves.length&&i<HIST.length;i++){const m=parseSAN(q,o.moves[i]);if(!m||uci(m)!==HIST[i].uci)break;doMove(q,m);ok++}
 if(ok>=3&&ok>bn){bn=ok;best=opName(o)}}return best}
+
 /* ═════ профили ═════ */
 const AVATARS=["♞","♜","♝","♛","♚","♟","🦁","🐺","🦅","🐉","🔥","⚡","🌊","🗿","🎯","👑","🧠","🛰"];
 const accounts=()=>{try{return JSON.parse(localStorage.getItem("vo.accounts")||"[]")}catch(e){return[]}};
@@ -683,9 +1221,7 @@ const ACH=[{em:"🎯",k:"achA",d:"1 × "+0,f:s=>s.wins>=1},{em:"💎",k:"achB",f
 {em:"🔥",k:"achD",f:s=>s.wins>=3},{em:"⚡",k:"achE",f:s=>s.streak>=3},{em:"⏱",k:"achF",f:s=>s.total>=25},
 {em:"🏆",k:"achG",f:s=>s.elo>=400},{em:"🎨",k:"achH",f:()=>T.theme!=='espresso'||T.acc!=='#ffab2e'||T.bg!=='#0b0908'}];
 let regAva=AVATARS[0],regImg=null;
-try{regImg=localStorage.getItem("vo.img.reg")}catch(e){}
-function avaImg(a){try{var k="vo.img."+((a&&a.id)||"reg");var v=localStorage.getItem(k);if(v)return v}catch(e){}return (a&&a.img)||null}
-function paintAva(el,a){if(!el)return;var src=avaImg(a);if(src)el.innerHTML='<img src="'+src+'" alt="">';else el.textContent=(a&&a.ava)||'♞'}
+function paintAva(el,a){if(!el)return;if(a&&a.img)el.innerHTML='<img src="'+a.img+'" alt="">';else el.textContent=(a&&a.ava)||'♞'}
 function renderProfile(){
 const m=me();$("profGate").style.display=m?"none":"";$("profBody").style.display=m?"":"none";
 paintAva($("btnAva"),m||{ava:'♟'});
@@ -694,7 +1230,7 @@ if(!m){$("accN").textContent=accounts().length;paintAva($("regAvaBig"),{ava:regA
 $("avaPick").innerHTML=AVATARS.map(a=>'<button data-act="regAva" data-v="'+a+'" class="'+(!regImg&&regAva===a?"on":"")+'">'+a+"</button>").join("");
 if(!$("regCountry").options.length)$("regCountry").innerHTML=COUNTRIES.map(c=>"<option>"+c+"</option>").join("");
 const list=accounts();
-$("accList").innerHTML=list.length?list.map(a=>'<button class="oitem" data-act="accLogin" data-id="'+a.id+'" style="display:flex;gap:10px;align-items:center"><span class="ava" style="width:34px;height:34px">'+(avaImg(a)?'<img src="'+avaImg(a)+'">':esc(a.ava))+'</span><span style="flex:1;min-width:0"><b>'+esc(a.name)+'</b><span>'+esc(a.country||"")+'</span></span><span class="eco">'+esc(t('signIn'))+'</span></button>').join(""):'<div class="hint">'+esc(t('noProfiles'))+'</div>';
+$("accList").innerHTML=list.length?list.map(a=>'<button class="oitem" data-act="accLogin" data-id="'+a.id+'" style="display:flex;gap:10px;align-items:center"><span class="ava" style="width:34px;height:34px">'+(a.img?'<img src="'+a.img+'">':esc(a.ava))+'</span><span style="flex:1;min-width:0"><b>'+esc(a.name)+'</b><span>'+esc(a.country||"")+'</span></span><span class="eco">'+esc(t('signIn'))+'</span></button>').join(""):'<div class="hint">'+esc(t('noProfiles'))+'</div>';
 return}
 const s=stats();paintAva($("pAva"),m);
 $("pName").textContent=m.name;$("pElo").textContent=s.elo;$("pTitle").textContent=titleOf(s.elo);
@@ -724,9 +1260,9 @@ const ctx=cv.getContext('2d'),side=Math.min(img.width,img.height);
 ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,SZ,SZ);
 let url;try{url=cv.toDataURL('image/webp',.86)}catch(e){url=cv.toDataURL('image/jpeg',.86)}
 if(url.length>200000)url=cv.toDataURL('image/jpeg',.7);
-const m=me();var akey="vo.img."+((m&&m.id)||"reg");try{localStorage.setItem(akey,url)}catch(e){}
-if(m){updMe({img:url});renderProfile();toast(t('avatar')+" ✓","ok")}else{regImg=url;renderProfile()}}catch(e){toast(t('imgBad'),"bad")}};
+const m=me();if(m){updMe({img:url});renderProfile();toast(t('avatar')+" ✓","ok")}else{regImg=url;renderProfile()}}catch(e){toast(t('imgBad'),"bad")}};
 img.src=rd.result};rd.readAsDataURL(file)}
+
 /* ═════ партия ═════ */
 let P=newPos(),HIST=[],cur=-1,sel=null,LEGA=[],over=null,flipped=false,botBusy=false,botTimer=null,watchdog=null;
 let REP=[],clock={w:600,b:600},clockInt=null,lastEval=0,arrow=null,pendingPromo=null,lastDragEnd=0,DR=null;
@@ -770,9 +1306,7 @@ const tm=targets.find(m=>m.to===i);if(tm)d.classList.add(tm.captured||tm.isEp?"c
 if(T.coords){if(c===0){const s=document.createElement("div");s.className="co r";s.textContent=8-r;d.appendChild(s)}
 if(r===7){const s=document.createElement("div");s.className="co f";s.textContent="abcdefgh"[c];d.appendChild(s)}}
 if(P.b[i])d.appendChild(pieceNode(P.b[i]));
-if(cur>=0&&HIST[cur]&&HIST[cur].move.to===i&&HIST[cur].badge){const bg=HIST[cur].badge;
-if(bg.an&&bg.svg){const im=document.createElement("img");im.src=bg.svg;im.title=bg.label||"";im.style.cssText="position:absolute;top:2px;right:2px;width:22px;height:22px;z-index:6;pointer-events:none";d.appendChild(im)}
-else{const b=document.createElement("div");b.className="bdg "+bg.cls;b.textContent=bg.sym;d.appendChild(b)}}
+if(cur>=0&&HIST[cur]&&HIST[cur].move.to===i&&HIST[cur].badge){const b=document.createElement("div");b.className="bdg "+HIST[cur].badge.cls;b.textContent=HIST[cur].badge.sym;d.appendChild(b)}
 el.appendChild(d)}
 $("arrows").innerHTML=arrow?arrowSVG(arrow):"";
 renderTrays();renderEval();renderMoves();renderClocks();updatePauseUI()}
@@ -801,7 +1335,7 @@ for(let i=0;i<HIST.length;i+=2){const row=document.createElement("div");row.clas
 const n=document.createElement("span");n.className="no";n.textContent=(i/2+1)+".";row.appendChild(n);
 for(let k=0;k<2;k++){const idx=i+k,c=document.createElement("span");
 if(idx<HIST.length){const h=HIST[idx];c.className="mv"+(cur===idx?" on":"");
-c.innerHTML=esc(h.san)+(h.badge?(h.badge.an&&h.badge.svg?' <img src="'+h.badge.svg+'" title="'+esc(h.badge.label||"")+'" style="width:16px;height:16px;vertical-align:-3px;margin-left:3px">':' <span class="b" style="background:'+h.badge.color+'">'+h.badge.sym+"</span>"):"");
+c.innerHTML=esc(h.san)+(h.badge?' <span class="b" style="background:'+h.badge.color+'">'+h.badge.sym+"</span>":"");
 c.onclick=()=>goto(idx)}row.appendChild(c)}
 el.appendChild(row)}
 $("mvCount").textContent=HIST.length;
@@ -1027,15 +1561,8 @@ if(live.tc!=null)S.tc=live.tc;clock=live.clock||{w:S.tc||600,b:S.tc||600};
 started=true;pauseUser=false;pauseNav=false;flipped=(G.side==="b"&&G.mode==="bot");
 go("play");fitBoard();renderBoard();syncPause();return true}
 function pgnOf(sans,res,wn,bn){const d=new Date(),ds=d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
-let s='[Event "VoChess"]
-[Site "VoChess"]
-[Date "'+ds+'"]
-[White "'+wn+'"]
-[Black "'+bn+'"]
-[Result "'+res+'"]
-',body="";
-for(let i=0;i<sans.length;i++){if(i%2===0)body+=(i/2+1)+". ";body+=sans[i]+" ";if((i+1)%8===0)body+="
-"}
+let s='[Event "VoChess"]\n[Site "VoChess"]\n[Date "'+ds+'"]\n[White "'+wn+'"]\n[Black "'+bn+'"]\n[Result "'+res+'"]\n\n',body="";
+for(let i=0;i<sans.length;i++){if(i%2===0)body+=(i/2+1)+". ";body+=sans[i]+" ";if((i+1)%8===0)body+="\n"}
 return s+body+res}
 function copyPGN(){if(!HIST.length){toast(t('noMoves'),"warn");return}
 const res=over?(over.res==="draw"?"1/2-1/2":(over.res==="win"?(G.side==="w"?"1-0":"0-1"):(G.side==="w"?"0-1":"1-0"))):"*";
@@ -1047,20 +1574,15 @@ function fb(){const ta=document.createElement("textarea");ta.value=txt;ta.style.
 document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove()}}
 function download(name,data,type){const b=new Blob([data],{type:type||"text/plain;charset=utf-8"}),a=document.createElement("a");
 a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+
 /* ═════ разбор ═════ */
-const BAD={book:{sym:"📖",cls:"book",color:"var(--bookc)",svg:"book_move.svg"},
-brilliant:{sym:"!!",cls:"best",color:"#29b6f6",svg:"Brilliant_move.svg"},
-best:{sym:"!",cls:"best",color:"var(--best)",svg:"best_move.svg"},
-excellent:{sym:"!",cls:"good",color:"#1a53ff",svg:"excellent_move.svg"},
-good:{sym:"!?",cls:"good",color:"var(--good)",svg:"good_move.svg"},
-decent:{sym:"±",cls:"decent",color:"var(--decent)",svg:"normal_move.svg"},
-inacc:{sym:"?!",cls:"inacc",color:"var(--inacc)",svg:"normal_move.svg"},
-mistake:{sym:"?",cls:"mist",color:"var(--mist)",svg:"mistake_move.svg"},
-blunder:{sym:"??",cls:"blun",color:"var(--blun)",svg:"blunder_move.svg"},
-forced:{sym:"⭘",cls:"forced",color:"var(--forcedc)",svg:"forced_move.svg"}};
+const BAD={book:{sym:"📖",cls:"book",color:"var(--bookc)"},best:{sym:"!",cls:"best",color:"var(--best)"},
+good:{sym:"!?",cls:"good",color:"var(--good)"},decent:{sym:"±",cls:"decent",color:"var(--decent)"},
+inacc:{sym:"?!",cls:"inacc",color:"var(--inacc)"},mistake:{sym:"?",cls:"mist",color:"var(--mist)"},
+blunder:{sym:"??",cls:"blun",color:"var(--blun)"},forced:{sym:"⭘",cls:"forced",color:"var(--forcedc)"}};
 const badLabel=k=>t(k==='mistake'?'mistake':k);
 let AN={rows:[],src:""};
-function renderLegend(){const h=Object.keys(BAD).map(k=>'<span><i style="background:'+BAD[k].color+'"></i>'+(BAD[k].svg?'<img src="'+BAD[k].svg+'" style="width:12px;height:12px;vertical-align:-2px"> ':BAD[k].sym+" ")+esc(badLabel(k))+"</span>").join("");
+function renderLegend(){const h=Object.keys(BAD).map(k=>'<span><i style="background:'+BAD[k].color+'"></i>'+BAD[k].sym+" "+esc(badLabel(k))+"</span>").join("");
 const a=$("legend"),b=$("anLegend");if(a)a.innerHTML=h;if(b)b.innerHTML=h}
 async function analyzeMoves(sans,label){
 if(!sans.length){toast(t('noMoves'),"warn");return}
@@ -1078,9 +1600,8 @@ const cpl=Math.max(0,Math.round(before-after)),missed=before>29000&&after<29000;
 let kind;
 if(inBook)kind="book";else if(L.length<=1)kind="forced";
 else if(missed||cpl>=300)kind="blunder";else if(cpl>=140)kind="mistake";
-else if(u===best){const sw=Math.abs(before-after);kind=sw<15?"brilliant":sw<40?"excellent":"best"}
-else if(cpl<=25)kind="good";else if(cpl<=60)kind="decent";else kind="inacc";
-const bd=Object.assign({},BAD[kind]);bd.label=badLabel(kind);bd.kind=kind;bd.an=1;
+else if(u===best)kind="best";else if(cpl<=25)kind="good";else if(cpl<=60)kind="decent";else kind="inacc";
+const bd=Object.assign({},BAD[kind]);bd.label=badLabel(kind);bd.kind=kind;
 rows.push({i,san,cpl,badge:bd,evalWhite:evA,side:w?"w":"b"});
 $("anBar").style.width=Math.round((i+1)/sans.length*100)+"%";
 $("anTxt").textContent=(i+1)+" / "+sans.length+" · "+san+" · "+bd.label;
@@ -1097,21 +1618,22 @@ function renderAnalysis(){const rows=AN.rows,acc=accOf(rows);$("anAcc").textCont
 const W=600,H=128,mid=H/2;let path="M0 "+mid,area="M0 "+mid,marks="";
 rows.forEach((r,i)=>{const x=(i+1)/Math.max(1,rows.length)*W,y=mid-clamp(r.evalWhite,-800,800)/800*(mid-8);
 path+=" L"+x.toFixed(1)+" "+y.toFixed(1);area+=" L"+x.toFixed(1)+" "+y.toFixed(1);
-if(["inacc","mistake","blunder"].includes(r.badge.kind))marks+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="'+r.badge.color+'" stroke="var(--pitch)" stroke-width="1"/>'});
+if(!["best","book","forced"].includes(r.badge.kind))marks+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="'+r.badge.color+'" stroke="var(--pitch)" stroke-width="1"/>'});
 area+=" L"+W+" "+mid+" Z";
 $("graph").innerHTML='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--text)" stop-opacity=".4"/><stop offset=".5" stop-color="var(--a1)" stop-opacity=".18"/><stop offset="1" stop-color="var(--a1)" stop-opacity=".04"/></linearGradient></defs><line x1="0" y1="'+mid+'" x2="'+W+'" y2="'+mid+'" stroke="var(--line2)"/><path d="'+area+'" fill="url(#ga)"/><path d="'+path+'" fill="none" stroke="var(--a1)" stroke-width="2"/>'+marks;
 const cnt=k=>rows.filter(r=>r.badge.kind===k).length;
-$("anSummary").innerHTML=["brilliant","best","excellent","good","decent","inacc","mistake","blunder"].map(k=>'<div class="kpi" style="--kc:'+BAD[k].color+'"><div class="k">'+(BAD[k].svg?'<img src="'+BAD[k].svg+'" style="width:14px;height:14px;vertical-align:-2px"> ':BAD[k].sym+" ")+esc(badLabel(k))+'</div><div class="v">'+cnt(k)+"</div></div>").join("")+
+$("anSummary").innerHTML=["best","good","decent","inacc","mistake","blunder"].map(k=>'<div class="kpi" style="--kc:'+BAD[k].color+'"><div class="k">'+BAD[k].sym+" "+esc(badLabel(k))+'</div><div class="v">'+cnt(k)+"</div></div>").join("")+
 '<div class="kpi" style="--kc:var(--a2)"><div class="k">'+esc(t('accuracy'))+'</div><div class="v">'+acc.toFixed(1)+"%</div></div>";
 const tb=$("anRows");tb.innerHTML="";
 for(let i=0;i<rows.length;i+=2){const a=rows[i],b=rows[i+1],tr=document.createElement("tr");
-const cell=r=>r?'<td><span class="mono">'+esc(r.san)+'</span>'+(r.badge.svg?' <img src="'+r.badge.svg+'" title="'+esc(r.badge.label||"")+'" style="width:18px;height:18px;vertical-align:-4px;margin-left:4px">':'')+'</td><td class="mono">'+(r.evalWhite/100).toFixed(2)+"</td>":"<td>—</td><td>—</td>";
+const cell=r=>r?'<td><span class="mono">'+esc(r.san)+'</span> <span class="pill" style="color:'+r.badge.color+';border-color:'+r.badge.color+'">'+r.badge.sym+'</span></td><td class="mono">'+(r.evalWhite/100).toFixed(2)+"</td>":"<td>—</td><td>—</td>";
 tr.innerHTML='<td class="mono">'+(i/2+1)+"</td>"+cell(a)+cell(b)+'<td class="mono">'+(a?a.cpl:0)+(b?" / "+b.cpl:"")+"</td>";
 tr.onclick=()=>{if(AN.src==="current"){go("play");goto(a.i)}};tb.appendChild(tr)}}
 function analyzeCurrent(){if(!HIST.length){toast(t('noGame'),"warn");return}go("analyze");analyzeMoves(HIST.map(h=>h.san),"current")}
 function analyzePGN(){const raw=$("pgnIn").value.trim();if(!raw){toast(t('needPgn'),"warn");return}
 const clean=raw.replace(/\[[^\]]*\]/g," ").replace(/\{[^}]*\}/g," ").replace(/\([^)]*\)/g," ").replace(/\d+\.(\.\.)?/g," ").replace(/1-0|0-1|1\/2-1\/2|\*/g," ");
 analyzeMoves(clean.split(/\s+/).filter(x=>x&&!/^\d+$/.test(x)),"pgn")}
+
 /* ═════ библиотека ═════ */
 let gSel=new Set(),gView="all",gViews=[];
 try{gViews=JSON.parse(localStorage.getItem("vo.views")||"[]")}catch(e){}
@@ -1161,6 +1683,7 @@ $("drawer").classList.add("on");$("scrim").classList.add("on")}
 function delGames(ids){const all=getGames(),rm=all.filter(g=>ids.includes(g.id));
 setGames(all.filter(g=>!ids.includes(g.id)));gSel.clear();renderGames();renderProfile();closeDrawer();
 toast(t('deleted')+": "+rm.length,"warn",()=>{setGames(getGames().concat(rm));renderGames();renderProfile()})}
+
 /* ═════ дебюты: экран ═════ */
 let curOpen=null,oStep=0,oAuto=null,oFlip=false;
 function renderOpenings(){const q=($("oSearch").value||"").toLowerCase(),side=$("oSide").value,list=$("oList");list.innerHTML="";
@@ -1187,6 +1710,7 @@ if(p.b[i])d.appendChild(pieceNode(p.b[i]));el.appendChild(d)}}
 function oNav(d){if(!curOpen)return;
 oStep=d==="first"?0:d==="last"?curOpen.moves.length:clamp(oStep+(d==="next"?1:-1),0,curOpen.moves.length);
 renderOpening();sfx("ui")}
+
 /* ═════ пульт ═════ */
 function themeSwatch(list,active){return list.map(x=>'<button data-act="theme" data-v="'+x.id+'" class="'+(active===x.id?'on':'')+'" title="'+esc(x.n)+'"><span class="tt"><i style="background:'+x.bg+'"></i><i style="background:'+x.acc+'"></i><i style="background:'+x.sqD+'"></i></span><span class="nm">'+esc(x.n)+'</span></button>').join('')}
 function boardSwatch(active){return BOARDS.map(b=>'<button data-act="board" data-v="'+b.id+'" class="'+(active===b.id?'on':'')+'" title="'+esc(b.n)+'"><i style="background:'+b.l+'"></i><i style="background:'+b.d+'"></i></button>').join('')}
@@ -1220,6 +1744,7 @@ $("stSqL").value=T.sqL;$("stSqD").value=T.sqD;$("stPcW").value=T.pcW;$("stPcB").
 $("stAccVal").textContent=T.acc.toUpperCase();$("stBgVal").textContent=T.bg.toUpperCase();
 $("surfRow").style.display=T.autoSurf?'none':'';$("textRow").style.display=T.autoText?'none':'';
 $("selLang").value=S.lang;renderPreview()}
+
 /* ═════ тексты ═════ */
 function applyTexts(){
 document.documentElement.lang=S.lang;
@@ -1290,6 +1815,7 @@ $("discList").innerHTML=[t('disc1'),t('disc2'),t('disc3'),t('disc4')].map((x,i)=
 $("discHint").textContent=t('discHint');
 $("chipBot").textContent="Vort 1000";
 renderTabs()}
+
 /* ═════ экраны ═════ */
 const NAV=[["home","home","i-home"],["play","play","i-play"],["pult","pult","i-cog"],["open","open","i-book"],
 ["analyze","analyze","i-chart"],["games","games","i-lib"],["profile","profile","i-user"],["online","online","i-globe"]];
@@ -1307,46 +1833,17 @@ if(v==="games")renderGames();if(v==="profile")renderProfile();
 if(v==="open"){renderOpenings();renderOpening()}
 if(v==="home")renderHome();if(v==="pult")renderPult();
 fitBoard();if(v==="play")renderBoard();sfx("ui")}
-function showPlayMenu(){
-var ex=document.getElementById("playMenu");if(ex){ex.remove();return}
-var el=document.createElement("div");el.id="playMenu";
-el.style.cssText="position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(4px)";
-el.innerHTML='<div style="background:var(--surf2);border:1px solid var(--line2);border-radius:14px;padding:22px;max-width:320px;width:92%;text-align:center">'+
-'<h2 style="margin:0 0 15px;font-size:calc(20px*var(--fs))">'+esc(t("playMenu"))+'</h2>'+
-'<button class="btn pri w" id="pmBot" style="margin-bottom:9px;padding:13px;font-size:calc(15px*var(--fs))">🤖 '+esc(t("playBot"))+'</button>'+
-'<button class="btn w" id="pmNet" style="padding:13px;font-size:calc(15px*var(--fs))">🌐 '+esc(t("playNet"))+'</button>'+
-'<button class="btn" id="pmX" style="margin-top:11px;padding:7px 15px">'+esc(t("cancel"))+'</button></div>';
-document.body.appendChild(el);
-el.onclick=function(e){if(e.target===el)closePlayMenu()};
-el.querySelector("#pmBot").onclick=function(){closePlayMenu();go("new")};
-el.querySelector("#pmNet").onclick=function(){closePlayMenu();go("online")};
-el.querySelector("#pmX").onclick=closePlayMenu}
-function closePlayMenu(){var el=document.getElementById("playMenu");if(el)el.remove()}
-function openLeaderProfile(tr){
-const name=(tr.children[1]?tr.children[1].textContent:"").trim();
-const rating=parseInt((tr.children[2]?tr.children[2].textContent:""),10)||300;
-const games=parseInt((tr.children[3]?tr.children[3].textContent:""),10)||0;
-const wins=parseInt((tr.children[4]?tr.children[4].textContent:""),10)||0;
-const av=tr.children[1]?tr.children[1].querySelector(".ava"):null;
-const avHTML=av?av.innerHTML:esc("♞");
-const local=accounts().find(x=>x.name===name);
-const box=$("mbox");
-box.innerHTML='<div style="display:flex;gap:13px;align-items:center;margin-bottom:12px"><div class="avabig">'+avHTML+'</div><div style="min-width:0"><div style="font-size:calc(19px*var(--fs));font-weight:800">'+esc(name)+'</div><div class="mono" style="color:var(--a1);font-size:13px">ELO <b>'+rating+'</b> · '+esc(titleOf(rating))+'</div><div class="hint">'+(local?"":esc(t('srvPlayer')))+'</div></div></div>'+
-'<div class="grid3"><div class="kpi" style="--kc:var(--a1)"><div class="k">'+esc(t('rating'))+'</div><div class="v">'+rating+'</div></div><div class="kpi" style="--kc:var(--a2)"><div class="k">'+esc(t('gamesN'))+'</div><div class="v">'+games+'</div></div><div class="kpi" style="--kc:var(--ok)"><div class="k">'+esc(t('wins'))+'</div><div class="v">'+wins+'</div></div></div>'+
-(local?'<div class="ess" style="margin-top:12px"><button class="btn pri w" id="lpGo">'+esc(t('profT'))+'</button></div>':'');
-$("modal").classList.add("on");
-const g=box.querySelector("#lpGo");
-if(g)g.onclick=()=>{$("modal").classList.remove("on");setSession(local.id);ensureSeed();renderProfile();renderGames();renderHome();paintAva($("btnAva"),me());go("profile")}}
 function renderHome(){
 const live=(()=>{try{return JSON.parse(localStorage.getItem("vo.live")||"null")}catch(e){return null}})();
 const cards=[
-{v:"play",i:"i-play",c:"var(--a1)",b:t('playMenu'),s:t('playMenuS'),big:true},
+{v:"new",i:"i-play",c:"var(--a1)",b:t('cNew'),s:t('cNewS'),big:true},
 {v:"pult",i:"i-cog",c:"var(--a2)",b:t('cPult'),s:t('cPultS')},
 {v:"open",i:"i-book",c:"var(--ok)",b:t('cOpen'),s:t('cOpenS')},
 {v:"analyze",i:"i-chart",c:"var(--a3)",b:t('cAn'),s:t('cAnS')},
 {v:"profile",i:"i-user",c:"var(--info)",b:t('cProf'),s:t('cProfS')},
-{v:"games",i:"i-lib",c:"var(--warn)",b:t('cGames'),s:t('cGamesS')}];
-let html=cards.map(c=>'<button class="card'+(c.big?" big":"")+'" style="--cc:'+c.c+'" data-act="'+(c.v==="play"?"playMenu":"go")+'" data-v="'+(c.v==="play"?"":c.v)+'"><span class="ci"><svg class="ico"><use href="#'+c.i+'"/></svg></span><span><b>'+esc(c.b)+"</b><span>"+esc(c.s)+"</span></span></button>").join("");
+{v:"games",i:"i-lib",c:"var(--warn)",b:t('cGames'),s:t('cGamesS')},
+{v:"online",i:"i-globe",c:"var(--dim)",b:t('cOnline'),s:t('cOnlineS')}];
+let html=cards.map(c=>'<button class="card'+(c.big?" big":"")+'" style="--cc:'+c.c+'" data-act="go" data-v="'+c.v+'"><span class="ci"><svg class="ico"><use href="#'+c.i+'"/></svg></span><span><b>'+esc(c.b)+"</b><span>"+esc(c.s)+"</span></span></button>").join("");
 const resumable=(started&&HIST.length&&!over)||(live&&live.ucis&&live.ucis.length);
 if(resumable){const paused=isPaused()&&started&&HIST.length&&!over;
 html+='<button class="card" style="--cc:var(--warn)" data-act="continue"><span class="ci"><svg class="ico"><use href="#i-'+(paused?'play':'refresh')+'"/></svg></span><span><b>'+esc(t('continueG'))+'</b><span>'+HIST.length+" · "+esc(paused?t('pausedS'):t('runningS'))+'</span></span></button>'}
@@ -1396,7 +1893,6 @@ $("selLang").onchange=e=>{S.lang=e.target.value;saveS();refreshAll();renderOpeni
 $("gAll").onchange=e=>{const a=filteredGames();if(e.target.checked)a.forEach(g=>gSel.add(g.id));else gSel.clear();renderGames()};
 $("avaFile").onchange=e=>{const f=e.target.files[0];if(f)handleAvaFile(f);e.target.value=""};
 initPointer();
-document.addEventListener("click",e=>{const tr=e.target.closest("#ldRows tr");if(!tr)return;openLeaderProfile(tr)});
 document.addEventListener("pointerdown",()=>ac(),{once:true});
 document.addEventListener("visibilitychange",()=>{if(curScreen!=='play')return;pauseNav=document.hidden;syncPause()});
 $("btnSound").onclick=()=>{T.sound=T.sound?0:1;saveT();
@@ -1418,7 +1914,6 @@ let rt=null;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
 const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id,k=b.dataset.k;
 if(a==="go")go(v);
-else if(a==="playMenu")showPlayMenu();
 else if(a==="locked")toast(t('lockedMsg'),"warn");
 else if(a==="pause"){pauseUser=!pauseUser;syncPause();sfx(pauseUser?'pause':'resume')}
 else if(a==="resume"){pauseUser=false;pauseNav=false;syncPause();sfx("resume")}
@@ -1496,15 +1991,14 @@ refreshLegal();G.mode="self";S.mode="self";saveS();go("play");renderBoard()}
 else if(a==="gan"){const g=getGames().find(x=>x.id===id);if(!g)return;closeDrawer();go("analyze");analyzeMoves(g.moves,"pgn")}
 else if(a==="closeDrawer")closeDrawer();
 else if(a==="avaPickFile")$("avaFile").click();
-else if(a==="avaClear"){const m=me();if(m){updMe({img:null});try{localStorage.removeItem("vo.img."+m.id)}catch(e){};renderProfile()}else{regImg=null;try{localStorage.removeItem("vo.img.reg")}catch(e){};renderProfile()}}
-else if(a==="regAva"){regAva=v;regImg=null;try{localStorage.removeItem("vo.img.reg")}catch(e){};renderProfile()}
+else if(a==="avaClear"){const m=me();if(m){updMe({img:null});renderProfile()}else{regImg=null;renderProfile()}}
+else if(a==="regAva"){regAva=v;regImg=null;renderProfile()}
 else if(a==="regCreate"){const name=($("regName").value||"").trim();
 if(name.length<2){toast(t('nameShort'),"warn");return}
 if(accounts().some(x=>x.name.toLowerCase()===name.toLowerCase())){toast(t('nameTaken'),"warn");return}
 const acc={id:"a"+Date.now(),name,ava:regAva,img:regImg,country:$("regCountry").value,bio:($("regBio").value||"").trim(),created:Date.now(),
 ratings:{bullet:300,blitz:300,rapid:300,classical:300}};
 const list=accounts();list.push(acc);setAccounts(list);setSession(acc.id);ensureSeed();
-if(regImg){try{localStorage.setItem("vo.img."+acc.id,regImg)}catch(e){}}
 $("regName").value="";$("regBio").value="";regImg=null;
 renderProfile();renderGames();renderHome();paintAva($("btnAva"),acc);toast(t('createP')+" ✓","ok");sfx("book")}
 else if(a==="accLogin"){setSession(id);ensureSeed();renderProfile();renderGames();renderHome();paintAva($("btnAva"),me());toast(t('signIn')+" ✓","ok")}
@@ -1512,7 +2006,7 @@ else if(a==="profSwitch"){setSession(null);ensureSeed();renderProfile();renderGa
 else if(a==="profEdit"){const m=me();if(!m)return;const box=$("mbox");
 box.innerHTML="<h3>"+esc(t('editP'))+"</h3>"+
 '<div class="crow"><div class="clab"><span>'+esc(t('name'))+'</span></div><input type="text" id="edName" maxlength="18" value="'+esc(m.name)+'"></div>'+
-'<div class="crow" style="margin-top:9px"><div class="clab"><span>'+esc(t('avatar'))+'</span></div><div class="avapick">'+AVATARS.map(x=>'<button data-av="'+x+'" class="'+(!avaImg(m)&&m.ava===x?"on":"")+'">'+x+"</button>").join("")+"</div></div>"+
+'<div class="crow" style="margin-top:9px"><div class="clab"><span>'+esc(t('avatar'))+'</span></div><div class="avapick">'+AVATARS.map(x=>'<button data-av="'+x+'" class="'+(!m.img&&m.ava===x?"on":"")+'">'+x+"</button>").join("")+"</div></div>"+
 '<div class="crow" style="margin-top:9px"><div class="clab"><span>'+esc(t('country'))+'</span></div><select id="edCountry">'+COUNTRIES.map(c=>'<option'+(c===m.country?" selected":"")+">"+c+"</option>").join("")+"</select></div>"+
 '<div class="crow" style="margin-top:9px"><div class="clab"><span>'+esc(t('bio'))+'</span></div><input type="text" id="edBio" maxlength="80" value="'+esc(m.bio||"")+'"></div>'+
 '<div class="ess" style="margin-top:13px"><button class="btn pri" id="edSave">'+esc(t('save'))+'</button><button class="btn" id="edCancel">'+esc(t('cancel'))+"</button></div>";
@@ -1523,20 +2017,16 @@ box.querySelector("#edCancel").onclick=()=>$("modal").classList.remove("on");
 box.querySelector("#edSave").onclick=()=>{const nm=(box.querySelector("#edName").value||"").trim();
 if(nm.length<2){toast(t('nameShort'),"warn");return}
 const patch={name:nm,ava,country:box.querySelector("#edCountry").value,bio:(box.querySelector("#edBio").value||"").trim()};
-if(clearImg){patch.img=null;try{localStorage.removeItem("vo.img."+m.id)}catch(e){}}
-updMe(patch);$("modal").classList.remove("on");renderProfile();renderHome();paintAva($("btnAva"),me());toast(t('save')+" ✓","ok")}}
+if(clearImg)patch.img=null;updMe(patch);$("modal").classList.remove("on");renderProfile();renderHome();paintAva($("btnAva"),me());toast(t('save')+" ✓","ok")}}
 else if(a==="profExport"){const m=me();if(!m)return;download("vochess-"+m.name+".json",JSON.stringify({profile:m,games:getGames()},null,2),"application/json")}
 else if(a==="profDelete"){const m=me();if(!m)return;
 const list=accounts(),bak=list.find(x=>x.id===m.id),games=getGames();
-let bakImg=null;try{bakImg=localStorage.getItem("vo.img."+m.id)}catch(e){}
 setAccounts(list.filter(x=>x.id!==m.id));setSession(null);
-try{localStorage.removeItem("vo.img."+m.id)}catch(e){}
 try{localStorage.removeItem("vo.games."+m.id)}catch(e){}
 renderProfile();renderGames();renderHome();paintAva($("btnAva"),null);
-toast(t('delProf'),"warn",()=>{const l=accounts();l.push(bak);setAccounts(l);setSession(bak.id);setGames(games);
-if(bakImg)try{localStorage.setItem("vo.img."+bak.id,bakImg)}catch(e){}
-renderProfile();renderGames();renderHome();paintAva($("btnAva"),me())})}
+toast(t('delProf'),"warn",()=>{const l=accounts();l.push(bak);setAccounts(l);setSession(bak.id);setGames(games);renderProfile();renderGames();renderHome();paintAva($("btnAva"),me())})}
 })}
+
 /* ═════ старт ═════ */
 buildBook();ensureSeed();initUI();applyTheme();applyTexts();
 $("segMode").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===S.mode));
