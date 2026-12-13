@@ -27,9 +27,16 @@ function tcName(k){var p=String(k).split("+");return Math.floor((+p[0]||0)/60)+"
 function myRating(c){var m=me();return m&&m.ratings?(m.ratings[c||catOf(M.tck)]||300):300}
 function isNet(){return G.mode==="net"}
 function syncM(){M.tck=MAP[S.cat]||"600+0";M.win=S.win||"100";M.rated=S.rated?1:0;saveM()}
+
+/* ═════ синхронизация: локальная аватарка не затирается ═════ */
 function mirror(u,games){
 var L=rd("vo.accounts",[]),i=-1,k;for(k=0;k<L.length;k++)if(L[k].id===u.id)i=k;
-var rec={id:u.id,name:u.name,ava:u.ava,img:u.img,country:u.country,bio:u.bio,created:u.created,ratings:u.ratings,srv:1};
+var old=i>=0?L[i]:null;
+var keepImg=(u&&u.img)||(old&&old.img)||null;
+var keepAva=(u&&u.ava)||(old&&old.ava)||"♞";
+var rec={id:u.id,name:u.name,ava:keepAva,img:keepImg,
+country:(u&&u.country)||(old&&old.country)||"",bio:(u&&u.bio!=null?u.bio:(old&&old.bio))||"",
+created:(u&&u.created)||(old&&old.created)||Date.now(),ratings:u.ratings,srv:1};
 if(i>=0){for(var p in rec)L[i][p]=rec[p]}else L.push(rec);
 wr("vo.accounts",L);try{localStorage.setItem("vo.session",u.id)}catch(e){}
 if(games&&games.length!=null){var key="vo.games."+u.id,loc=rd(key,[]),map={},j;
@@ -41,6 +48,8 @@ try{renderProfile();renderGames();renderHome();paintAva(document.getElementById(
 function pull(reload){if(!tok())return Promise.resolve();
 return api("me").then(function(j){mirror(j.user,j.games);
 if(reload&&!sessionStorage.getItem("vo.mp.sync")){sessionStorage.setItem("vo.mp.sync","1");location.reload()}})}
+
+/* ═════ сеть ═════ */
 function wsUrl(p){return (location.protocol==="https:"?"wss://":"ws://")+location.host+"/api/ws/"+p}
 function closeLobby(){try{if(ws){ws.onclose=null;ws.close()}}catch(e){}ws=null}
 function openLobby(){closeLobby();
@@ -62,7 +71,6 @@ function rsend(o){try{if(room&&room.readyState===1)room.send(JSON.stringify(o))}
 function leaveNet(){stopTick();try{if(room){room.onclose=null;room.close()}}catch(e){}room=null;netOverData=null;
 if(isNet()){G.mode=S.mode;over=null;try{renderBoard()}catch(e){}}}
 function stopTick(){if(tickInt){clearInterval(tickInt);tickInt=null}}
-function turnNow(){return HIST.length%2===0?"w":"b"}
 function startTick(){stopTick();tickInt=setInterval(function(){
 if(!isNet())return;
 pauseUser=false;pauseNav=false;
@@ -102,7 +110,7 @@ setStatus(P.turn===myColor?t("yourTurn"):t("botThink").replace("Vort","Сопе�
 if(d.t==="over"){netOver(d.over);return}
 if(d.t==="draw?"){if(d.from===myColor)return;
 var box=document.getElementById("mbox");
-box.innerHTML="<h3>"+esc(t("draw"))+"</h3><p>Соперник предлагает ничью.</p><div class='ess'><button class='btn pri' id='mpDy'>"+esc(t("save")||"Принять")+"</button><button class='btn' id='mpDn'>"+esc(t("cancel"))+"</button></div>";
+box.innerHTML="<h3>"+esc(t("draw"))+"</h3><p>Соперник предлагает ничью.</p><div class='ess'><button class='btn pri' id='mpDy'>Принять</button><button class='btn' id='mpDn'>"+esc(t("cancel"))+"</button></div>";
 document.getElementById("modal").classList.add("on");
 box.querySelector("#mpDy").onclick=function(){document.getElementById("modal").classList.remove("on");rsend({t:"draw+"})};
 box.querySelector("#mpDn").onclick=function(){document.getElementById("modal").classList.remove("on");rsend({t:"draw-"})};return}
@@ -153,6 +161,8 @@ syncM();
 var st=document.getElementById("onlineStatus");
 if(st&&live){st.className="note ok";st.innerHTML="<b>Сервер подключён.</b> Подбор соединяет двух живых игроков с одинаковой категорией времени и совместимым рейтингом."}
 var fb=document.querySelector('[data-act="findGame"]');if(fb)fb.disabled=false}
+
+/* ═════ сетевой аккаунт ═════ */
 function paintAuth(){
 var gate=document.getElementById("profGate");if(!gate)return;
 var box=document.getElementById("mpAuth");
@@ -167,7 +177,7 @@ box.innerHTML='<div class="ph"><svg class="ico" style="color:var(--a1)"><use hre
 '<div class="crow" id="mpP2r"><div class="clab"><span>Повторите пароль</span></div><input type="password" id="mpP2" maxlength="64" style="'+inp+'"></div>'+
 '<div class="hint" id="mpMsg"></div>'+
 '<button class="btn pri w" id="mpGo" style="padding:11px">Создать аккаунт</button>'+
-'<div class="hint">Ник должен быть свободен. Старт 300 ELO. Пароль хранится как хеш, аккаунт общий для всех устройств.</div></div>';
+'<div class="hint">Ник должен быть свободен. Старт 300 ELO. Аватарка из профиля сохраняется на этом устройстве и не слетает при синхронизации.</div></div>';
 gate.parentNode.insertBefore(box,gate);
 var mode="reg",tabs=box.querySelectorAll("#mpTab button");
 tabs.forEach(function(b){b.onclick=function(){mode=b.dataset.t;
@@ -198,14 +208,39 @@ b.textContent="Выйти из сетевого аккаунта";
 b.onclick=function(){api("logout","POST").catch(function(){}).then(function(){
 setTok("");sessionStorage.removeItem("vo.mp.sync");try{localStorage.removeItem("vo.session")}catch(e){}location.reload()})};
 body.appendChild(b)}
+
+/* ═════ лидеры: клик по нику открывает профиль ═════ */
+function leaderCat(){var on=document.querySelector("#ldCat button.on");return on?on.dataset.c:"blitz"}
+function openLeaderProfile(x){
+var box=document.getElementById("mbox"),modal=document.getElementById("modal");
+if(!box||!modal)return;
+var m=me(),mine=!!(m&&m.id===x.id);
+var img=mine?(m.img||x.img):x.img;
+var games=+x.games||0,wins=+x.wins||0,wr=games>0?Math.round(wins/games*100):0;
+var cat=leaderCat();
+box.innerHTML='<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">'+
+'<div class="avabig" style="width:76px;height:76px;font-size:36px">'+(img?'<img src="'+esc(img)+'" alt="">':esc(x.ava||"♞"))+'</div>'+
+'<div style="min-width:0"><div style="font-size:calc(19px*var(--fs));font-weight:800;word-break:break-word">'+esc(x.name)+'</div>'+
+'<div class="mono" style="color:var(--a1);font-size:12.5px">'+esc(t(cat))+' · '+esc(t("rating"))+' '+esc(x.rating)+'</div>'+
+(mine?'<div class="hint" style="color:var(--ok)">'+esc(t("you"))+'</div>':'')+'</div></div>'+
+'<div class="grid3">'+
+'<div class="kpi" style="--kc:var(--a1)"><div class="k">'+esc(t("rating"))+'</div><div class="v">'+esc(x.rating)+'</div></div>'+
+'<div class="kpi" style="--kc:var(--a2)"><div class="k">'+esc(t("gamesN"))+'</div><div class="v">'+games+'</div></div>'+
+'<div class="kpi" style="--kc:var(--ok)"><div class="k">'+esc(t("wins"))+'</div><div class="v">'+wins+'</div></div>'+
+'<div class="kpi" style="--kc:var(--a3)"><div class="k">'+esc(t("winrate"))+'</div><div class="v">'+wr+'%</div></div></div>'+
+'<div class="ess" style="margin-top:14px">'+
+(mine?'<button class="btn pri" id="ldMine">'+esc(t("openMine"))+'</button>':'')+
+'<button class="btn" id="ldClose">'+esc(t("close"))+'</button></div>';
+modal.classList.add("on");
+if(mine){var bm=box.querySelector("#ldMine");if(bm)bm.onclick=function(){modal.classList.remove("on");go("profile")}}
+box.querySelector("#ldClose").onclick=function(){modal.classList.remove("on")}}
 function addLeaders(){
 if(document.getElementById("s-leaders"))return;
-try{I18N.ru.lead="Лидеры";I18N.en.lead="Leaders";I18N.es.lead="Líderes";I18N.fr.lead="Classement";I18N.de.lead="Rangliste";I18N.pt.lead="Ranking";I18N.it.lead="Classifica";I18N.zh.lead="排行榜";I18N.ja.lead="ランキング";I18N.ko.lead="순위"}catch(e){}
 var sec=document.createElement("section");sec.className="screen";sec.id="s-leaders";
-sec.innerHTML='<div class="wrap"><div class="panel"><div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-globe"/></svg><h2>Таблица лидеров</h2><span class="grow"></span><span class="n" id="ldN">0</span></div><div class="pb">'+
-'<div class="seg" id="ldCat" style="margin-bottom:10px"><button data-c="bullet">Пуля</button><button data-c="blitz" class="on">Блиц</button><button data-c="rapid">Рапид</button><button data-c="classical">Классика</button></div>'+
-'<div class="tblwrap"><table class="tbl" style="min-width:440px"><thead><tr><th style="width:36px">#</th><th>Игрок</th><th>Рейтинг</th><th>Партий</th><th>Побед</th></tr></thead><tbody id="ldRows"></tbody></table></div>'+
-'<div class="empty" id="ldEmpty" style="display:none">Пока никого.</div></div></div></div>';
+sec.innerHTML='<div class="wrap"><div class="panel"><div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-globe"/></svg><h2>'+esc(t("lead"))+'</h2><span class="grow"></span><span class="n" id="ldN">0</span></div><div class="pb">'+
+'<div class="seg" id="ldCat" style="margin-bottom:10px"><button data-c="bullet">'+esc(t("bullet"))+'</button><button data-c="blitz" class="on">'+esc(t("blitz"))+'</button><button data-c="rapid">'+esc(t("rapid"))+'</button><button data-c="classical">'+esc(t("classical"))+'</button></div>'+
+'<div class="tblwrap"><table class="tbl" style="min-width:440px"><thead><tr><th style="width:36px">#</th><th>'+esc(t("name"))+'</th><th>'+esc(t("rating"))+'</th><th>'+esc(t("gamesN"))+'</th><th>'+esc(t("wins"))+'</th></tr></thead><tbody id="ldRows"></tbody></table></div>'+
+'<div class="empty" id="ldEmpty" style="display:none">'+esc(t("noProfiles"))+'</div></div></div></div>';
 document.querySelector("main").appendChild(sec);
 try{NAV.splice(NAV.length-1,0,["leaders","lead","i-globe"]);renderTabs()}catch(e){}
 document.getElementById("ldCat").onclick=function(e){var b=e.target.closest("[data-c]");if(!b)return;
@@ -214,29 +249,164 @@ loadLeaders("blitz")}
 function loadLeaders(cat){
 return api("leaders?cat="+cat).then(function(j){
 var tb=document.getElementById("ldRows");if(!tb)return;
-var sid=me()?me().id:null,html="";
+var m=me(),sid=m?m.id:null,html="";
 for(var i=0;i<j.list.length;i++){var x=j.list[i];
 var col=i===0?"#ffd54a":i===1?"#cfd8dc":i===2?"#d8a06a":"var(--dim2)";
+var ava=(x.id===sid&&m&&m.img)?m.img:x.img;
 html+='<tr'+(x.id===sid?' class="sel"':'')+'><td class="mono" style="color:'+col+';font-weight:800">'+(i+1)+'</td>'+
-'<td><span style="display:inline-flex;align-items:center;gap:7px"><span class="ava" style="width:23px;height:23px;font-size:13px">'+(x.img?'<img src="'+esc(x.img)+'">':esc(x.ava||"♞"))+'</span>'+esc(x.name)+'</span></td>'+
-'<td class="mono" style="color:var(--a1);font-weight:700">'+x.rating+'</td><td class="mono">'+(x.games||0)+'</td><td class="mono">'+(x.wins||0)+'</td></tr>'}
+'<td><span class="ldname" data-ld="'+i+'" style="display:inline-flex;align-items:center;gap:7px"><span class="ava" style="width:23px;height:23px;font-size:13px">'+(ava?'<img src="'+esc(ava)+'" alt="">':esc(x.ava||"♞"))+'</span>'+esc(x.name)+'</span></td>'+
+'<td class="mono" style="color:var(--a1);font-weight:700">'+esc(x.rating)+'</td><td class="mono">'+(x.games||0)+'</td><td class="mono">'+(x.wins||0)+'</td></tr>'}
 tb.innerHTML=html;
+tb.querySelectorAll(".ldname").forEach(function(el){
+el.onclick=function(){var x=j.list[+el.dataset.ld];if(x)openLeaderProfile(x)}});
 document.getElementById("ldN").textContent=j.list.length;
 document.getElementById("ldEmpty").style.display=j.list.length?"none":""}).catch(function(){})}
+
+/* ═════ меню «Играть» ═════ */
+function showPlayMenu(){
+var box=document.getElementById("mbox"),modal=document.getElementById("modal");if(!box||!modal)return;
+box.innerHTML="<h3>"+esc(t("playMenu"))+"</h3><p>"+esc(t("playMenuS"))+"</p>"+
+'<div class="ess" style="flex-direction:column;gap:8px">'+
+'<button class="btn pri w" id="pmBot" style="padding:13px;font-size:calc(15px*var(--fs))">🤖 '+esc(t("playBot"))+'</button>'+
+'<button class="btn w" id="pmNet" style="padding:13px;font-size:calc(15px*var(--fs))">🌐 '+esc(t("playNet"))+'</button>'+
+'<button class="btn w" id="pmX">'+esc(t("cancel"))+'</button></div>';
+modal.classList.add("on");
+box.querySelector("#pmBot").onclick=function(){modal.classList.remove("on");go("new")};
+box.querySelector("#pmNet").onclick=function(){modal.classList.remove("on");go("online")};
+box.querySelector("#pmX").onclick=function(){modal.classList.remove("on")}}
+renderHome=function(){
+var lv=null;try{lv=JSON.parse(localStorage.getItem("vo.live")||"null")}catch(e){}
+var cards=[
+{v:"play",i:"i-play",c:"var(--a1)",b:t("playMenu"),s:t("playMenuS"),big:true},
+{v:"pult",i:"i-cog",c:"var(--a2)",b:t("cPult"),s:t("cPultS")},
+{v:"open",i:"i-book",c:"var(--ok)",b:t("cOpen"),s:t("cOpenS")},
+{v:"analyze",i:"i-chart",c:"var(--a3)",b:t("cAn"),s:t("cAnS")},
+{v:"profile",i:"i-user",c:"var(--info)",b:t("cProf"),s:t("cProfS")},
+{v:"games",i:"i-lib",c:"var(--warn)",b:t("cGames"),s:t("cGamesS")}];
+var html=cards.map(function(c){return '<button class="card'+(c.big?" big":"")+'" style="--cc:'+c.c+'" data-act="'+(c.v==="play"?"playMenu":"go")+'" data-v="'+(c.v==="play"?"":c.v)+'"><span class="ci"><svg class="ico"><use href="#'+c.i+'"/></svg></span><span><b>'+esc(c.b)+"</b><span>"+esc(c.s)+"</span></span></button>"}).join("");
+var resumable=(started&&HIST.length&&!over)||(lv&&lv.ucis&&lv.ucis.length);
+if(resumable){var paused=isPaused()&&started&&HIST.length&&!over;
+html+='<button class="card" style="--cc:var(--warn)" data-act="continue"><span class="ci"><svg class="ico"><use href="#i-'+(paused?"play":"refresh")+'"/></svg></span><span><b>'+esc(t("continueG"))+"</b><span>"+HIST.length+" · "+esc(paused?t("pausedS"):t("runningS"))+"</span></span></button>"}
+document.getElementById("homeCards").innerHTML=html};
+
+/* ═════ SVG-оценки разбора ═════ */
+var EXTRA={
+ru:{lead:"Лидеры",you:"Это вы",openMine:"Открыть мой профиль",winrate:"Винрейт",playMenu:"Играть",playMenuS:"С ботом или по сети",playBot:"С ботом",playNet:"По сети",brilliant:"Блестящий",excellent:"Отличный"},
+en:{lead:"Leaders",you:"This is you",openMine:"Open my profile",winrate:"Win rate",playMenu:"Play",playMenuS:"Vs bot or online",playBot:"Vs bot",playNet:"Online",brilliant:"Brilliant",excellent:"Excellent"},
+es:{lead:"Líderes",you:"Eres tú",openMine:"Abrir mi perfil",winrate:"% victorias",playMenu:"Jugar",playMenuS:"Con bot o en línea",playBot:"Con bot",playNet:"En línea",brilliant:"Brillante",excellent:"Excelente"},
+fr:{lead:"Classement",you:"C'est vous",openMine:"Ouvrir mon profil",winrate:"Taux de victoire",playMenu:"Jouer",playMenuS:"Contre bot ou en ligne",playBot:"Contre bot",playNet:"En ligne",brilliant:"Brillant",excellent:"Excellent"},
+de:{lead:"Rangliste",you:"Das bist du",openMine:"Mein Profil öffnen",winrate:"Siegquote",playMenu:"Spielen",playMenuS:"Gegen Bot oder online",playBot:"Gegen Bot",playNet:"Online",brilliant:"Brillant",excellent:"Exzellent"},
+pt:{lead:"Ranking",you:"É você",openMine:"Abrir meu perfil",winrate:"Taxa de vitória",playMenu:"Jogar",playMenuS:"Com bot ou online",playBot:"Com bot",playNet:"Online",brilliant:"Brilhante",excellent:"Excelente"},
+it:{lead:"Classifica",you:"Sei tu",openMine:"Apri il mio profilo",winrate:"% vittorie",playMenu:"Gioca",playMenuS:"Con bot o online",playBot:"Con bot",playNet:"Online",brilliant:"Brillante",excellent:"Eccellente"},
+zh:{lead:"排行榜",you:"这是你",openMine:"打开我的资料",winrate:"胜率",playMenu:"对局",playMenuS:"对 bot 或在线",playBot:"对 bot",playNet:"在线",brilliant:"精彩",excellent:"优秀"},
+ja:{lead:"ランキング",you:"あなたです",openMine:"自分のプロフィール",winrate:"勝率",playMenu:"対局",playMenuS:"ボットまたはオンライン",playBot:"ボットと",playNet:"オンライン",brilliant:"好手",excellent:"秀逸"},
+ko:{lead:"순위",you:"본인입니다",openMine:"내 프로필 열기",winrate:"승률",playMenu:"대국",playMenuS:"봇 또는 온라인",playBot:"봇과",playNet:"온라인",brilliant:"환상수",excellent:"우수"}};
+for(var ek in EXTRA){try{I18N[ek]=Object.assign(I18N[ek]||{},EXTRA[ek])}catch(e){}}
+try{
+BAD.book.svg="book_move.svg";BAD.forced.svg="forced_move.svg";BAD.best.svg="best_move.svg";
+BAD.good.svg="good_move.svg";BAD.inacc.svg="normal_move.svg";BAD.mistake.svg="mistake_move.svg";BAD.blunder.svg="blunder_move.svg";
+BAD.brilliant={sym:"!!",cls:"best",color:"#29b6f6",svg:"Brilliant_move.svg"};
+BAD.excellent={sym:"!",cls:"good",color:"#1a53ff",svg:"excellent_move.svg"};
+delete BAD.decent;
+}catch(e){}
+(function(){if(document.getElementById("mpCss"))return;
+var st=document.createElement("style");st.id="mpCss";
+st.textContent=".ldname{cursor:pointer;transition:color .12s}.ldname:hover{color:var(--a1);text-decoration:underline}"+
+".mv img.mvb{width:16px;height:16px;vertical-align:-3px;margin-left:4px;pointer-events:none}"+
+".tbl img.mvb{width:18px;height:18px;vertical-align:-4px;margin-left:5px;pointer-events:none}"+
+".cell img.mvb{position:absolute;top:2px;right:2px;width:22px;height:22px;z-index:6;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));animation:pop .3s cubic-bezier(.2,1.5,.4,1)}";
+document.head.appendChild(st)})();
+function mvImg(bd){var i=document.createElement("img");i.src=bd.svg;i.className="mvb";i.title=bd.label||"";i.alt="";return i}
+renderMoves=function(){var el=document.getElementById("moves");if(!el)return;el.innerHTML="";
+for(var i=0;i<HIST.length;i+=2){var row=document.createElement("div");row.className="mrow";
+var n=document.createElement("span");n.className="no";n.textContent=(i/2+1)+".";row.appendChild(n);
+for(var k=0;k<2;k++){var idx=i+k,c=document.createElement("span");
+if(idx<HIST.length){var h=HIST[idx];c.className="mv"+(cur===idx?" on":"");
+c.innerHTML=esc(h.san);
+if(h.badge){if(h.badge.an&&h.badge.svg)c.appendChild(mvImg(h.badge));
+else c.innerHTML+=' <span class="b" style="background:'+h.badge.color+'">'+h.badge.sym+"</span>"}
+c.onclick=(function(ii){return function(){goto(ii)}})(idx)}
+row.appendChild(c)}
+el.appendChild(row)}
+document.getElementById("mvCount").textContent=HIST.length;
+var on=el.querySelector(".mv.on");if(on)el.scrollTop=Math.max(0,on.parentElement.offsetTop-el.clientHeight/2+16)};
+var _rb=renderBoard;
+renderBoard=function(){_rb();
+var el=document.getElementById("board");if(!el)return;
+var h=cur>=0?HIST[cur]:null;
+if(!h||!h.badge||!h.badge.an||!h.badge.svg)return;
+var b=el.querySelector(".bdg");if(b)b.replaceWith(mvImg(h.badge))};
+analyzeMoves=async function(sans,label){
+if(!sans.length){toast(t("noMoves"),"warn");return}
+document.getElementById("anState").textContent=t("analyzing");
+document.getElementById("anProg").style.display="";
+var rows=[],p=newPos(),rep=[C.key(p)];
+for(var i=0;i<sans.length;i++){
+var m=parseSAN(p,sans[i]);if(!m)break;
+var san=toSAN(p,m),u=uci(m),L=legal(p);
+var inBook=!!(BOOK[fenKey(p)]&&BOOK[fenKey(p)].find(function(x){return x.uci===u}));
+var evB=C.evalWhite(p),best=u;
+if(!inBook){try{var r=await calc(p,{depth:5,time:300,rep:rep.slice(-8),tactics:true});if(r&&r.uci)best=r.uci}catch(e){}}
+doMove(p,m);rep.push(C.key(p));
+var evA=C.evalWhite(p),w=i%2===0,before=w?evB:-evB,after=w?evA:-evA;
+var cpl=Math.max(0,Math.round(before-after)),missed=before>29000&&after<29000;
+var kind;
+if(inBook)kind="book";
+else if(L.length<=1)kind="forced";
+else if(missed||cpl>=300)kind="blunder";
+else if(cpl>=140)kind="mistake";
+else if(u===best){var sw=Math.abs(before-after);kind=sw<15?"brilliant":sw<40?"excellent":"best"}
+else if(cpl<=60)kind="good";
+else kind="inacc";
+var bd=Object.assign({},BAD[kind]);bd.label=t(kind);bd.kind=kind;bd.an=1;
+rows.push({i:i,san:san,cpl:cpl,badge:bd,evalWhite:evA,side:w?"w":"b"});
+document.getElementById("anBar").style.width=Math.round((i+1)/sans.length*100)+"%";
+document.getElementById("anTxt").textContent=(i+1)+" / "+sans.length+" · "+san+" · "+bd.label;
+await new Promise(function(rs){setTimeout(rs,0)})}
+AN.rows=rows;AN.src=label;
+document.getElementById("anState").textContent=t("done");
+renderAnalysis();
+var acc=accOf(rows);toast(t("accuracy")+" "+acc.toFixed(1)+"%","ok");
+if(label==="current"){rows.forEach(function(r){if(HIST[r.i])HIST[r.i].badge=r.badge});renderBoard();
+if(G.savedId){var g=getGames().find(function(x){return x.id===G.savedId});
+if(g){g.acc=acc;saveGameRec(g);renderGames();renderProfile()}}}};
+renderAnalysis=function(){
+var rows=AN.rows,acc=accOf(rows);
+document.getElementById("anAcc").textContent=acc.toFixed(1)+"%";
+var W=600,H=128,mid=H/2,path="M0 "+mid,area="M0 "+mid,marks="";
+rows.forEach(function(r,i){var x=(i+1)/Math.max(1,rows.length)*W,y=mid-clamp(r.evalWhite,-800,800)/800*(mid-8);
+path+=" L"+x.toFixed(1)+" "+y.toFixed(1);area+=" L"+x.toFixed(1)+" "+y.toFixed(1);
+if(["inacc","mistake","blunder"].indexOf(r.badge.kind)>=0)
+marks+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="'+r.badge.color+'" stroke="var(--pitch)" stroke-width="1"/>'});
+area+=" L"+W+" "+mid+" Z";
+document.getElementById("graph").innerHTML='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--text)" stop-opacity=".4"/><stop offset=".5" stop-color="var(--a1)" stop-opacity=".18"/><stop offset="1" stop-color="var(--a1)" stop-opacity=".04"/></linearGradient></defs><line x1="0" y1="'+mid+'" x2="'+W+'" y2="'+mid+'" stroke="var(--line2)"/><path d="'+area+'" fill="url(#ga)"/><path d="'+path+'" fill="none" stroke="var(--a1)" stroke-width="2"/>'+marks;
+function cnt(k){return rows.filter(function(r){return r.badge.kind===k}).length}
+document.getElementById("anSummary").innerHTML=["brilliant","best","excellent","good","inacc","mistake","blunder"].map(function(k){
+return '<div class="kpi" style="--kc:'+BAD[k].color+'"><div class="k">'+BAD[k].sym+" "+esc(t(k))+'</div><div class="v">'+cnt(k)+"</div></div>"}).join("")+
+'<div class="kpi" style="--kc:var(--a2)"><div class="k">'+esc(t("accuracy"))+'</div><div class="v">'+acc.toFixed(1)+"%</div></div>";
+var tb=document.getElementById("anRows");tb.innerHTML="";
+function cell(r){if(!r)return "<td>—</td><td>—</td>";
+return '<td><span class="mono">'+esc(r.san)+'</span>'+(r.badge.svg?'<img class="mvb" src="'+r.badge.svg+'" title="'+esc(r.badge.label)+'" alt="">':'')+
+'</td><td class="mono">'+(r.evalWhite/100).toFixed(2)+"</td>"}
+for(var i=0;i<rows.length;i+=2){var a=rows[i],b=rows[i+1],tr=document.createElement("tr");
+tr.innerHTML='<td class="mono">'+(i/2+1)+"</td>"+cell(a)+cell(b)+'<td class="mono">'+(a?a.cpl:0)+(b?" / "+b.cpl:"")+"</td>";
+tr.onclick=(function(ai){return function(){if(AN.src==="current"){go("play");goto(ai)}}})(a.i);
+tb.appendChild(tr)}};
+
+/* ═════ базовые перехваты ═════ */
 var _go=go;
 go=function(v){_go(v);
 if(isNet()){pauseUser=false;pauseNav=false;var e=document.getElementById("pauseVeil");if(e)e.classList.remove("on")}
 if(v==="online")prepOnline();
 if(v==="profile"){paintAuth();paintLogout()}
-if(v==="leaders"){var on=document.getElementById("ldCat")?document.getElementById("ldCat").querySelector("button.on"):null;loadLeaders(on?on.dataset.c:"blitz")}};
+if(v==="leaders"){loadLeaders(leaderCat())}};
 var _commit=commitMove;
 commitMove=function(mv){if(!isNet())return _commit(mv);
 if(over||P.turn!==myColor)return;
 var use=mv.promotion?(LEGA.find(function(m){return m.from===mv.from&&m.to===mv.to&&m.promotion===5})||mv):mv;
 sel=null;rsend({t:"move",u:uci(use)});renderBoard()};
 var _after=afterMove;
-afterMove=function(chk){
-if(!isNet())return _after(chk);
+afterMove=function(chk){if(!isNet())return _after(chk);
 setStatus(P.turn===myColor?(chk?t("check")+" "+t("yourTurn"):t("yourTurn")):t("botThink").replace("Vort","Соперник"),"play")};
 var _finish=finish;
 finish=function(){if(isNet()){if(netOverData)return;return}return _finish()};
@@ -247,13 +417,11 @@ saveLive=function(){if(isNet())return;return _saveLive()};
 var _start=startGame;
 startGame=function(a,b){leaveNet();return _start(a,b)};
 var _label=playerLabel;
-playerLabel=function(color){
-if(!isNet())return _label(color);
+playerLabel=function(color){if(!isNet())return _label(color);
 if(color===myColor){var m=me();return (m?esc(m.name):esc(t("guest")))+" <em>"+myRating(catOf(curTck))+"</em>"}
 return esc(oppMeta?oppMeta.name:t("guest"))+" <em>"+(oppMeta?oppMeta.rating:300)+"</em>"};
 var _ticker=ticker;
-ticker=function(txt){
-if(!isNet())return _ticker(txt);
+ticker=function(txt){if(!isNet())return _ticker(txt);
 var el=document.getElementById("ticker");if(!el)return;
 el.innerHTML='<span class="pulse"></span><b>'+esc(txt)+"</b><span class='s'>│</span>Онлайн "+esc(tcName(curTck))+(curRated?" · рейтинговая":"")+"<span class='s'>│</span>"+esc(me()?me().name:t("guest"))};
 var _trays=renderTrays;
@@ -264,8 +432,10 @@ var Tp=pt(m.captured);if(pc(m.captured)==="w"){bv+=MAT[Tp];bp.push(m.captured)}e
 var top=flipped?"w":"b";
 function fill(el,arr){if(!el)return;el.innerHTML="";
 arr.sort(function(a,b){return MAT[pt(a)]-MAT[pt(b)]}).forEach(function(c){el.appendChild(pieceNode(c,"traypc"))})}
-fill(document.getElementById("capTop"),top==="w"?wp:bp);fill(document.getElementById("capBot"),top==="w"?bp:wp);
-document.getElementById("whoTop").innerHTML=playerLabel(top);document.getElementById("whoBot").innerHTML=playerLabel(top==="w"?"b":"w");
+fill(document.getElementById("capTop"),top==="w"?wp:bp);
+fill(document.getElementById("capBot"),top==="w"?bp:wp);
+document.getElementById("whoTop").innerHTML=playerLabel(top);
+document.getElementById("whoBot").innerHTML=playerLabel(top==="w"?"b":"w");
 var ta=top==="w"?wv-bv:bv-wv;
 var aT=document.getElementById("advTop"),aB=document.getElementById("advBot");
 aT.style.display=ta>0?"":"none";aT.textContent="+"+ta;
@@ -276,16 +446,15 @@ if(VX.ok&&VX.engine==="vortex"&&G.mode==="bot"&&!isNet()){
 try{var u=VX.mod.ccall("get_best_move","string",["string","number"],[toFEN(p),6]);
 if(u&&u!=="none")return Promise.resolve({uci:u,score:0,depth:6,nodes:0,ms:0,pv:[u]})}catch(e){VX.ok=false}}
 return _calc(p,opts,info)};
+
+/* ═════ ввод ═════ */
 document.addEventListener("click",function(e){
 var b=e.target.closest("[data-act]");if(!b)return;
 var a=b.dataset.act;
 if(a==="playMenu"){e.stopPropagation();e.preventDefault();showPlayMenu();return}
-if(a==="playBot"){e.stopPropagation();e.preventDefault();closePlayMenu();go("bot");return}
-if(a==="playNet"){e.stopPropagation();e.preventDefault();closePlayMenu();if(live){go("online");startSeek()}else say("Сервер недоступен","bad");return}
 if(a==="findGame"){e.stopPropagation();e.preventDefault();if(live){go("online");startSeek()}else say("Сервер недоступен","bad");return}
 if(a==="hint"){e.stopPropagation();e.preventDefault();return}
-if(a==="resign"){
-e.stopPropagation();e.preventDefault();
+if(a==="resign"){e.stopPropagation();e.preventDefault();
 if(over)return;
 if(isNet()){rsend({t:"resign"});return}
 over={res:G.mode==="bot"?"loss":(P.turn===G.side?"loss":"win"),why:t("resignedS")};finish();return}
@@ -296,8 +465,7 @@ if(a==="undo"||a==="pause"||a==="nav"||a==="resume"){e.stopPropagation();e.preve
 document.addEventListener("click",function(e){
 var b=e.target.closest("[data-act]");if(!b)return;
 var a=b.dataset.act;
-if(a==="win"||a==="cat"||a==="rated"){setTimeout(function(){syncM();if(curScreen==="online")prepOnline()},0)}
-});
+if(a==="win"||a==="cat"||a==="rated"){setTimeout(function(){syncM();if(curScreen==="online")prepOnline()},0)}});
 document.addEventListener("keydown",function(e){
 if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
 var k=e.key.toLowerCase();
@@ -305,19 +473,8 @@ if(k==="h"){e.stopPropagation();e.preventDefault();return}
 if(k==="escape"&&seeking){stopSeek();return}
 if(isNet()&&(k==="p"||k==="u"||k==="z"||k==="arrowleft"||k==="arrowright"||k==="home"||k==="end")){e.stopPropagation();e.preventDefault()}
 },true);
-function showPlayMenu(){
-var ex=document.getElementById("playMenu");if(ex){ex.remove();return}
-var el=document.createElement("div");el.id="playMenu";
-el.style.cssText="position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(4px)";
-el.innerHTML='<div style="background:var(--bg2);border-radius:12px;padding:24px;max-width:320px;width:90%;text-align:center">'+
-'<h2 style="margin:0 0 16px;font-size:20px">Играть</h2>'+
-'<button class="btn pri w" data-act="playBot" style="margin-bottom:10px;padding:14px;font-size:16px">🤖 С ботом</button>'+
-'<button class="btn w" data-act="playNet" style="padding:14px;font-size:16px">🌐 По сети</button>'+
-'<button class="btn" style="margin-top:12px;padding:8px 16px" onclick="document.getElementById(\'playMenu\').remove()">Отмена</button></div>';
-document.body.appendChild(el);
-el.querySelector('[data-act="playBot"]').onclick=function(){closePlayMenu();go("bot")};
-el.querySelector('[data-act="playNet"]').onclick=function(){closePlayMenu();if(live){go("online");startSeek()}else say("Сервер недоступен","bad")}}
-function closePlayMenu(){var el=document.getElementById("playMenu");if(el)el.remove()}
+
+/* ═════ движок и старт ═════ */
 function probeVortex(){
 return new Promise(function(res){
 var s=document.createElement("script");s.src="vortex.js";s.async=true;
@@ -340,5 +497,7 @@ setInterval(function(){if(tok()&&!seeking&&!isNet())pull(false).catch(function()
 probeVortex().then(function(ok){if(ok)say("Vortex 1500 (C++/WASM) загружен","ok")});
 }).catch(function(){live=false})}
 window.addEventListener("beforeunload",function(){if(seeking)stopSeek();if(room)rsend({t:"bye"})});
+try{renderLegend()}catch(e){}
+try{renderHome()}catch(e){}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
