@@ -28,6 +28,13 @@ function myRating(c){var m=me();return m&&m.ratings?(m.ratings[c||catOf(M.tck)]|
 function isNet(){return G.mode==="net"}
 function syncM(){M.tck=MAP[S.cat]||"600+0";M.win=S.win||"100";M.rated=S.rated?1:0;saveM()}
 
+/* ═════ убираем служебные надписи ═════ */
+function stripNotes(){
+["onlineStatus","ratingNote","onlineHint","profHint"].forEach(function(id){
+var el=document.getElementById(id);if(el){el.innerHTML="";el.style.display="none"}})}
+var _texts=applyTexts;
+applyTexts=function(){_texts();stripNotes()};
+
 /* ═════ синхронизация: локальная аватарка не затирается ═════ */
 function mirror(u,games){
 var L=rd("vo.accounts",[]),i=-1,k;for(k=0;k<L.length;k++)if(L[k].id===u.id)i=k;
@@ -44,7 +51,7 @@ for(j=0;j<games.length;j++)map[games[j].id]=games[j];
 for(j=0;j<loc.length;j++)if(!map[loc[j].id])map[loc[j].id]=loc[j];
 var out=[];for(var id in map)out.push(map[id]);
 out.sort(function(a,b){return b.date-a.date});wr(key,out)}
-try{renderProfile();renderGames();renderHome();paintAva(document.getElementById("btnAva"),me())}catch(e){}}
+try{renderProfile();renderGames();renderHome();paintAva(document.getElementById("btnAva"),me());stripNotes()}catch(e){}}
 function pull(reload){if(!tok())return Promise.resolve();
 return api("me").then(function(j){mirror(j.user,j.games);
 if(reload&&!sessionStorage.getItem("vo.mp.sync")){sessionStorage.setItem("vo.mp.sync","1");location.reload()}})}
@@ -157,10 +164,8 @@ syncM();leaveNet();seeking=true;seekT0=Date.now();overlay(true);seekInfo();openL
 seekTimer=setInterval(function(){seekInfo();sendSeek()},1000)}
 function stopSeek(){seeking=false;clearInterval(seekTimer);seekTimer=null;overlay(false);closeLobby()}
 function prepOnline(){
-syncM();
-var st=document.getElementById("onlineStatus");
-if(st&&live){st.className="note ok";st.innerHTML="<b>Сервер подключён.</b> Подбор соединяет двух живых игроков с одинаковой категорией времени и совместимым рейтингом."}
-var fb=document.querySelector('[data-act="findGame"]');if(fb)fb.disabled=false}
+syncM();stripNotes();
+var fb=document.querySelector('[data-act="findGame"]');if(fb)fb.disabled=!live}
 
 /* ═════ сетевой аккаунт ═════ */
 function paintAuth(){
@@ -177,7 +182,7 @@ box.innerHTML='<div class="ph"><svg class="ico" style="color:var(--a1)"><use hre
 '<div class="crow" id="mpP2r"><div class="clab"><span>Повторите пароль</span></div><input type="password" id="mpP2" maxlength="64" style="'+inp+'"></div>'+
 '<div class="hint" id="mpMsg"></div>'+
 '<button class="btn pri w" id="mpGo" style="padding:11px">Создать аккаунт</button>'+
-'<div class="hint">Ник должен быть свободен. Старт 300 ELO. Аватарка из профиля сохраняется на этом устройстве и не слетает при синхронизации.</div></div>';
+'<div class="hint">Ник должен быть свободен. Старт 300 ELO.</div></div>';
 gate.parentNode.insertBefore(box,gate);
 var mode="reg",tabs=box.querySelectorAll("#mpTab button");
 tabs.forEach(function(b){b.onclick=function(){mode=b.dataset.t;
@@ -217,11 +222,10 @@ if(!box||!modal)return;
 var m=me(),mine=!!(m&&m.id===x.id);
 var img=mine?(m.img||x.img):x.img;
 var games=+x.games||0,wins=+x.wins||0,wr=games>0?Math.round(wins/games*100):0;
-var cat=leaderCat();
 box.innerHTML='<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">'+
 '<div class="avabig" style="width:76px;height:76px;font-size:36px">'+(img?'<img src="'+esc(img)+'" alt="">':esc(x.ava||"♞"))+'</div>'+
 '<div style="min-width:0"><div style="font-size:calc(19px*var(--fs));font-weight:800;word-break:break-word">'+esc(x.name)+'</div>'+
-'<div class="mono" style="color:var(--a1);font-size:12.5px">'+esc(t(cat))+' · '+esc(t("rating"))+' '+esc(x.rating)+'</div>'+
+'<div class="mono" style="color:var(--a1);font-size:12.5px">'+esc(t(leaderCat()))+' · '+esc(t("rating"))+' '+esc(x.rating)+'</div>'+
 (mine?'<div class="hint" style="color:var(--ok)">'+esc(t("you"))+'</div>':'')+'</div></div>'+
 '<div class="grid3">'+
 '<div class="kpi" style="--kc:var(--a1)"><div class="k">'+esc(t("rating"))+'</div><div class="v">'+esc(x.rating)+'</div></div>'+
@@ -399,7 +403,8 @@ go=function(v){_go(v);
 if(isNet()){pauseUser=false;pauseNav=false;var e=document.getElementById("pauseVeil");if(e)e.classList.remove("on")}
 if(v==="online")prepOnline();
 if(v==="profile"){paintAuth();paintLogout()}
-if(v==="leaders"){loadLeaders(leaderCat())}};
+if(v==="leaders"){loadLeaders(leaderCat())}
+stripNotes()};
 var _commit=commitMove;
 commitMove=function(mv){if(!isNet())return _commit(mv);
 if(over||P.turn!==myColor)return;
@@ -499,5 +504,6 @@ probeVortex().then(function(ok){if(ok)say("Vortex 1500 (C++/WASM) загруже
 window.addEventListener("beforeunload",function(){if(seeking)stopSeek();if(room)rsend({t:"bye"})});
 try{renderLegend()}catch(e){}
 try{renderHome()}catch(e){}
+stripNotes();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
