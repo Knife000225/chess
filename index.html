@@ -275,6 +275,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 .note{padding:10px 12px;border-radius:calc(var(--rad)*.75);font-size:calc(12.5px*var(--fs));line-height:1.55;border:1px solid var(--line2);background:var(--pitch)}
 .note.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line2));background:color-mix(in srgb,var(--ok) 10%,var(--pitch))}
 .note.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line2));background:color-mix(in srgb,var(--warn) 10%,var(--pitch))}
+.rangebox{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:calc(var(--rad)*.75);border:1px solid color-mix(in srgb,var(--a1) 40%,var(--line2));background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 12%,var(--pitch)),var(--pitch))}
+.rangebox .rl{font:10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+.rangebox .rv{font:800 16px/1.2 var(--mono);color:var(--a1)}
 .swatchrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:9px}
 #disclaimer{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);cursor:pointer}
 #disclaimer.on{display:flex;animation:vin .3s ease}
@@ -631,10 +634,11 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <section class="screen" id="s-online">
 <div class="wrap stg">
 <div class="panel">
-<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-globe"/></svg><h2 id="hOnline"></h2><span class="grow"></span><span class="n" id="winChip">±50</span></div>
+<div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-globe"/></svg><h2 id="hOnline"></h2><span class="grow"></span><span class="n" id="winChip" data-keep-range>±50</span></div>
 <div class="pb ctl">
-<div class="crow"><div class="clab"><span id="lbWindow"></span><b id="winNow">±50</b></div><div class="seg" id="segWin">
+<div class="crow"><div class="clab"><span id="lbWindow"></span><b id="winNow" data-keep-range>±50</b></div><div class="seg" id="segWin">
 <button data-act="win" data-v="50"></button><button data-act="win" data-v="100"></button><button data-act="win" data-v="any"></button></div></div>
+<div class="rangebox"><span class="rl" id="lbRange">Диапазон</span><span class="rv" id="rangeNow" data-keep-range>—</span></div>
 <div class="crow"><div class="clab"><span id="lbCat"></span><b id="catNow"></b></div><div class="seg" id="segCat">
 <button data-act="cat" data-v="bullet"></button><button data-act="cat" data-v="blitz"></button><button data-act="cat" data-v="rapid"></button><button data-act="cat" data-v="classical"></button></div></div>
 <div class="crow"><div class="clab"><span id="lbRated"></span><b id="ratedNow"></b></div><div class="seg" id="segRated">
@@ -656,8 +660,8 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <script>
 "use strict";
 const I18N={
-ru:{home:"Меню",play:"Игра",pult:"Пульт",open:"Дебюты",analyze:"Разбор",games:"Партии",profile:"Профиль",engine:"Движок",online:"Онлайн",lead:"Лидеры",close:"Закрыть",save:"Сохранить",cancel:"Отмена",undo:"Отменить ход",reset:"Сброс",random:"Случайно",export:"Экспорт",import:"Импорт",copy:"Копировать",copied:"Скопировано",search:"Поиск",tagline:"Начинающий шахматный проект. Полностью бесплатный и настраивается под себя целиком: цвета сайта, фон, доска, фигуры, аватар.",free:"100% бесплатно",themesN:"тем",boardsN:"досок",piecesN:"фигур",guest:"Гость",playMenu:"Играть",playMenuS:"С ботом или по сети — выберите режим",playBot:"С ботом",playNet:"По сети",cPult:"Пульт и настройки",cPultS:"Темы, фон, доска, фигуры, язык, звук и поведение — всё в одном месте.",cOpen:"Дебюты",cOpenS:"20 дебютов с кодами ECO, точными линиями и объяснением каждого хода.",cAn:"Разбор партии",cAnS:"Вставьте PGN — получите оценку каждого хода, график и точность.",cProf:"Профиль",cProfS:"Свой аватар картинкой, ник, рейтинг, статистика и достижения.",cGames:"Библиотека партий",cGamesS:"Поиск, фильтры, заметки, разбор, свой порядок и удаление с отменой.",continueG:"Продолжить партию",pausedS:"на паузе · часы стоят",runningS:"партия идёт",newGame:"Новая партия",mode:"Режим",vsBot:"🤖 Против Vort",selfPlay:"🤝 Сам с собой",botVsBot:"👁 Vort vs Vort",color:"Ваш цвет",white:"Белые",black:"Чёрные",rnd:"Случайно",timeCtrl:"Контроль времени",start:"Начать партию",mouseHint:"🖱 Зажмите фигуру и тяните либо нажмите на неё, потом на клетку.",touchHint:"📱 Тап по фигуре → тап по клетке. Перетаскивание на телефоне отключено.",pauseHint:"⏸ Выход в меню или на другую вкладку ставит партию на паузу: часы стоят, Vort не ходит.",yourTurn:"Ваш ход",botThink:"Vort думает…",paused:"Пауза",pausedLong:"Часы остановлены, Vort не ходит. Партия ждёт вас.",resume:"Продолжить",resign:"Сдаться",draw:"Ничья",hint:"Подсказка",flip:"Перевернуть",movesTitle:"Ходы",check:"Шах!",mateW:"Мат! Победа белых",mateB:"Мат! Победа чёрных",stale:"Пат — ничья",d50:"Ничья: правило 50 ходов",dRep:"Ничья: троекратное повторение",dMat:"Ничья: недостаточно материала",timeout:"Время вышло",resignedS:"Партия сдана",agreedDraw:"Ничья по соглашению",noMoves:"Нет ходов",undone:"Ход отменён",offerSent:"Ничья предложена — Vort думает",offerAuto:"Предложение снято: соперник сделал ход",appearance:"Тема сайта",accent:"Акцент",bg:"Цвет заднего фона",autoSurf:"🎨 Панели от фона автоматически",panelC:"Цвет панелей",autoText:"🔤 Текст автоматически",textC:"Цвет текста",boardT:"Доска",lightSq:"Светлые клетки",darkSq:"Тёмные клетки",boardSize:"Размер доски в партии",piecesT:"Фигуры",whiteP:"Белые фигуры",blackP:"Чёрные фигуры",outline:"Обводка",pScale:"Размер фигур",iface:"Интерфейс и атмосфера",fontS:"Масштаб текста",radius:"Скругление углов",glow:"Свечение",grain:"Зерно фона",anim:"Скорость анимации",vol:"Громкость",coords:"🔤 Координаты на доске",evalBar:"📊 Полоса оценки",autoQ:"♛ Авто-ферзь",book:"Дебютная книга",tactics:"🛡 Тактический контроль",dragM:"🖐 Перетаскивание мышью",dragTouch:"На телефоне перетаскивание отключено: конфликтует с прокруткой. Ходите двумя касаниями.",dragMouse:"Перетаскивание работает мышью: зажмите фигуру и тяните. Касания на телефоне всегда два тапа.",lang:"Язык интерфейса",preview:"Живой предпросмотр",previewNote:"Начальная позиция. Доска выглядит точно как в партии — та же рамка, клетки, фигуры и координаты.",contrast:"Контраст текста",lockedMsg:"У вас нет нужных прав для использования этой функции",onlineT:"Онлайн-подбор",windowR:"Разброс по рейтингу",w50:"±50",w100:"±100",wAny:"Любая",category:"Категория времени",bullet:"Пуля",blitz:"Блиц",rapid:"Рапид",classical:"Классика",rated:"Рейтинговая",unrated:"Без рейтинга",findGame:"Найти игру",profT:"Профиль",createP:"Создать профиль",name:"Имя игрока",avatar:"Аватар",upload:"Загрузить свою картинку",removeImg:"Убрать картинку",imgHint:"JPG, PNG, WebP или GIF до 8 МБ. Обрежется по центру до 160×160 и сохранится — не слетает при перезагрузке.",country:"Страна",bio:"О себе",signIn:"Войти",signOut:"Сменить профиль",delProf:"Удалить профиль",editP:"Изменить",profilesHere:"Профили на этом устройстве",noProfiles:"Пока нет ни одного профиля.",rating:"Рейтинг",wins:"Победы",losses:"Поражения",draws:"Ничьи",gamesN:"Партий",avgAcc:"Ср. точность",streak:"Серия",achv:"Достижения",recent:"Последние партии",winrate:"Винрейт",you:"Это вы",openMine:"Открыть мой профиль",library:"Библиотека партий",result:"Результат",date:"Дата",opponent:"Соперник",accuracy:"Точность",opening:"Дебют",note:"Заметка",saveNote:"Сохранить заметку",toBoard:"На доску",analyzeThis:"Разобрать",deleted:"Удалено партий",selected:"выбрано",saveFilter:"Сохранить фильтр",emptyG:"Партий пока нет. Сыграйте партию — она сохранится в вашем профиле.",analyzeT:"Разбор партии",pastePgn:"Вставьте PGN или разберите текущую партию. Каждый ход сравнивается с лучшим ходом Vort.",anPgn:"Разобрать PGN",anCur:"Текущую партию",analyzing:"идёт…",graph:"График оценки",anBoard:"Просмотр партии",anBoardHint:"Мотайте партию стрелками или кликайте по строкам таблицы: оценка хода показывается маленьким SVG-значком в самом углу клетки, куда сделан ход. Двойной клик по строке — открыть ход на основной доске.",brilliant:"Бриллиантовый",excellent:"Блестящий",best:"Лучший ход",good:"Хороший ход",decent:"Неплохой ход",theory:"Теоретический ход",inacc:"Неточность",mistake:"Ошибка",blunder:"Зевок",forced:"Вынужденный",needPgn:"Вставьте PGN",noGame:"Сначала сыграйте партию",openingsT:"Изучение дебютов",asWhite:"За белых",asBlack:"За чёрных",playHere:"Играть отсюда",discT:"⚠️ Добро пожаловать в VoChess",disc1:"Проект начинающий: рейтинг может отниматься и постоянно меняться.",disc2:"В разделе «Дебюты» возможны ошибки.",disc3:"За читерство и нечестную накрутку рейтинг сбрасывается до 100.",disc4:"Популярные шахматисты могут получить свой ник и титул — напишите тикет с доказательством.",discHint:"Закроется через 2.5 сек · нажмите, чтобы закрыть",nameShort:"Имя минимум 2 символа",nameTaken:"Такое имя уже есть",imgBad:"Нужна картинка: JPG, PNG, WebP или GIF",imgBig:"Файл больше 8 МБ",restored:"Восстановлено",ready:"Готово",demo:"демо",manual:"Свой порядок",newest:"Сначала новые",oldest:"Сначала старые",byAcc:"По точности",byLen:"По длине",allRes:"Любой результат",vAll:"Все",vWins:"Победы",vClean:"Точность >85%",vWeek:"За неделю",loss:"Потеря",evalT:"Оценка",done:"готово",achA:"Первая победа",achB:"Без зевков",achC:"Знаток теории",achD:"Три победы",achE:"Серия из трёх",achF:"Марафон",achG:"Рейтинг 400",achH:"Свой стиль"},
-en:{home:"Menu",play:"Play",pult:"Console",open:"Openings",analyze:"Analysis",games:"Games",profile:"Profile",engine:"Engine",online:"Online",lead:"Leaders",close:"Close",save:"Save",cancel:"Cancel",undo:"Undo move",reset:"Reset",random:"Random",export:"Export",import:"Import",copy:"Copy",copied:"Copied",search:"Search",tagline:"A young chess project. Completely free and fully customisable: site colours, background, board, pieces, avatar.",free:"100% free",themesN:"themes",boardsN:"boards",piecesN:"piece sets",guest:"Guest",playMenu:"Play",playMenuS:"Against the bot or online — pick a mode",playBot:"Vs bot",playNet:"Online",cPult:"Console & settings",cPultS:"Themes, background, board, pieces, language, sound and behaviour — all in one place.",cOpen:"Openings",cOpenS:"20 openings with ECO codes, verified lines and an explanation for every move.",cAn:"Game analysis",cAnS:"Paste a PGN — get a verdict for every move, a graph and accuracy.",cProf:"Profile",cProfS:"Your own picture avatar, nickname, rating, stats and achievements.",cGames:"Game library",cGamesS:"Search, filters, notes, analysis, custom order and delete with undo.",continueG:"Continue game",pausedS:"paused · clock stopped",runningS:"game running",newGame:"New game",mode:"Mode",vsBot:"🤖 vs Vort",selfPlay:"🤝 Play yourself",botVsBot:"👁 Vort vs Vort",color:"Your colour",white:"White",black:"Black",rnd:"Random",timeCtrl:"Time control",start:"Start game",mouseHint:"🖱 Hold a piece and drag, or tap it and then the target square.",touchHint:"📱 Tap a piece → tap a square. Dragging is disabled on phones.",pauseHint:"⏸ Leaving to the menu or another tab pauses the game: the clock stops and Vort waits.",yourTurn:"Your turn",botThink:"Vort is thinking…",paused:"Paused",pausedLong:"Clock stopped, Vort is waiting. The game is on hold for you.",resume:"Resume",resign:"Resign",draw:"Draw",hint:"Hint",flip:"Flip",movesTitle:"Moves",check:"Check!",mateW:"Checkmate! White wins",mateB:"Checkmate! Black wins",stale:"Stalemate — draw",d50:"Draw: 50-move rule",dRep:"Draw: threefold repetition",dMat:"Draw: insufficient material",timeout:"Time out",resignedS:"Game resigned",agreedDraw:"Draw by agreement",noMoves:"No moves",undone:"Move undone",offerSent:"Draw offered — Vort is thinking",offerAuto:"Offer withdrawn: the opponent moved",appearance:"Site theme",accent:"Accent",bg:"Background colour",autoSurf:"🎨 Derive panels from background",panelC:"Panel colour",autoText:"🔤 Automatic text colour",textC:"Text colour",boardT:"Board",lightSq:"Light squares",darkSq:"Dark squares",boardSize:"Board size in game",piecesT:"Pieces",whiteP:"White pieces",blackP:"Black pieces",outline:"Outline",pScale:"Piece size",iface:"Interface & atmosphere",fontS:"Text scale",radius:"Corner radius",glow:"Glow",grain:"Background grain",anim:"Animation speed",vol:"Volume",coords:"🔤 Board coordinates",evalBar:"📊 Evaluation bar",autoQ:"♛ Auto-queen",book:"Opening book",tactics:"🛡 Tactical check",dragM:"🖐 Mouse dragging",dragTouch:"Dragging is disabled on phones: it fights with scrolling. Use two taps.",dragMouse:"Dragging works with a mouse: hold a piece and drag. Touch always uses two taps.",lang:"Interface language",preview:"Live preview",previewNote:"Starting position. The board looks exactly like in a game — same frame, squares, pieces and coordinates.",contrast:"Text contrast",lockedMsg:"You do not have the required permissions to use this feature",onlineT:"Online matchmaking",windowR:"Rating spread",w50:"±50",w100:"±100",wAny:"Any",category:"Time category",bullet:"Bullet",blitz:"Blitz",rapid:"Rapid",classical:"Classical",rated:"Rated",unrated:"Unrated",findGame:"Find game",profT:"Profile",createP:"Create profile",name:"Player name",avatar:"Avatar",upload:"Upload your own picture",removeImg:"Remove picture",imgHint:"JPG, PNG, WebP or GIF up to 8 MB. Centre-cropped to 160×160 and stored — it survives reloads.",country:"Country",bio:"About you",signIn:"Sign in",signOut:"Switch profile",delProf:"Delete profile",editP:"Edit",profilesHere:"Profiles on this device",noProfiles:"No profiles yet.",rating:"Rating",wins:"Wins",losses:"Losses",draws:"Draws",gamesN:"Games",avgAcc:"Avg accuracy",streak:"Streak",achv:"Achievements",recent:"Recent games",winrate:"Win rate",you:"This is you",openMine:"Open my profile",library:"Game library",result:"Result",date:"Date",opponent:"Opponent",accuracy:"Accuracy",opening:"Opening",note:"Note",saveNote:"Save note",toBoard:"To board",analyzeThis:"Analyse",deleted:"Games deleted",selected:"selected",saveFilter:"Save filter",emptyG:"No games yet. Play one — it will be saved to your profile.",analyzeT:"Game analysis",pastePgn:"Paste a PGN or analyse the current game. Every move is compared with Vort's best move.",anPgn:"Analyse PGN",anCur:"Current game",analyzing:"running…",graph:"Evaluation graph",anBoard:"Game view",anBoardHint:"Scroll the game with the arrows or click table rows: each move's verdict appears as a tiny SVG badge right in the corner of the destination square. Double-click a row to open it on the main board.",brilliant:"Brilliant",excellent:"Excellent",best:"Best move",good:"Good move",decent:"Decent move",theory:"Theoretical move",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",forced:"Forced",needPgn:"Paste a PGN",noGame:"Play a game first",openingsT:"Opening study",asWhite:"As White",asBlack:"As Black",playHere:"Play from here",discT:"⚠️ Welcome to VoChess",disc1:"This is a young project: rating may be deducted and keep changing.",disc2:"The Openings section may contain mistakes.",disc3:"Cheating or unfair rating boosting resets your rating to 100.",disc4:"Popular chess players can claim their nickname and title — send a ticket with proof.",discHint:"Closes in 2.5 s · tap to close",nameShort:"Name needs at least 2 characters",nameTaken:"That name already exists",imgBad:"Need an image: JPG, PNG, WebP or GIF",imgBig:"File is larger than 8 MB",restored:"Restored",ready:"Ready",demo:"demo",manual:"Custom order",newest:"Newest first",oldest:"Oldest first",byAcc:"By accuracy",byLen:"By length",allRes:"Any result",vAll:"All",vWins:"Wins",vClean:"Accuracy >85%",vWeek:"This week",loss:"Loss",evalT:"Eval",done:"done",achA:"First win",achB:"No blunders",achC:"Theory expert",achD:"Three wins",achE:"Streak of three",achF:"Marathon",achG:"Rating 400",achH:"Own style"}
+ru:{home:"Меню",play:"Игра",pult:"Пульт",open:"Дебюты",analyze:"Разбор",games:"Партии",profile:"Профиль",engine:"Движок",online:"Онлайн",lead:"Лидеры",close:"Закрыть",save:"Сохранить",cancel:"Отмена",undo:"Отменить ход",reset:"Сброс",random:"Случайно",export:"Экспорт",import:"Импорт",copy:"Копировать",copied:"Скопировано",search:"Поиск",tagline:"Начинающий шахматный проект. Полностью бесплатный и настраивается под себя целиком: цвета сайта, фон, доска, фигуры, аватар.",free:"100% бесплатно",themesN:"тем",boardsN:"досок",piecesN:"фигур",guest:"Гость",playMenu:"Играть",playMenuS:"С ботом или по сети — выберите режим",playBot:"С ботом",playNet:"По сети",cPult:"Пульт и настройки",cPultS:"Темы, фон, доска, фигуры, язык, звук и поведение — всё в одном месте.",cOpen:"Дебюты",cOpenS:"20 дебютов с кодами ECO, точными линиями и объяснением каждого хода.",cAn:"Разбор партии",cAnS:"Вставьте PGN — получите оценку каждого хода, график и точность.",cProf:"Профиль",cProfS:"Свой аватар картинкой, ник, рейтинг, статистика и достижения.",cGames:"Библиотека партий",cGamesS:"Поиск, фильтры, заметки, разбор, свой порядок и удаление с отменой.",continueG:"Продолжить партию",pausedS:"на паузе · часы стоят",runningS:"партия идёт",newGame:"Новая партия",mode:"Режим",vsBot:"🤖 Против Vort",selfPlay:"🤝 Сам с собой",botVsBot:"👁 Vort vs Vort",color:"Ваш цвет",white:"Белые",black:"Чёрные",rnd:"Случайно",timeCtrl:"Контроль времени",start:"Начать партию",mouseHint:"🖱 Зажмите фигуру и тяните либо нажмите на неё, потом на клетку.",touchHint:"📱 Тап по фигуре → тап по клетке. Перетаскивание на телефоне отключено.",pauseHint:"⏸ Выход в меню или на другую вкладку ставит партию на паузу: часы стоят, Vort не ходит.",yourTurn:"Ваш ход",botThink:"Vort думает…",paused:"Пауза",pausedLong:"Часы остановлены, Vort не ходит. Партия ждёт вас.",resume:"Продолжить",resign:"Сдаться",draw:"Ничья",hint:"Подсказка",flip:"Перевернуть",movesTitle:"Ходы",check:"Шах!",mateW:"Мат! Победа белых",mateB:"Мат! Победа чёрных",stale:"Пат — ничья",d50:"Ничья: правило 50 ходов",dRep:"Ничья: троекратное повторение",dMat:"Ничья: недостаточно материала",timeout:"Время вышло",resignedS:"Партия сдана",agreedDraw:"Ничья по соглашению",noMoves:"Нет ходов",undone:"Ход отменён",offerSent:"Ничья предложена — Vort думает",offerAuto:"Предложение снято: соперник сделал ход",appearance:"Тема сайта",accent:"Акцент",bg:"Цвет заднего фона",autoSurf:"🎨 Панели от фона автоматически",panelC:"Цвет панелей",autoText:"🔤 Текст автоматически",textC:"Цвет текста",boardT:"Доска",lightSq:"Светлые клетки",darkSq:"Тёмные клетки",boardSize:"Размер доски в партии",piecesT:"Фигуры",whiteP:"Белые фигуры",blackP:"Чёрные фигуры",outline:"Обводка",pScale:"Размер фигур",iface:"Интерфейс и атмосфера",fontS:"Масштаб текста",radius:"Скругление углов",glow:"Свечение",grain:"Зерно фона",anim:"Скорость анимации",vol:"Громкость",coords:"🔤 Координаты на доске",evalBar:"📊 Полоса оценки",autoQ:"♛ Авто-ферзь",book:"Дебютная книга",tactics:"🛡 Тактический контроль",dragM:"🖐 Перетаскивание мышью",dragTouch:"На телефоне перетаскивание отключено: конфликтует с прокруткой. Ходите двумя касаниями.",dragMouse:"Перетаскивание работает мышью: зажмите фигуру и тяните. Касания на телефоне всегда два тапа.",lang:"Язык интерфейса",preview:"Живой предпросмотр",previewNote:"Начальная позиция. Доска выглядит точно как в партии — та же рамка, клетки, фигуры и координаты.",contrast:"Контраст текста",lockedMsg:"У вас нет нужных прав для использования этой функции",onlineT:"Онлайн-подбор",windowR:"Разброс по рейтингу",rangeLbl:"Диапазон поиска",anyRange:"любой рейтинг",w50:"±50",w100:"±100",wAny:"Любая",category:"Категория времени",bullet:"Пуля",blitz:"Блиц",rapid:"Рапид",classical:"Классика",rated:"Рейтинговая",unrated:"Без рейтинга",findGame:"Найти игру",profT:"Профиль",createP:"Создать профиль",name:"Имя игрока",avatar:"Аватар",upload:"Загрузить свою картинку",removeImg:"Убрать картинку",imgHint:"JPG, PNG, WebP или GIF до 8 МБ. Обрежется по центру до 160×160 и сохранится — не слетает при перезагрузке.",country:"Страна",bio:"О себе",signIn:"Войти",signOut:"Сменить профиль",delProf:"Удалить профиль",editP:"Изменить",profilesHere:"Профили на этом устройстве",noProfiles:"Пока нет ни одного профиля.",rating:"Рейтинг",wins:"Победы",losses:"Поражения",draws:"Ничьи",gamesN:"Партий",avgAcc:"Ср. точность",streak:"Серия",achv:"Достижения",recent:"Последние партии",winrate:"Винрейт",you:"Это вы",openMine:"Открыть мой профиль",library:"Библиотека партий",result:"Результат",date:"Дата",opponent:"Соперник",accuracy:"Точность",opening:"Дебют",note:"Заметка",saveNote:"Сохранить заметку",toBoard:"На доску",analyzeThis:"Разобрать",deleted:"Удалено партий",selected:"выбрано",saveFilter:"Сохранить фильтр",emptyG:"Партий пока нет. Сыграйте партию — она сохранится в вашем профиле.",analyzeT:"Разбор партии",pastePgn:"Вставьте PGN или разберите текущую партию. Каждый ход сравнивается с лучшим ходом Vort.",anPgn:"Разобрать PGN",anCur:"Текущую партию",analyzing:"идёт…",graph:"График оценки",anBoard:"Просмотр партии",anBoardHint:"Мотайте партию стрелками или кликайте по строкам таблицы: оценка хода показывается маленьким SVG-значком в самом углу клетки, куда сделан ход. Двойной клик по строке — открыть ход на основной доске.",brilliant:"Бриллиантовый",excellent:"Блестящий",best:"Лучший ход",good:"Хороший ход",decent:"Неплохой ход",theory:"Теоретический ход",inacc:"Неточность",mistake:"Ошибка",blunder:"Зевок",forced:"Вынужденный",needPgn:"Вставьте PGN",noGame:"Сначала сыграйте партию",openingsT:"Изучение дебютов",asWhite:"За белых",asBlack:"За чёрных",playHere:"Играть отсюда",discT:"⚠️ Добро пожаловать в VoChess",disc1:"Проект начинающий: рейтинг может отниматься и постоянно меняться.",disc2:"В разделе «Дебюты» возможны ошибки.",disc3:"За читерство и нечестную накрутку рейтинг сбрасывается до 100.",disc4:"Популярные шахматисты могут получить свой ник и титул — напишите тикет с доказательством.",discHint:"Закроется через 2.5 сек · нажмите, чтобы закрыть",nameShort:"Имя минимум 2 символа",nameTaken:"Такое имя уже есть",imgBad:"Нужна картинка: JPG, PNG, WebP или GIF",imgBig:"Файл больше 8 МБ",restored:"Восстановлено",ready:"Готово",demo:"демо",manual:"Свой порядок",newest:"Сначала новые",oldest:"Сначала старые",byAcc:"По точности",byLen:"По длине",allRes:"Любой результат",vAll:"Все",vWins:"Победы",vClean:"Точность >85%",vWeek:"За неделю",loss:"Потеря",evalT:"Оценка",done:"готово",achA:"Первая победа",achB:"Без зевков",achC:"Знаток теории",achD:"Три победы",achE:"Серия из трёх",achF:"Марафон",achG:"Рейтинг 400",achH:"Свой стиль"},
+en:{home:"Menu",play:"Play",pult:"Console",open:"Openings",analyze:"Analysis",games:"Games",profile:"Profile",engine:"Engine",online:"Online",lead:"Leaders",close:"Close",save:"Save",cancel:"Cancel",undo:"Undo move",reset:"Reset",random:"Random",export:"Export",import:"Import",copy:"Copy",copied:"Copied",search:"Search",tagline:"A young chess project. Completely free and fully customisable: site colours, background, board, pieces, avatar.",free:"100% free",themesN:"themes",boardsN:"boards",piecesN:"piece sets",guest:"Guest",playMenu:"Play",playMenuS:"Against the bot or online — pick a mode",playBot:"Vs bot",playNet:"Online",cPult:"Console & settings",cPultS:"Themes, background, board, pieces, language, sound and behaviour — all in one place.",cOpen:"Openings",cOpenS:"20 openings with ECO codes, verified lines and an explanation for every move.",cAn:"Game analysis",cAnS:"Paste a PGN — get a verdict for every move, a graph and accuracy.",cProf:"Profile",cProfS:"Your own picture avatar, nickname, rating, stats and achievements.",cGames:"Game library",cGamesS:"Search, filters, notes, analysis, custom order and delete with undo.",continueG:"Continue game",pausedS:"paused · clock stopped",runningS:"game running",newGame:"New game",mode:"Mode",vsBot:"🤖 vs Vort",selfPlay:"🤝 Play yourself",botVsBot:"👁 Vort vs Vort",color:"Your colour",white:"White",black:"Black",rnd:"Random",timeCtrl:"Time control",start:"Start game",mouseHint:"🖱 Hold a piece and drag, or tap it and then the target square.",touchHint:"📱 Tap a piece → tap a square. Dragging is disabled on phones.",pauseHint:"⏸ Leaving to the menu or another tab pauses the game: the clock stops and Vort waits.",yourTurn:"Your turn",botThink:"Vort is thinking…",paused:"Paused",pausedLong:"Clock stopped, Vort is waiting. The game is on hold for you.",resume:"Resume",resign:"Resign",draw:"Draw",hint:"Hint",flip:"Flip",movesTitle:"Moves",check:"Check!",mateW:"Checkmate! White wins",mateB:"Checkmate! Black wins",stale:"Stalemate — draw",d50:"Draw: 50-move rule",dRep:"Draw: threefold repetition",dMat:"Draw: insufficient material",timeout:"Time out",resignedS:"Game resigned",agreedDraw:"Draw by agreement",noMoves:"No moves",undone:"Move undone",offerSent:"Draw offered — Vort is thinking",offerAuto:"Offer withdrawn: the opponent moved",appearance:"Site theme",accent:"Accent",bg:"Background colour",autoSurf:"🎨 Derive panels from background",panelC:"Panel colour",autoText:"🔤 Automatic text colour",textC:"Text colour",boardT:"Board",lightSq:"Light squares",darkSq:"Dark squares",boardSize:"Board size in game",piecesT:"Pieces",whiteP:"White pieces",blackP:"Black pieces",outline:"Outline",pScale:"Piece size",iface:"Interface & atmosphere",fontS:"Text scale",radius:"Corner radius",glow:"Glow",grain:"Background grain",anim:"Animation speed",vol:"Volume",coords:"🔤 Board coordinates",evalBar:"📊 Evaluation bar",autoQ:"♛ Auto-queen",book:"Opening book",tactics:"🛡 Tactical check",dragM:"🖐 Mouse dragging",dragTouch:"Dragging is disabled on phones: it fights with scrolling. Use two taps.",dragMouse:"Dragging works with a mouse: hold a piece and drag. Touch always uses two taps.",lang:"Interface language",preview:"Live preview",previewNote:"Starting position. The board looks exactly like in a game — same frame, squares, pieces and coordinates.",contrast:"Text contrast",lockedMsg:"You do not have the required permissions to use this feature",onlineT:"Online matchmaking",windowR:"Rating spread",rangeLbl:"Search range",anyRange:"any rating",w50:"±50",w100:"±100",wAny:"Any",category:"Time category",bullet:"Bullet",blitz:"Blitz",rapid:"Rapid",classical:"Classical",rated:"Rated",unrated:"Unrated",findGame:"Find game",profT:"Profile",createP:"Create profile",name:"Player name",avatar:"Avatar",upload:"Upload your own picture",removeImg:"Remove picture",imgHint:"JPG, PNG, WebP or GIF up to 8 MB. Centre-cropped to 160×160 and stored — it survives reloads.",country:"Country",bio:"About you",signIn:"Sign in",signOut:"Switch profile",delProf:"Delete profile",editP:"Edit",profilesHere:"Profiles on this device",noProfiles:"No profiles yet.",rating:"Rating",wins:"Wins",losses:"Losses",draws:"Draws",gamesN:"Games",avgAcc:"Avg accuracy",streak:"Streak",achv:"Achievements",recent:"Recent games",winrate:"Win rate",you:"This is you",openMine:"Open my profile",library:"Game library",result:"Result",date:"Date",opponent:"Opponent",accuracy:"Accuracy",opening:"Opening",note:"Note",saveNote:"Save note",toBoard:"To board",analyzeThis:"Analyse",deleted:"Games deleted",selected:"selected",saveFilter:"Save filter",emptyG:"No games yet. Play one — it will be saved to your profile.",analyzeT:"Game analysis",pastePgn:"Paste a PGN or analyse the current game. Every move is compared with Vort's best move.",anPgn:"Analyse PGN",anCur:"Current game",analyzing:"running…",graph:"Evaluation graph",anBoard:"Game view",anBoardHint:"Scroll the game with the arrows or click table rows: each move's verdict appears as a tiny SVG badge right in the corner of the destination square. Double-click a row to open it on the main board.",brilliant:"Brilliant",excellent:"Excellent",best:"Best move",good:"Good move",decent:"Decent move",theory:"Theoretical move",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",forced:"Forced",needPgn:"Paste a PGN",noGame:"Play a game first",openingsT:"Opening study",asWhite:"As White",asBlack:"As Black",playHere:"Play from here",discT:"⚠️ Welcome to VoChess",disc1:"This is a young project: rating may be deducted and keep changing.",disc2:"The Openings section may contain mistakes.",disc3:"Cheating or unfair rating boosting resets your rating to 100.",disc4:"Popular chess players can claim their nickname and title — send a ticket with proof.",discHint:"Closes in 2.5 s · tap to close",nameShort:"Name needs at least 2 characters",nameTaken:"That name already exists",imgBad:"Need an image: JPG, PNG, WebP or GIF",imgBig:"File is larger than 8 MB",restored:"Restored",ready:"Ready",demo:"demo",manual:"Custom order",newest:"Newest first",oldest:"Oldest first",byAcc:"By accuracy",byLen:"By length",allRes:"Any result",vAll:"All",vWins:"Wins",vClean:"Accuracy >85%",vWeek:"This week",loss:"Loss",evalT:"Eval",done:"done",achA:"First win",achB:"No blunders",achC:"Theory expert",achD:"Three wins",achE:"Streak of three",achF:"Marathon",achG:"Rating 400",achH:"Own style"}
 };
 const LANGS={ru:"🇷🇺 Русский",en:"🇬🇧 English"};
 const COUNTRIES=["🇷🇺 Россия","🇺🇦 Україна","🇧🇾 Беларусь","🇰🇿 Қазақстан","🇺🇸 USA","🇬🇧 UK","🇩🇪 Deutschland","🇫🇷 France","🇪🇸 España","🇮🇹 Italia","🇵🇱 Polska","🇮🇳 India","🇨🇳 中国","🇯🇵 日本","🇰🇷 한국","🌍 Other"];
@@ -731,8 +735,8 @@ const SDEF={lang:null,mode:'bot',side:'w',tc:0,win:'50',cat:'blitz',rated:1};
 let S=Object.assign({},SDEF);
 try{const r=localStorage.getItem('vo.set');if(r)Object.assign(S,JSON.parse(r))}catch(e){}
 if(!S.lang||!I18N[S.lang])S.lang=detectLang();
-if(['50','100','any'].indexOf(String(S.win))<0)S.win='50';
 S.win=String(S.win);
+if(['50','100','any'].indexOf(S.win)<0)S.win='50';
 const saveS=()=>{try{localStorage.setItem('vo.set',JSON.stringify(S))}catch(e){}};
 document.documentElement.lang=S.lang;
 function applyTheme(){
@@ -1033,7 +1037,7 @@ else if(set.style==='flat'||set.style==='neoflat')svg.innerHTML='<g fill="'+base
 else{const id="pg"+(++gid);
 svg.innerHTML='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+mix(base,'#ffffff',.18)+'"/><stop offset="1" stop-color="'+mix(base,'#000000',.16)+'"/></linearGradient></defs><g fill="url(#'+id+')" stroke="'+T.pcO+'" stroke-width="1.5" stroke-linejoin="round">'+shapes[L]+'</g>'}
 return svg}
-/* ═════ звук: оригинальный синтез (как при добавлении мультиплеера) ═════ */
+/* ═════ звук: оригинальный синтез — НЕ МЕНЯТЬ ═════ */
 let AC=null;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
 function tone(f,d,g,type,delay,slide){const c=ac();if(!c||!T.sound)return;
@@ -1833,41 +1837,72 @@ $("stSqL").value=T.sqL;$("stSqD").value=T.sqD;$("stPcW").value=T.pcW;$("stPcB").
 $("stAccVal").textContent=T.acc.toUpperCase();$("stBgVal").textContent=T.bg.toUpperCase();
 $("surfRow").style.display=T.autoSurf?'none':'';$("textRow").style.display=T.autoText?'none':'';
 $("selLang").value=S.lang;renderPreview()}
-/* ═════ разброс по рейтингу: живой показ выбранного значения ═════ */
-function winLabel(){return S.win==='any'?t('wAny'):('±'+S.win)}
+/* ═════ РАЗБРОС РЕЙТИГА: один источник правды для всего UI и очереди ═════ */
+function myElo(){const m=me();const r=m&&m.ratings?m.ratings:{};return Math.round(r[S.cat]||300)}
+function queueElo(){
+try{if(typeof window.voElo==="function"){const v=+window.voElo();if(isFinite(v))return Math.round(v)}}catch(e){}
+try{if(window.M&&isFinite(+window.M.elo))return Math.round(+window.M.elo)}catch(e){}
+try{if(window.VO&&isFinite(+window.VO.elo))return Math.round(+window.VO.elo)}catch(e){}
+return myElo()}
+function winHalf(){if(S.win==='any')return null;const v=parseInt(S.win,10);return isFinite(v)&&v>0?v:50}
+function winLabel(){const h=winHalf();return h==null?t('wAny'):('±'+h)}
+function rangeFor(center){const h=winHalf();if(h==null)return null;const c=Math.round(center);return[Math.max(0,c-h),c+h]}
+function rangeText(center){const r=rangeFor(center==null?queueElo():center);return r?(r[0]+"–"+r[1]):t('anyRange')}
 window.voWin=()=>S.win;
+window.voWinHalf=winHalf;
 window.voWinLabel=winLabel;
+window.voRange=c=>rangeFor(c==null?queueElo():c);
+window.voRangeText=c=>rangeText(c);
 function renderWinInfo(){
 const w=$("winNow");if(w)w.textContent=winLabel();
 const c=$("winChip");if(c)c.textContent=winLabel();
+const rn=$("rangeNow");if(rn)rn.textContent=rangeText();
+const lb=$("lbRange");if(lb)lb.textContent=t('rangeLbl');
 const b=$("btnFind");if(b)b.textContent=t('findGame')+" · "+winLabel();
 const cn=$("catNow");if(cn)cn.textContent=t(S.cat);
-const rn=$("ratedNow");if(rn)rn.textContent=S.rated?t('rated'):t('unrated');
+const rt=$("ratedNow");if(rt)rt.textContent=S.rated?t('rated'):t('unrated');
 }
-let winFixBusy=false;
-function fixWinTexts(){
-if(winFixBusy)return;winFixBusy=true;
+const RANGE_RE=/(\d{1,4})\s*[-–—−]\s*(\d{1,4})/g;
+let fixBusy=false;
+function fixRangeTexts(){
+if(fixBusy)return;fixBusy=true;
 try{
-const rep=winLabel();
-[$("s-online"),$("ticker")].filter(Boolean).forEach(root=>{
+const half=winHalf();
+const roots=[$("s-online"),$("ticker"),$("toasts"),$("drawer"),$("modal"),$("status")].filter(Boolean);
+roots.forEach(root=>{
 const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
 const nodes=[];let n;while(n=walker.nextNode())nodes.push(n);
 nodes.forEach(nd=>{
 const p=nd.parentElement;if(!p)return;
-if(p.closest(".seg")||p.id==="winNow"||p.id==="winChip"||p.id==="btnFind")return;
-if(!/±\s*\d+/.test(nd.nodeValue))return;
-const nv=nd.nodeValue.replace(/±\s*\d+/g,rep);
-if(nv!==nd.nodeValue)nd.nodeValue=nv;
+if(p.closest(".seg")||p.closest("[data-keep-range]"))return;
+const src=nd.nodeValue;
+if(!/[±\d]/.test(src))return;
+let out=src,changed=false;
+out=out.replace(/±\s*\d{1,4}/g,m=>{const v=half==null?t('wAny'):('±'+half);if(v!==m)changed=true;return v});
+out=out.replace(RANGE_RE,(m,a,b)=>{
+const A=+a,B=+b;
+if(!(B>A))return m;
+const d=B-A;
+if(d<20||d>1200)return m;
+if(A<20||B>4000)return m;
+const want=rangeFor((A+B)/2);
+const rep=want?(want[0]+"–"+want[1]):t('anyRange');
+if(rep!==m)changed=true;
+return rep;
+});
+if(changed&&out!==src)nd.nodeValue=out;
 });
 });
-}catch(e){}finally{winFixBusy=false}
+}catch(e){}finally{fixBusy=false}
 }
-function syncWin(){
-renderWinInfo();fixWinTexts();
-try{window.dispatchEvent(new CustomEvent("vo:match",{detail:{win:S.win,cat:S.cat,rated:S.rated}}))}catch(e){}
+function pushMatchState(){
+try{if(window.M&&typeof window.M==="object"){window.M.win=S.win;window.M.cat=S.cat;window.M.rated=S.rated}}catch(e){}
 try{if(window.VO&&typeof window.VO.setWin==="function")window.VO.setWin(S.win)}catch(e){}
 try{if(typeof window.voSyncMatch==="function")window.voSyncMatch()}catch(e){}
+try{if(typeof window.syncM==="function")window.syncM()}catch(e){}
+try{window.dispatchEvent(new CustomEvent("vo:match",{detail:{win:S.win,half:winHalf(),cat:S.cat,rated:S.rated,elo:queueElo(),range:rangeFor(queueElo())}}))}catch(e){}
 }
+function syncWin(){renderWinInfo();pushMatchState();fixRangeTexts()}
 window.voSyncWin=syncWin;
 /* ═════ тексты ═════ */
 function applyTexts(){
@@ -2075,7 +2110,7 @@ else if(a==="tc"){S.tc=+v;saveS();$("segTC").querySelectorAll("button").forEach(
 else if(a==="win"){S.win=String(v);saveS();$("segWin").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===S.win));syncWin()}
 else if(a==="cat"){S.cat=v;saveS();$("segCat").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));renderProfile();syncWin()}
 else if(a==="rated"){S.rated=+v;saveS();$("segRated").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.v===S.rated));syncWin()}
-else if(a==="findGame"){syncWin();toast(t('findGame')+" · "+winLabel(),"ok")}
+else if(a==="findGame"){syncWin()}
 else if(a==="start")startGame();
 else if(a==="continue"){if(started&&HIST.length&&!over)go("play");else if(loadLive())go("play");else toast(t('noGame'),"warn")}
 else if(a==="undo")undoUI();
@@ -2141,9 +2176,9 @@ const list=accounts();list.push(acc);setAccounts(list);setSession(acc.id);
 if(regImg){avaSave(acc.id,regImg);AVA_REG[acc.id]=regImg}
 ensureSeed();
 $("regName").value="";$("regBio").value="";regImg=null;
-renderProfile();renderGames();renderHome();renderBoard();paintAva($("btnAva"),acc);toast(t('createP')+" ✓","ok");sfx("book")}
-else if(a==="accLogin"){setSession(id);ensureSeed();renderProfile();renderGames();renderHome();renderBoard();paintAva($("btnAva"),me());toast(t('signIn')+" ✓","ok")}
-else if(a==="profSwitch"){setSession(null);ensureSeed();renderProfile();renderGames();renderHome();renderBoard();paintAva($("btnAva"),null)}
+renderProfile();renderGames();renderHome();renderBoard();syncWin();paintAva($("btnAva"),acc);toast(t('createP')+" ✓","ok");sfx("book")}
+else if(a==="accLogin"){setSession(id);ensureSeed();renderProfile();renderGames();renderHome();renderBoard();syncWin();paintAva($("btnAva"),me());toast(t('signIn')+" ✓","ok")}
+else if(a==="profSwitch"){setSession(null);ensureSeed();renderProfile();renderGames();renderHome();renderBoard();syncWin();paintAva($("btnAva"),null)}
 else if(a==="profEdit"){const m=me();if(!m)return;const box=$("mbox");
 box.innerHTML="<h3>"+esc(t('editP'))+"</h3>"+
 '<div class="crow"><div class="clab"><span>'+esc(t('name'))+'</span></div><input type="text" id="edName" maxlength="18" value="'+esc(m.name)+'"></div>'+
@@ -2164,14 +2199,13 @@ else if(a==="profDelete"){const m=me();if(!m)return;
 const list=accounts(),bak=list.find(x=>x.id===m.id),games=getGames(),bakAva=avaStore(m.id);
 setAccounts(list.filter(x=>x.id!==m.id));setSession(null);avaSave(m.id,null);delete AVA_REG[m.id];
 try{localStorage.removeItem("vo.games."+m.id)}catch(e){}
-renderProfile();renderGames();renderHome();renderBoard();paintAva($("btnAva"),null);
-toast(t('delProf'),"warn",()=>{const l=accounts();l.push(bak);setAccounts(l);setSession(bak.id);setGames(games);avaSave(bak.id,bakAva);if(bakAva)AVA_REG[bak.id]=bakAva;renderProfile();renderGames();renderHome();renderBoard();paintAva($("btnAva"),me())})}
+renderProfile();renderGames();renderHome();renderBoard();syncWin();paintAva($("btnAva"),null);
+toast(t('delProf'),"warn",()=>{const l=accounts();l.push(bak);setAccounts(l);setSession(bak.id);setGames(games);avaSave(bak.id,bakAva);if(bakAva)AVA_REG[bak.id]=bakAva;renderProfile();renderGames();renderHome();renderBoard();syncWin();paintAva($("btnAva"),me())})}
 });
-/* наблюдатели: аватары других игроков + фактический разброс рейтинга */
 let obsBusy=false;
 const obs=new MutationObserver(()=>{
 if(obsBusy)return;obsBusy=true;
-setTimeout(()=>{try{normalizeAvatars(document);fixWinTexts()}catch(e){}finally{obsBusy=false}},50);
+setTimeout(()=>{try{normalizeAvatars(document);fixRangeTexts()}catch(e){}finally{obsBusy=false}},40);
 });
 obs.observe(document.body,{childList:true,subtree:true,characterData:true});
 }
@@ -2194,10 +2228,11 @@ renderLegend();renderPult();renderOpenings();renderGames();renderProfile();rende
 refreshLegal();fitBoard();renderBoard();renderOpening();setStatus(t('yourTurn'),"play");
 paintAva($("btnAva"),me());
 syncWin();normalizeAvatars(document);
-setInterval(()=>{syncWin()},1200);
+setInterval(syncWin,700);
+window.addEventListener("focus",syncWin);
 showDisclaimer();
 window.addEventListener("beforeunload",saveLive);
 </script>
-<script src="mp.js?v=17"></script>
+<script src="mp.js?v=18"></script>
 </body>
 </html>
