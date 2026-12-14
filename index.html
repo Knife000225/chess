@@ -1833,7 +1833,7 @@ $("stSqL").value=T.sqL;$("stSqD").value=T.sqD;$("stPcW").value=T.pcW;$("stPcB").
 $("stAccVal").textContent=T.acc.toUpperCase();$("stBgVal").textContent=T.bg.toUpperCase();
 $("surfRow").style.display=T.autoSurf?'none':'';$("textRow").style.display=T.autoText?'none':'';
 $("selLang").value=S.lang;renderPreview()}
-/* ═════ РАЗБРОС РЕЙТИНГА: единый источник правды, включая экран поиска ═════ */
+/* ═════ РАЗБРОС РЕЙТИНГА: значение считается один раз и пишется до отрисовки ═════ */
 function myElo(){const m=me();const r=m&&m.ratings?m.ratings:{};return Math.round(r[S.cat]||300)}
 function queueElo(){
 try{if(typeof window.voElo==="function"){const v=+window.voElo();if(isFinite(v))return Math.round(v)}}catch(e){}
@@ -1842,13 +1842,12 @@ try{if(window.VO&&isFinite(+window.VO.elo))return Math.round(+window.VO.elo)}cat
 return myElo()}
 function winHalf(){if(S.win==='any')return null;const v=parseInt(S.win,10);return isFinite(v)&&v>0?v:50}
 function winLabel(){const h=winHalf();return h==null?t('wAny'):('±'+h)}
-function rangeFor(center){const h=winHalf();if(h==null)return null;const c=Math.round(center);return[Math.max(0,c-h),c+h]}
-function rangeText(center){const r=rangeFor(center==null?queueElo():center);return r?(r[0]+"–"+r[1]):t('anyRange')}
+function rangeStr(center){const h=winHalf();if(h==null)return t('anyRange');
+const c=Math.round(center);return Math.max(0,c-h)+"–"+(c+h)}
 window.voWin=()=>S.win;
 window.voWinHalf=winHalf;
 window.voWinLabel=winLabel;
-window.voRange=c=>rangeFor(c==null?queueElo():c);
-window.voRangeText=c=>rangeText(c);
+window.voRangeText=c=>rangeStr(c==null?queueElo():c);
 function renderWinInfo(){
 const w=$("winNow");if(w)w.textContent=winLabel();
 const c=$("winChip");if(c)c.textContent=winLabel();
@@ -1856,50 +1855,87 @@ const b=$("btnFind");if(b)b.textContent=t('findGame')+" · "+winLabel();
 const cn=$("catNow");if(cn)cn.textContent=t(S.cat);
 const rt=$("ratedNow");if(rt)rt.textContent=S.rated?t('rated'):t('unrated');
 }
+const D_TC=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
+const D_IH=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+const D_IT=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'innerText');
 const RANGE_RE=/(\d{1,4})\s*[-–—−]\s*(\d{1,4})/g;
 const PLUS_RE=/±\s*\d{1,4}/g;
-let fixBusy=false;
-function fixRangesEverywhere(){
-if(fixBusy)return;fixBusy=true;
-try{
-const half=winHalf();
-const pm=half==null?t('wAny'):('±'+half);
-const all=document.body.getElementsByTagName("*");
-for(let i=0;i<all.length;i++){
-const el=all[i];
-if(el.children.length)continue;
-const tag=el.tagName;
-if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT"||tag==="OPTION")continue;
-if(el.ownerSVGElement)continue;
-if(el.hasAttribute("data-keep-range"))continue;
-if(el.closest(".seg")||el.closest("[data-keep-range]"))continue;
-const src=el.textContent;
-if(!src||src.length>400)continue;
-if(src.indexOf("±")<0&&!/\d\s*[-–—−]\s*\d/.test(src))continue;
-let changed=false;
-let out=src.replace(PLUS_RE,m=>{if(m!==pm)changed=true;return pm});
-out=out.replace(RANGE_RE,(m,a,b)=>{
+const rangeNodes=new Set();
+function isRatingPair(A,B){const d=B-A;return B>A&&d>=20&&d<=1200&&B<=4000}
+function correctString(el,str){
+let s=String(str==null?"":str),h=winHalf(),changed=false;
+s=s.replace(RANGE_RE,(m,a,b)=>{
 const A=+a,B=+b;
-if(!(B>A))return m;
-const d=B-A;
-if(d<20||d>1200||B>4000)return m;
-const want=rangeFor((A+B)/2);
-const rep=want?(want[0]+"–"+want[1]):t('anyRange');
+if(!isRatingPair(A,B))return m;
+const c=(A+B)/2;el.__voCenter=c;
+const rep=rangeStr(c);
 if(rep!==m)changed=true;
 return rep;
 });
-if(changed&&out!==src)el.textContent=out;
+const pm=h==null?t('wAny'):('±'+h);
+s=s.replace(PLUS_RE,m=>{if(m!==pm)changed=true;return pm});
+if(h!=null&&el.__voCenter!=null){
+const any=t('anyRange');
+if(s.indexOf(any)>=0){s=s.split(any).join(rangeStr(el.__voCenter));changed=true}
 }
-}catch(e){}finally{fixBusy=false}
+return changed?s:null;
+}
+function lockRangeNode(el){
+if(el.__voRangeLock)return;
+el.__voRangeLock=true;
+const wrap=(desc,proto)=>{
+if(!desc||!desc.set||!desc.get)return;
+try{Object.defineProperty(el,proto===Node.prototype?'textContent':(proto===Element.prototype?'innerHTML':'innerText'),{
+configurable:true,enumerable:desc.enumerable,
+get(){return desc.get.call(el)},
+set(v){const f=correctString(el,v);desc.set.call(el,f==null?v:f)}
+})}catch(e){}
+};
+wrap(D_TC,Node.prototype);wrap(D_IH,Element.prototype);wrap(D_IT,HTMLElement.prototype);
+rangeNodes.add(el);
+const cur=D_TC.get.call(el),f=correctString(el,cur);
+if(f!=null)D_TC.set.call(el,f);
+}
+function scanRangeNodes(){
+const all=document.body.getElementsByTagName("*");
+for(let i=0;i<all.length;i++){
+const el=all[i];
+if(el.children.length||el.__voRangeLock)continue;
+if(el.ownerSVGElement)continue;
+const tag=el.tagName;
+if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT"||tag==="OPTION")continue;
+if(el.hasAttribute("data-keep-range"))continue;
+if(el.closest(".seg"))continue;
+if(el.closest("main")&&!el.closest("#s-online"))continue;
+const txt=D_TC.get.call(el);
+if(!txt||txt.length>240)continue;
+if(txt.indexOf("±")<0&&!/\d\s*[-–—−]\s*\d/.test(txt))continue;
+let ok=false;
+txt.replace(RANGE_RE,(m,a,b)=>{if(isRatingPair(+a,+b))ok=true;return m});
+if(!ok&&!PLUS_RE.test(txt))continue;
+lockRangeNode(el);
+}
+}
+function resyncRanges(){
+rangeNodes.forEach(el=>{
+if(!el.isConnected||!document.body.contains(el)){rangeNodes.delete(el);return}
+const cur=D_TC.get.call(el),f=correctString(el,cur);
+if(f!=null)D_TC.set.call(el,f);
+});
 }
 function pushMatchState(){
 try{if(window.M&&typeof window.M==="object"){window.M.win=S.win;window.M.cat=S.cat;window.M.rated=S.rated}}catch(e){}
 try{if(window.VO&&typeof window.VO.setWin==="function")window.VO.setWin(S.win)}catch(e){}
 try{if(typeof window.voSyncMatch==="function")window.voSyncMatch()}catch(e){}
 try{if(typeof window.syncM==="function")window.syncM()}catch(e){}
-try{window.dispatchEvent(new CustomEvent("vo:match",{detail:{win:S.win,half:winHalf(),cat:S.cat,rated:S.rated,elo:queueElo(),range:rangeFor(queueElo())}}))}catch(e){}
+try{window.dispatchEvent(new CustomEvent("vo:match",{detail:{win:S.win,half:winHalf(),cat:S.cat,rated:S.rated,elo:queueElo()}}))}catch(e){}
 }
-function syncWin(){renderWinInfo();pushMatchState();fixRangesEverywhere()}
+let rangeBusy=false;
+function syncWin(){
+renderWinInfo();pushMatchState();
+if(rangeBusy)return;rangeBusy=true;
+try{scanRangeNodes();resyncRanges()}catch(e){}finally{rangeBusy=false}
+}
 window.voSyncWin=syncWin;
 /* ═════ тексты ═════ */
 function applyTexts(){
@@ -2083,10 +2119,10 @@ let rt=null;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout
 document.addEventListener("click",e=>{
 const b=e.target.closest("[data-act]");if(!b)return;
 const a=b.dataset.act;
-if(a==="win"){S.win=String(b.dataset.v);saveS();pushMatchState()}
-else if(a==="cat"){S.cat=b.dataset.v;saveS();pushMatchState()}
-else if(a==="rated"){S.rated=+b.dataset.v;saveS();pushMatchState()}
-else if(a==="findGame"){pushMatchState()}
+if(a==="win"){S.win=String(b.dataset.v);saveS();pushMatchState();resyncRanges()}
+else if(a==="cat"){S.cat=b.dataset.v;saveS();pushMatchState();resyncRanges()}
+else if(a==="rated"){S.rated=+b.dataset.v;saveS();pushMatchState();resyncRanges()}
+else if(a==="findGame"){pushMatchState();resyncRanges()}
 },true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
 const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id,k=b.dataset.k;
@@ -2207,10 +2243,10 @@ try{localStorage.removeItem("vo.games."+m.id)}catch(e){}
 renderProfile();renderGames();renderHome();renderBoard();syncWin();paintAva($("btnAva"),null);
 toast(t('delProf'),"warn",()=>{const l=accounts();l.push(bak);setAccounts(l);setSession(bak.id);setGames(games);avaSave(bak.id,bakAva);if(bakAva)AVA_REG[bak.id]=bakAva;renderProfile();renderGames();renderHome();renderBoard();syncWin();paintAva($("btnAva"),me())})}
 });
-let obsBusy=false;
+let avBusy=false;
 const obs=new MutationObserver(()=>{
-if(obsBusy)return;obsBusy=true;
-setTimeout(()=>{try{normalizeAvatars(document);fixRangesEverywhere()}catch(e){}finally{obsBusy=false}},30);
+if(!rangeBusy){rangeBusy=true;try{scanRangeNodes();resyncRanges()}catch(e){}finally{rangeBusy=false}}
+if(!avBusy){avBusy=true;setTimeout(()=>{try{normalizeAvatars(document)}catch(e){}finally{avBusy=false}},60)}
 });
 obs.observe(document.body,{childList:true,subtree:true,characterData:true});
 }
@@ -2233,11 +2269,11 @@ renderLegend();renderPult();renderOpenings();renderGames();renderProfile();rende
 refreshLegal();fitBoard();renderBoard();renderOpening();setStatus(t('yourTurn'),"play");
 paintAva($("btnAva"),me());
 syncWin();normalizeAvatars(document);
-setInterval(syncWin,350);
+setInterval(()=>{if(!rangeBusy){rangeBusy=true;try{scanRangeNodes();resyncRanges()}catch(e){}finally{rangeBusy=false}}},400);
 window.addEventListener("focus",syncWin);
 showDisclaimer();
 window.addEventListener("beforeunload",saveLive);
 </script>
-<script src="mp.js?v=19"></script>
+<script src="mp.js?v=20"></script>
 </body>
 </html>
