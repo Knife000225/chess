@@ -41,6 +41,7 @@ header.top{position:fixed;top:0;left:var(--navw);right:0;height:var(--head);z-in
 .topr{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
 .chip{font:10px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);background:var(--surf);white-space:nowrap}
 .chip.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line2))}
+.chip.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line2))}
 .chip.net{color:var(--a2);border-color:color-mix(in srgb,var(--a2) 50%,var(--line2))}
 .chip.own{color:var(--a3);border-color:color-mix(in srgb,var(--a3) 50%,var(--line2))}
 .ib{width:33px;height:33px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--surf);border:1px solid var(--line2);color:var(--text);transition:.15s}
@@ -218,10 +219,10 @@ input[type=color]::-webkit-color-swatch{border:none;border-radius:calc(var(--rad
 .oitem b{display:block;font-size:calc(13.5px*var(--fs));margin-bottom:2px}
 .oitem span{font:10.5px/1.3 var(--mono);color:var(--dim2)}
 .oitem .eco{float:right;font:9.5px/1 var(--mono);color:var(--a1);border:1px solid color-mix(in srgb,var(--a1) 40%,var(--line2));padding:3px 5px;border-radius:4px}
-.botrow{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:calc(var(--rad)*.8);background:linear-gradient(150deg,var(--surf2),var(--pitch));border:1px solid var(--line);border-left:3px solid var(--a1)}
-.botrow .ava{width:40px;height:40px;font-size:22px}
+.botrow{display:flex;gap:12px;align-items:center;padding:12px 13px;border-radius:calc(var(--rad)*.85);background:linear-gradient(150deg,var(--surf2),var(--pitch));border:1px solid var(--line);border-left:3px solid var(--a1)}
+.botrow .ava{width:44px;height:44px;font-size:24px;background:color-mix(in srgb,var(--a1) 14%,var(--surf));border-color:color-mix(in srgb,var(--a1) 40%,var(--line2))}
 .botrow .bn{flex:1;min-width:0}
-.botrow .bn b{display:block;font-size:calc(15px*var(--fs))}
+.botrow .bn b{display:block;font-size:calc(16px*var(--fs))}
 .botrow .bn em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--a1)}
 .tblwrap{max-height:430px;overflow:auto}
 .tbl{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fs));min-width:560px}
@@ -295,7 +296,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 #disclaimer .df{margin-top:14px;font:10.5px/1 var(--mono);color:var(--dim2);text-align:center}
 @media(max-width:900px){:root{--navw:56px}nav.tabs{padding:8px 5px}.tab{justify-content:center;padding:11px 0;gap:0}.tab span{display:none}}
 @media(max-width:760px){.brand span{display:none}select,input[type=text],input[type=search],input[type=number],textarea{font-size:16px}}
-@media(max-width:520px){.topr .chip{display:none}.tray .who{max-width:40%}}
+@media(max-width:520px){.topr .chip{display:none}.tray .who{max-width:40%}.botrow .ava{width:38px;height:38px;font-size:20px}}
 </style>
 </head>
 <body data-motion="1" data-drag="1">
@@ -385,7 +386,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 </section>
 <section class="screen" id="s-bots">
 <div class="wrap stg"><div class="panel">
-<div class="ph"><button type="button" class="ib" data-act="go" data-v="online"><svg class="ico"><use href="#i-prev"/></svg></button><h2 id="hBots"></h2><span class="grow"></span><span class="n" id="botCount">0</span></div>
+<div class="ph"><button type="button" class="ib" data-act="go" data-v="online"><svg class="ico"><use href="#i-prev"/></svg></button><h2 id="hBots"></h2><span class="grow"></span><span class="n" id="botCount">1</span></div>
 <div class="pb" id="botList" style="display:flex;flex-direction:column;gap:8px"></div>
 </div></div>
 </section>
@@ -541,15 +542,15 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <div class="pb"><svg class="graph" id="graph" viewBox="0 0 600 128" preserveAspectRatio="none"></svg><div class="glegend" id="anLegend"></div><div class="grid3" id="anSummary" style="margin-top:11px"></div></div></div>
 </div>
 <div class="panel" style="margin-top:13px"><div class="ph"><h2 id="hAnBoard"></h2><span class="grow"></span><span class="n" id="anStep">0/0</span></div>
-<div class="pb" style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
-<div class="frame pvframe" style="max-width:400px;flex:1 1 300px;margin:0"><div class="board" id="anBoard"></div></div>
-<div style="flex:1 1 220px;display:flex;flex-direction:column;gap:9px">
-<div class="ess">
+<div class="pb">
+<div class="frame" id="anFrame" style="margin:0 auto 12px"><div class="board" id="anBoard"></div></div>
+<div class="ess" style="max-width:560px;margin:0 auto">
 <button type="button" class="btn" data-act="anNav" data-d="first"><svg class="ico"><use href="#i-first"/></svg></button>
 <button type="button" class="btn" data-act="anNav" data-d="prev"><svg class="ico"><use href="#i-prev"/></svg></button>
+<button type="button" class="btn pri" data-act="anPlay" id="btnAnPlay" style="flex:2"><svg class="ico"><use href="#i-play"/></svg><span id="btnAnPlayT"></span></button>
 <button type="button" class="btn" data-act="anNav" data-d="next"><svg class="ico"><use href="#i-next"/></svg></button>
 <button type="button" class="btn" data-act="anNav" data-d="last"><svg class="ico"><use href="#i-last"/></svg></button>
-</div><div class="hint" id="anBoardHint"></div></div></div></div>
+</div></div></div>
 <div class="panel" style="margin-top:13px"><div class="ph"><h2 id="hAnMoves"></h2><span class="grow"></span><button type="button" class="btn sm" data-act="anExport"><svg class="ico"><use href="#i-dl"/></svg>PGN</button></div>
 <div class="pb tblwrap" style="max-height:330px"><table class="tbl"><thead><tr><th>№</th><th id="thW"></th><th id="thEw"></th><th id="thB"></th><th id="thEb"></th><th id="thLoss"></th></tr></thead><tbody id="anRows"></tbody></table></div></div>
 </section>
@@ -645,9 +646,10 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <script>
 "use strict";
 var drawPending=false;
+const NL=String.fromCharCode(10),NL_RE=new RegExp("\\r?\\n"),TAB=String.fromCharCode(9);
 const I18N={
-ru:{home:"Меню",play:"Игра",pult:"Пульт",open:"Дебюты",analyze:"Разбор",games:"Партии",profile:"Профиль",online:"Онлайн",lead:"Лидеры",engine:"Движок",close:"Закрыть",save:"Сохранить",cancel:"Отмена",undo:"Отменить ход",reset:"Сброс",random:"Случайно",export:"Экспорт",import:"Импорт",copy:"Копировать",copied:"Скопировано",search:"Поиск",free:"100% бесплатно",guest:"Гость",playMenu:"Играть",playBots:"Играть с ботами",bots:"Боты",playNet:"По сети",newGame:"Новая партия",mode:"Режим",vsBot:"🤖 Против Vorty",selfPlay:"🤝 Сам с собой",watch:"👁 Vorty vs Vorty",color:"Ваш цвет",white:"Белые",black:"Чёрные",rnd:"Случайно",time:"Контроль времени",start:"Начать партию",yourTurn:"Ваш ход",botThink:"Vorty думает",oppThink:"Соперник думает",paused:"Пауза",pausedLong:"Часы остановлены, Vorty не ходит. Партия ждёт вас.",resume:"Продолжить",resign:"Сдаться",draw:"Ничья",hint:"Подсказка",flip:"Перевернуть",moves:"Ходы",check:"Шах!",mateW:"Мат! Победа белых",mateB:"Мат! Победа чёрных",stale:"Пат — ничья",d50:"Ничья: правило 50 ходов",dRep:"Ничья: троекратное повторение",dMat:"Ничья: недостаточно материала",timeout:"Время вышло",resignedS:"Партия сдана",agreedDraw:"Ничья по соглашению",noMoves:"Нет ходов",undone:"Ход отменён",offerSent:"Ничья предложена — соперник думает",offerAuto:"Предложение снято: соперник сделал ход",appearance:"Тема сайта",accent:"Акцент",bg:"Цвет заднего фона",autoSurf:"🎨 Панели от фона автоматически",panelC:"Цвет панелей",autoText:"🔤 Текст автоматически",textC:"Цвет текста",board:"Доска",lightSq:"Светлые клетки",darkSq:"Тёмные клетки",boardSize:"Размер доски в партии",pieces:"Фигуры",whiteP:"Белые фигуры",blackP:"Чёрные фигуры",outline:"Обводка",pScale:"Размер фигур",iface:"Интерфейс и атмосфера",fontS:"Масштаб текста",radius:"Скругление углов",glow:"Свечение",grain:"Зерно фона",anim:"Скорость анимации",vol:"Громкость",depth:"Глубина поиска",think:"Время на ход, мс",trade:"Тяга к разменам",premove:"⇢ Преход (ход заранее)",coords:"🔤 Координаты на доске",evalBar:"📊 Полоса оценки",autoQ:"♛ Авто-ферзь",bookOn:"Дебютная книга",tactics:"🛡 Тактический контроль",dragM:"🖐 Перетаскивание мышью",dragTouch:"На телефоне перетаскивание отключено: конфликтует с прокруткой. Ходите двумя касаниями.",dragMouse:"Перетаскивание работает мышью: зажмите фигуру и тяните.",lang:"Язык интерфейса",preview:"Живой предпросмотр",previewNote:"Начальная позиция. Доска выглядит точно как в партии — та же рамка, клетки, фигуры и координаты.",contrast:"Контраст текста",locked:"У вас нет нужных прав для использования этой функции",ownerNeed:"Войдите в сетевой аккаунт владельца",nickReserved:"Этот ник зарезервирован",onlineT:"Онлайн-подбор",windowR:"Разброс по рейтингу",anyRange:"любой рейтинг",wAny:"Любая",category:"Категория времени",bullet:"Пуля",blitz:"Блиц",rapid:"Рапид",classical:"Классика",rated:"Рейтинговая",unrated:"Без рейтинга",findGame:"Найти игру",createP:"Создать профиль",name:"Имя игрока",avatar:"Аватар",upload:"Загрузить свою картинку",removeImg:"Убрать картинку",imgHint:"JPG, PNG, WebP или GIF до 8 МБ. Обрежется по центру до 160×160 и сохранится.",country:"Страна",bio:"О себе",signIn:"Войти",signOut:"Сменить профиль",delProf:"Удалить профиль",editP:"Изменить",profilesHere:"Профили на этом устройстве",noProfiles:"Пока нет ни одного профиля.",rating:"Рейтинг",wins:"Победы",losses:"Поражения",draws:"Ничьи",gamesN:"Партий",avgAcc:"Ср. точность",streak:"Серия",achv:"Достижения",recent:"Последние партии",library:"Библиотека партий",result:"Результат",date:"Дата",opponent:"Соперник",accuracy:"Точность",opening:"Дебют",note:"Заметка",saveNote:"Сохранить заметку",toBoard:"На доску",analyzeThis:"Разобрать",deleted:"Удалено партий",selected:"выбрано",emptyG:"Партий пока нет.",analyzeT:"Разбор партии",pastePgn:"Вставьте PGN или разберите текущую партию. Каждый ход сравнивается с лучшим ходом Vorty.",anPgn:"Разобрать PGN",anCur:"Текущую партию",analyzing:"идёт",graph:"График оценки",anBoard:"Просмотр партии",anBoardHint:"Мотайте партию стрелками или кликайте по строкам таблицы: оценка хода показывается маленьким SVG-значком в углу клетки, куда сделан ход.",brilliant:"Бриллиантовый",excellent:"Блестящий",best:"Лучший ход",good:"Хороший ход",decent:"Неплохой ход",theory:"Теоретический ход",inacc:"Неточность",mistake:"Ошибка",blunder:"Зевок",forced:"Вынужденный",needPgn:"Вставьте PGN",noGame:"Сначала сыграйте партию",openingsT:"Изучение дебютов",asWhite:"За белых",asBlack:"За чёрных",playHere:"Играть отсюда",pm:"Преход",pmSet:"Преход записан",pmCanceled:"Преход отменён",pmIllegal:"Преход невозможен — отменён",hideResign:"Соперник свернул партию — сдача",youResigned:"Вы свернули партию — сдача",oppResigned:"Соперник сдался — ваша победа",youWin:"Победа!",youLose:"Поражение",drawResult:"Ничья",drawIncoming:"Соперник предлагает ничью",accept:"Принять",decline:"Отклонить",drawAccepted:"Ничья принята",oppDeclined:"Соперник отклонил ничью",botAccepted:"Vorty принял ничью",botDeclined:"Vorty моментально отклонил ничью — он выигрывает",matched:"Соперник найден",bookReady:"Книга готова",bookMissing:"Книга не найдена — Vorty играет поиском",bookLines:"линий",bookReload:"Перезагрузить книгу",ready:"Готово",demo:"демо",newest:"Сначала новые",oldest:"Сначала старые",byAcc:"По точности",byLen:"По длине",manual:"Свой порядок",allRes:"Любой результат",vAll:"Все",vWins:"Победы",vClean:"Точность >85%",vWeek:"За неделю",loss:"Потеря",evalT:"Оценка",done:"готово",saveFilter:"Сохранить фильтр",tagline:"Начинающий шахматный проект. Полностью бесплатный и настраивается под себя целиком: цвета сайта, фон, доска, фигуры, аватар.",themesN:"тем",boardsN:"досок",piecesN:"фигур",continueG:"Продолжить партию",pausedS:"на паузе · часы стоят",runningS:"партия идёт",mouseHint:"🖱 Зажмите фигуру и тяните либо нажмите на неё, потом на клетку.",touchHint:"📱 Тап по фигуре → тап по клетке. Перетаскивание на телефоне отключено.",pauseHint:"⏸ Выход в меню или на другую вкладку ставит партию на паузу: часы стоят, Vorty не ходит.",imgBad:"Нужна картинка: JPG, PNG, WebP или GIF",imgBig:"Файл больше 8 МБ",nameShort:"Имя минимум 2 символа",nameTaken:"Такое имя уже есть",restored:"Восстановлено",achA:"Первая победа",achB:"Без зевков",achC:"Знаток теории",achD:"Три победы",achE:"Серия из трёх",achF:"Марафон",achG:"Рейтинг 400",achH:"Свой стиль",discT:"⚠️ Добро пожаловать в VoChess",disc1:"Проект начинающий: рейтинг может отниматься и постоянно меняться.",disc2:"В разделе «Дебюты» возможны ошибки.",disc3:"За читерство и нечестную накрутку рейтинг сбрасывается до 100.",disc4:"Популярные шахматисты могут получить свой ник и титул — напишите тикет с доказательством.",discHint:"Закроется через 2.5 сек · нажмите, чтобы закрыть",cPult:"Пульт и настройки",cPultS:"Темы, фон, доска, фигуры, язык, звук и поведение — всё в одном месте.",cOpen:"Дебюты",cOpenS:"20 дебютов с кодами ECO, точными линиями и объяснением каждого хода.",cAn:"Разбор партии",cAnS:"Вставьте PGN — получите оценку каждого хода, график и точность.",cProf:"Профиль",cProfS:"Свой аватар картинкой, ник, рейтинг, статистика и достижения.",cGames:"Библиотека партий",cGamesS:"Поиск, фильтры, заметки, разбор, свой порядок и удаление с отменой.",cLead:"Лидеры",cLeadS:"Все игроки и их рейтинг во всех режимах.",leadT:"Лидеры",players:"игроков",you:"это вы",ldEmpty:"Игроков пока нет.",ldByName:"По имени",owner:"Владелец",engineT:"Движок",engPlayer:"Игрок",engCat:"Категория",engElo:"Новый рейтинг",engApply:"Применить",engReset:"Сброс 300",engMax:"Макс 3500",engTable:"Все игроки",engName:"Игрок",applied:"Рейтинг обновлён",engPick:"Выбрать",cEng:"Движок",cEngS:"Панель владельца: рейтинги игроков."},
-en:{home:"Menu",play:"Play",pult:"Console",open:"Openings",analyze:"Analysis",games:"Games",profile:"Profile",online:"Online",lead:"Leaders",engine:"Engine",close:"Close",save:"Save",cancel:"Cancel",undo:"Undo move",reset:"Reset",random:"Random",export:"Export",import:"Import",copy:"Copy",copied:"Copied",search:"Search",free:"100% free",guest:"Guest",playMenu:"Play",playBots:"Play vs bots",bots:"Bots",playNet:"Online",newGame:"New game",mode:"Mode",vsBot:"🤖 vs Vorty",selfPlay:"🤝 Play yourself",watch:"👁 Vorty vs Vorty",color:"Your colour",white:"White",black:"Black",rnd:"Random",time:"Time control",start:"Start game",yourTurn:"Your turn",botThink:"Vorty is thinking",oppThink:"Opponent is thinking",paused:"Paused",pausedLong:"Clock stopped, Vorty is waiting. The game is on hold for you.",resume:"Resume",resign:"Resign",draw:"Draw",hint:"Hint",flip:"Flip",moves:"Moves",check:"Check!",mateW:"Checkmate! White wins",mateB:"Checkmate! Black wins",stale:"Stalemate — draw",d50:"Draw: 50-move rule",dRep:"Draw: threefold repetition",dMat:"Draw: insufficient material",timeout:"Time out",resignedS:"Game resigned",agreedDraw:"Draw by agreement",noMoves:"No moves",undone:"Move undone",offerSent:"Draw offered — opponent is thinking",offerAuto:"Offer withdrawn: the opponent moved",appearance:"Site theme",accent:"Accent",bg:"Background colour",autoSurf:"🎨 Derive panels from background",panelC:"Panel colour",autoText:"🔤 Automatic text colour",textC:"Text colour",board:"Board",lightSq:"Light squares",darkSq:"Dark squares",boardSize:"Board size in game",pieces:"Pieces",whiteP:"White pieces",blackP:"Black pieces",outline:"Outline",pScale:"Piece size",iface:"Interface & atmosphere",fontS:"Text scale",radius:"Corner radius",glow:"Glow",grain:"Background grain",anim:"Animation speed",vol:"Volume",depth:"Search depth",think:"Time per move, ms",trade:"Trade appetite",premove:"⇢ Premove",coords:"🔤 Board coordinates",evalBar:"📊 Evaluation bar",autoQ:"♛ Auto-queen",bookOn:"Opening book",tactics:"🛡 Tactical check",dragM:"🖐 Mouse dragging",dragTouch:"Dragging is disabled on phones: it fights with scrolling. Use two taps.",dragMouse:"Dragging works with a mouse: hold a piece and drag.",lang:"Interface language",preview:"Live preview",previewNote:"Starting position. The board looks exactly like in a game — same frame, squares, pieces and coordinates.",contrast:"Text contrast",locked:"You do not have the required permissions to use this feature",ownerNeed:"Sign in with the owner network account",nickReserved:"This nickname is reserved",onlineT:"Online matchmaking",windowR:"Rating spread",anyRange:"any rating",wAny:"Any",category:"Time category",bullet:"Bullet",blitz:"Blitz",rapid:"Rapid",classical:"Classical",rated:"Rated",unrated:"Unrated",findGame:"Find game",createP:"Create profile",name:"Player name",avatar:"Avatar",upload:"Upload your own picture",removeImg:"Remove picture",imgHint:"JPG, PNG, WebP or GIF up to 8 MB. Centre-cropped to 160×160 and stored.",country:"Country",bio:"About you",signIn:"Sign in",signOut:"Switch profile",delProf:"Delete profile",editP:"Edit",profilesHere:"Profiles on this device",noProfiles:"No profiles yet.",rating:"Rating",wins:"Wins",losses:"Losses",draws:"Draws",gamesN:"Games",avgAcc:"Avg accuracy",streak:"Streak",achv:"Achievements",recent:"Recent games",library:"Game library",result:"Result",date:"Date",opponent:"Opponent",accuracy:"Accuracy",opening:"Opening",note:"Note",saveNote:"Save note",toBoard:"To board",analyzeThis:"Analyse",deleted:"Games deleted",selected:"selected",emptyG:"No games yet.",analyzeT:"Game analysis",pastePgn:"Paste a PGN or analyse the current game. Every move is compared with Vorty's best move.",anPgn:"Analyse PGN",anCur:"Current game",analyzing:"running",graph:"Evaluation graph",anBoard:"Game view",anBoardHint:"Scroll the game with the arrows or click table rows: each move's verdict appears as a tiny SVG badge in the corner of the destination square.",brilliant:"Brilliant",excellent:"Excellent",best:"Best move",good:"Good move",decent:"Decent move",theory:"Theoretical move",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",forced:"Forced",needPgn:"Paste a PGN",noGame:"Play a game first",openingsT:"Opening study",asWhite:"As White",asBlack:"As Black",playHere:"Play from here",pm:"Premove",pmSet:"Premove queued",pmCanceled:"Premove cancelled",pmIllegal:"Premove illegal — cancelled",hideResign:"Opponent minimised the game — resigned",youResigned:"You minimised the game — resigned",oppResigned:"Opponent resigned — you win",youWin:"Victory!",youLose:"Defeat",drawResult:"Draw",drawIncoming:"Opponent offers a draw",accept:"Accept",decline:"Decline",drawAccepted:"Draw accepted",oppDeclined:"Opponent declined the draw",botAccepted:"Vorty accepted the draw",botDeclined:"Vorty instantly declined — it is winning",matched:"Opponent found",bookReady:"Book ready",bookMissing:"Book not found — Vorty plays by search",bookLines:"lines",bookReload:"Reload book",ready:"Ready",demo:"demo",newest:"Newest first",oldest:"Oldest first",byAcc:"By accuracy",byLen:"By length",manual:"Custom order",allRes:"Any result",vAll:"All",vWins:"Wins",vClean:"Accuracy >85%",vWeek:"This week",loss:"Loss",evalT:"Eval",done:"done",saveFilter:"Save filter",tagline:"A young chess project. Completely free and fully customisable: site colours, background, board, pieces, avatar.",themesN:"themes",boardsN:"boards",piecesN:"piece sets",continueG:"Continue game",pausedS:"paused · clock stopped",runningS:"game running",mouseHint:"🖱 Hold a piece and drag, or tap it and then the target square.",touchHint:"📱 Tap a piece → tap a square. Dragging is disabled on phones.",pauseHint:"⏸ Leaving to the menu or another tab pauses the game: the clock stops and Vorty waits.",imgBad:"Need an image: JPG, PNG, WebP or GIF",imgBig:"File is larger than 8 MB",nameShort:"Name needs at least 2 characters",nameTaken:"That name already exists",restored:"Restored",achA:"First win",achB:"No blunders",achC:"Theory expert",achD:"Three wins",achE:"Streak of three",achF:"Marathon",achG:"Rating 400",achH:"Own style",discT:"⚠️ Welcome to VoChess",disc1:"This is a young project: rating may be deducted and keep changing.",disc2:"The Openings section may contain mistakes.",disc3:"Cheating or unfair rating boosting resets your rating to 100.",disc4:"Popular chess players can claim their nickname and title — send a ticket with proof.",discHint:"Closes in 2.5 s · tap to close",cPult:"Console & settings",cPultS:"Themes, background, board, pieces, language, sound and behaviour — all in one place.",cOpen:"Openings",cOpenS:"20 openings with ECO codes, verified lines and an explanation for every move.",cAn:"Game analysis",cAnS:"Paste a PGN — get a verdict for every move, a graph and accuracy.",cProf:"Profile",cProfS:"Your own picture avatar, nickname, rating, stats and achievements.",cGames:"Game library",cGamesS:"Search, filters, notes, analysis, custom order and delete with undo.",cLead:"Leaders",cLeadS:"All players and their rating in every mode.",leadT:"Leaders",players:"players",you:"this is you",ldEmpty:"No players yet.",ldByName:"By name",owner:"Owner",engineT:"Engine",engPlayer:"Player",engCat:"Category",engElo:"New rating",engApply:"Apply",engReset:"Reset 300",engMax:"Max 3500",engTable:"All players",engName:"Player",applied:"Rating updated",engPick:"Select",cEng:"Engine",cEngS:"Owner console: player ratings."}
+ru:{home:"Меню",play:"Игра",pult:"Пульт",open:"Дебюты",analyze:"Разбор",games:"Партии",profile:"Профиль",online:"Онлайн",lead:"Лидеры",engine:"Движок",close:"Закрыть",save:"Сохранить",cancel:"Отмена",undo:"Отменить ход",reset:"Сброс",random:"Случайно",export:"Экспорт",import:"Импорт",copy:"Копировать",copied:"Скопировано",search:"Поиск",free:"100% бесплатно",guest:"Гость",playMenu:"Играть",playMenuS:"С ботом или по сети — выберите режим",playBots:"Играть с ботами",bots:"Боты",anPlay:"Проиграть",anPause:"Пауза",playBot:"С ботом",playNet:"По сети",newGame:"Новая партия",mode:"Режим",vsBot:"🤖 Против Vorty",selfPlay:"🤝 Сам с собой",watch:"👁 Vorty vs Vorty",color:"Ваш цвет",white:"Белые",black:"Чёрные",rnd:"Случайно",time:"Контроль времени",start:"Начать партию",yourTurn:"Ваш ход",botThink:"Vorty думает",oppThink:"Соперник думает",paused:"Пауза",pausedLong:"Часы остановлены, Vorty не ходит. Партия ждёт вас.",resume:"Продолжить",resign:"Сдаться",draw:"Ничья",hint:"Подсказка",flip:"Перевернуть",moves:"Ходы",check:"Шах!",mateW:"Мат! Победа белых",mateB:"Мат! Победа чёрных",stale:"Пат — ничья",d50:"Ничья: правило 50 ходов",dRep:"Ничья: троекратное повторение",dMat:"Ничья: недостаточно материала",timeout:"Время вышло",resignedS:"Партия сдана",agreedDraw:"Ничья по соглашению",noMoves:"Нет ходов",undone:"Ход отменён",offerSent:"Ничья предложена — соперник думает",offerAuto:"Предложение снято: соперник сделал ход",appearance:"Тема сайта",accent:"Акцент",bg:"Цвет заднего фона",autoSurf:"🎨 Панели от фона автоматически",panelC:"Цвет панелей",autoText:"🔤 Текст автоматически",textC:"Цвет текста",board:"Доска",lightSq:"Светлые клетки",darkSq:"Тёмные клетки",boardSize:"Размер доски в партии",pieces:"Фигуры",whiteP:"Белые фигуры",blackP:"Чёрные фигуры",outline:"Обводка",pScale:"Размер фигур",iface:"Интерфейс и атмосфера",fontS:"Масштаб текста",radius:"Скругление углов",glow:"Свечение",grain:"Зерно фона",anim:"Скорость анимации",vol:"Громкость",depth:"Глубина поиска",think:"Время на ход, мс",trade:"Тяга к разменам",premove:"⇢ Преход (ход заранее)",coords:"🔤 Координаты на доске",evalBar:"📊 Полоса оценки",autoQ:"♛ Авто-ферзь",bookOn:"Дебютная книга",tactics:"🛡 Тактический контроль",dragM:"🖐 Перетаскивание мышью",dragTouch:"На телефоне перетаскивание отключено: конфликтует с прокруткой. Ходите двумя касаниями.",dragMouse:"Перетаскивание работает мышью: зажмите фигуру и тяните.",lang:"Язык интерфейса",preview:"Живой предпросмотр",previewNote:"Начальная позиция. Доска выглядит точно как в партии — та же рамка, клетки, фигуры и координаты.",contrast:"Контраст текста",locked:"У вас нет нужных прав для использования этой функции",ownerNeed:"Войдите в сетевой аккаунт владельца",nickReserved:"Этот ник зарезервирован",onlineT:"Онлайн-подбор",windowR:"Разброс по рейтингу",anyRange:"любой рейтинг",wAny:"Любая",category:"Категория времени",bullet:"Пуля",blitz:"Блиц",rapid:"Рапид",classical:"Классика",rated:"Рейтинговая",unrated:"Без рейтинга",findGame:"Найти игру",createP:"Создать профиль",name:"Имя игрока",avatar:"Аватар",upload:"Загрузить свою картинку",removeImg:"Убрать картинку",imgHint:"JPG, PNG, WebP или GIF до 8 МБ. Обрежется по центру до 160×160 и сохранится.",country:"Страна",bio:"О себе",signIn:"Войти",signOut:"Сменить профиль",delProf:"Удалить профиль",editP:"Изменить",profilesHere:"Профили на этом устройстве",noProfiles:"Пока нет ни одного профиля.",rating:"Рейтинг",wins:"Победы",losses:"Поражения",draws:"Ничьи",gamesN:"Партий",avgAcc:"Ср. точность",streak:"Серия",achv:"Достижения",recent:"Последние партии",library:"Библиотека партий",result:"Результат",date:"Дата",opponent:"Соперник",accuracy:"Точность",opening:"Дебют",note:"Заметка",saveNote:"Сохранить заметку",toBoard:"На доску",analyzeThis:"Разобрать",deleted:"Удалено партий",selected:"выбрано",emptyG:"Партий пока нет.",analyzeT:"Разбор партии",pastePgn:"Вставьте PGN или разберите текущую партию. Каждый ход сравнивается с лучшим ходом Vorty.",anPgn:"Разобрать PGN",anCur:"Текущую партию",analyzing:"идёт",graph:"График оценки",anBoard:"Просмотр партии",brilliant:"Бриллиантовый",excellent:"Блестящий",best:"Лучший ход",good:"Хороший ход",decent:"Неплохой ход",theory:"Теоретический ход",inacc:"Неточность",mistake:"Ошибка",blunder:"Зевок",forced:"Вынужденный",needPgn:"Вставьте PGN",noGame:"Сначала сыграйте партию",openingsT:"Изучение дебютов",asWhite:"За белых",asBlack:"За чёрных",playHere:"Играть отсюда",pm:"Преход",pmSet:"Преход записан",pmCanceled:"Преход отменён",pmIllegal:"Преход невозможен — отменён",hideResign:"Соперник свернул партию — сдача",youResigned:"Вы свернули партию — сдача",oppResigned:"Соперник сдался — ваша победа",youWin:"Победа!",youLose:"Поражение",drawResult:"Ничья",drawIncoming:"Соперник предлагает ничью",accept:"Принять",decline:"Отклонить",drawAccepted:"Ничья принята",oppDeclined:"Соперник отклонил ничью",botAccepted:"Vorty принял ничью",botDeclined:"Vorty моментально отклонил ничью — он выигрывает",matched:"Соперник найден",bookReady:"Книга готова",bookMissing:"Файлы книги не загрузились — Vorty играет поиском",bookLines:"линий",bookFiles:"файлов",bookReload:"Перезагрузить книгу",ready:"Готово",demo:"демо",newest:"Сначала новые",oldest:"Сначала старые",byAcc:"По точности",byLen:"По длине",manual:"Свой порядок",allRes:"Любой результат",vAll:"Все",vWins:"Победы",vClean:"Точность >85%",vWeek:"За неделю",loss:"Потеря",evalT:"Оценка",done:"готово",saveFilter:"Сохранить фильтр",tagline:"Начинающий шахматный проект. Полностью бесплатный и настраивается под себя целиком: цвета сайта, фон, доска, фигуры, аватар.",themesN:"тем",boardsN:"досок",piecesN:"фигур",continueG:"Продолжить партию",pausedS:"на паузе · часы стоят",runningS:"партия идёт",mouseHint:"🖱 Зажмите фигуру и тяните либо нажмите на неё, потом на клетку.",touchHint:"📱 Тап по фигуре → тап по клетке. Перетаскивание на телефоне отключено.",pauseHint:"⏸ Выход в меню или на другую вкладку ставит партию на паузу: часы стоят, Vorty не ходит.",imgBad:"Нужна картинка: JPG, PNG, WebP или GIF",imgBig:"Файл больше 8 МБ",nameShort:"Имя минимум 2 символа",nameTaken:"Такое имя уже есть",restored:"Восстановлено",achA:"Первая победа",achB:"Без зевков",achC:"Знаток теории",achD:"Три победы",achE:"Серия из трёх",achF:"Марафон",achG:"Рейтинг 400",achH:"Свой стиль",discT:"⚠️ Добро пожаловать в VoChess",disc1:"Проект начинающий: рейтинг может отниматься и постоянно меняться.",disc2:"В разделе «Дебюты» возможны ошибки.",disc3:"За читерство и нечестную накрутку рейтинг сбрасывается до 100.",disc4:"Популярные шахматисты могут получить свой ник и титул — напишите тикет с доказательством.",discHint:"Закроется через 2.5 сек · нажмите, чтобы закрыть",cPult:"Пульт и настройки",cPultS:"Темы, фон, доска, фигуры, язык, звук и поведение — всё в одном месте.",cOpen:"Дебюты",cOpenS:"20 дебютов с кодами ECO, точными линиями и объяснением каждого хода.",cAn:"Разбор партии",cAnS:"Вставьте PGN — получите оценку каждого хода, график и точность.",cProf:"Профиль",cProfS:"Свой аватар картинкой, ник, рейтинг, статистика и достижения.",cGames:"Библиотека партий",cGamesS:"Поиск, фильтры, заметки, разбор, свой порядок и удаление с отменой.",cLead:"Лидеры",cLeadS:"Все игроки и их рейтинг во всех режимах.",leadT:"Лидеры",players:"игроков",you:"это вы",ldEmpty:"Игроков пока нет.",ldByName:"По имени",owner:"Владелец",engineT:"Движок",engPlayer:"Игрок",engCat:"Категория",engElo:"Новый рейтинг",engApply:"Применить",engReset:"Сброс 300",engMax:"Макс 3500",engTable:"Все игроки",engName:"Игрок",applied:"Рейтинг обновлён",engPick:"Выбрать",cEng:"Движок",cEngS:"Панель владельца: рейтинги игроков."},
+en:{home:"Menu",play:"Play",pult:"Console",open:"Openings",analyze:"Analysis",games:"Games",profile:"Profile",online:"Online",lead:"Leaders",engine:"Engine",close:"Close",save:"Save",cancel:"Cancel",undo:"Undo move",reset:"Reset",random:"Random",export:"Export",import:"Import",copy:"Copy",copied:"Copied",search:"Search",free:"100% free",guest:"Guest",playMenu:"Play",playMenuS:"Against the bot or online — pick a mode",playBots:"Play vs bots",bots:"Bots",anPlay:"Play through",anPause:"Pause",playBot:"Vs bot",playNet:"Online",newGame:"New game",mode:"Mode",vsBot:"🤖 vs Vorty",selfPlay:"🤝 Play yourself",watch:"👁 Vorty vs Vorty",color:"Your colour",white:"White",black:"Black",rnd:"Random",time:"Time control",start:"Start game",yourTurn:"Your turn",botThink:"Vorty is thinking",oppThink:"Opponent is thinking",paused:"Paused",pausedLong:"Clock stopped, Vorty is waiting. The game is on hold for you.",resume:"Resume",resign:"Resign",draw:"Draw",hint:"Hint",flip:"Flip",moves:"Moves",check:"Check!",mateW:"Checkmate! White wins",mateB:"Checkmate! Black wins",stale:"Stalemate — draw",d50:"Draw: 50-move rule",dRep:"Draw: threefold repetition",dMat:"Draw: insufficient material",timeout:"Time out",resignedS:"Game resigned",agreedDraw:"Draw by agreement",noMoves:"No moves",undone:"Move undone",offerSent:"Draw offered — opponent is thinking",offerAuto:"Offer withdrawn: the opponent moved",appearance:"Site theme",accent:"Accent",bg:"Background colour",autoSurf:"🎨 Derive panels from background",panelC:"Panel colour",autoText:"🔤 Automatic text colour",textC:"Text colour",board:"Board",lightSq:"Light squares",darkSq:"Dark squares",boardSize:"Board size in game",pieces:"Pieces",whiteP:"White pieces",blackP:"Black pieces",outline:"Outline",pScale:"Piece size",iface:"Interface & atmosphere",fontS:"Text scale",radius:"Corner radius",glow:"Glow",grain:"Background grain",anim:"Animation speed",vol:"Volume",depth:"Search depth",think:"Time per move, ms",trade:"Trade appetite",premove:"⇢ Premove",coords:"🔤 Board coordinates",evalBar:"📊 Evaluation bar",autoQ:"♛ Auto-queen",bookOn:"Opening book",tactics:"🛡 Tactical check",dragM:"🖐 Mouse dragging",dragTouch:"Dragging is disabled on phones: it fights with scrolling. Use two taps.",dragMouse:"Dragging works with a mouse: hold a piece and drag.",lang:"Interface language",preview:"Live preview",previewNote:"Starting position. The board looks exactly like in a game — same frame, squares, pieces and coordinates.",contrast:"Text contrast",locked:"You do not have the required permissions to use this feature",ownerNeed:"Sign in with the owner network account",nickReserved:"This nickname is reserved",onlineT:"Online matchmaking",windowR:"Rating spread",anyRange:"any rating",wAny:"Any",category:"Time category",bullet:"Bullet",blitz:"Blitz",rapid:"Rapid",classical:"Classical",rated:"Rated",unrated:"Unrated",findGame:"Find game",createP:"Create profile",name:"Player name",avatar:"Avatar",upload:"Upload your own picture",removeImg:"Remove picture",imgHint:"JPG, PNG, WebP or GIF up to 8 MB. Centre-cropped to 160×160 and stored.",country:"Country",bio:"About you",signIn:"Sign in",signOut:"Switch profile",delProf:"Delete profile",editP:"Edit",profilesHere:"Profiles on this device",noProfiles:"No profiles yet.",rating:"Rating",wins:"Wins",losses:"Losses",draws:"Draws",gamesN:"Games",avgAcc:"Avg accuracy",streak:"Streak",achv:"Achievements",recent:"Recent games",library:"Game library",result:"Result",date:"Date",opponent:"Opponent",accuracy:"Accuracy",opening:"Opening",note:"Note",saveNote:"Save note",toBoard:"To board",analyzeThis:"Analyse",deleted:"Games deleted",selected:"selected",emptyG:"No games yet.",analyzeT:"Game analysis",pastePgn:"Paste a PGN or analyse the current game. Every move is compared with Vorty's best move.",anPgn:"Analyse PGN",anCur:"Current game",analyzing:"running",graph:"Evaluation graph",anBoard:"Game view",brilliant:"Brilliant",excellent:"Excellent",best:"Best move",good:"Good move",decent:"Decent move",theory:"Theoretical move",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",forced:"Forced",needPgn:"Paste a PGN",noGame:"Play a game first",openingsT:"Opening study",asWhite:"As White",asBlack:"As Black",playHere:"Play from here",pm:"Premove",pmSet:"Premove queued",pmCanceled:"Premove cancelled",pmIllegal:"Premove illegal — cancelled",hideResign:"Opponent minimised the game — resigned",youResigned:"You minimised the game — resigned",oppResigned:"Opponent resigned — you win",youWin:"Victory!",youLose:"Defeat",drawResult:"Draw",drawIncoming:"Opponent offers a draw",accept:"Accept",decline:"Decline",drawAccepted:"Draw accepted",oppDeclined:"Opponent declined the draw",botAccepted:"Vorty accepted the draw",botDeclined:"Vorty instantly declined — it is winning",matched:"Opponent found",bookReady:"Book ready",bookMissing:"Book files failed to load — Vorty plays by search",bookLines:"lines",bookFiles:"files",bookReload:"Reload book",ready:"Ready",demo:"demo",newest:"Newest first",oldest:"Oldest first",byAcc:"By accuracy",byLen:"By length",manual:"Custom order",allRes:"Any result",vAll:"All",vWins:"Wins",vClean:"Accuracy >85%",vWeek:"This week",loss:"Loss",evalT:"Eval",done:"done",saveFilter:"Save filter",tagline:"A young chess project. Completely free and fully customisable: site colours, background, board, pieces, avatar.",themesN:"themes",boardsN:"boards",piecesN:"piece sets",continueG:"Continue game",pausedS:"paused · clock stopped",runningS:"game running",mouseHint:"🖱 Hold a piece and drag, or tap it and then the target square.",touchHint:"📱 Tap a piece → tap a square. Dragging is disabled on phones.",pauseHint:"⏸ Leaving to the menu or another tab pauses the game: the clock stops and Vorty waits.",imgBad:"Need an image: JPG, PNG, WebP or GIF",imgBig:"File is larger than 8 MB",nameShort:"Name needs at least 2 characters",nameTaken:"That name already exists",restored:"Restored",achA:"First win",achB:"No blunders",achC:"Theory expert",achD:"Three wins",achE:"Streak of three",achF:"Marathon",achG:"Rating 400",achH:"Own style",discT:"⚠️ Welcome to VoChess",disc1:"This is a young project: rating may be deducted and keep changing.",disc2:"The Openings section may contain mistakes.",disc3:"Cheating or unfair rating boosting resets your rating to 100.",disc4:"Popular chess players can claim their nickname and title — send a ticket with proof.",discHint:"Closes in 2.5 s · tap to close",cPult:"Console & settings",cPultS:"Themes, background, board, pieces, language, sound and behaviour — all in one place.",cOpen:"Openings",cOpenS:"20 openings with ECO codes, verified lines and an explanation for every move.",cAn:"Game analysis",cAnS:"Paste a PGN — get a verdict for every move, a graph and accuracy.",cProf:"Profile",cProfS:"Your own picture avatar, nickname, rating, stats and achievements.",cGames:"Game library",cGamesS:"Search, filters, notes, analysis, custom order and delete with undo.",cLead:"Leaders",cLeadS:"All players and their rating in every mode.",leadT:"Leaders",players:"players",you:"this is you",ldEmpty:"No players yet.",ldByName:"By name",owner:"Owner",engineT:"Engine",engPlayer:"Player",engCat:"Category",engElo:"New rating",engApply:"Apply",engReset:"Reset 300",engMax:"Max 3500",engTable:"All players",engName:"Player",applied:"Rating updated",engPick:"Select",cEng:"Engine",cEngS:"Owner console: player ratings."}
 };
 const LANGS={ru:"🇷🇺 Русский",en:"🇬🇧 English"};
 const COUNTRIES=["🇷🇺 Россия","🇺🇦 Україна","🇧🇾 Беларусь","🇰🇿 Қазақстан","🇺🇸 USA","🇬🇧 UK","🇩🇪 Deutschland","🇫🇷 France","🇪🇸 España","🇮🇹 Italia","🇵🇱 Polska","🇮🇳 India","🇨🇳 中国","🇯🇵 日本","🇰🇷 한국","🌍 Other"];
@@ -897,30 +899,45 @@ const OPENINGS=[
 {id:"dutch",side:"black",eco:"A90",moves:["d4","f5","c4","Nf6","Nc3","e6","Nf3","Be7"],name:{ru:"Голландская защита",en:"Dutch Defense"},desc:{ru:"f5 сразу заявляет права на e4 — рискованно, но агрессивно.",en:"f5 immediately claims e4 — risky but aggressive."},exru:["Белые захватывают центр.","f5 заявляет права на e4.","Расширение.","Конь контролирует e4 и d5.","Конь развивается.","e6 поддерживает f5 и открывает слона.","Естественное развитие.","Классическая голландская."],exen:["White seizes the centre.","f5 claims the e4 square.","Expansion.","Knight covers e4 and d5.","Knight develops.","e6 supports f5 and frees the bishop.","Natural development.","The classical Dutch."]}];
 const opName=o=>o.name[S.lang]||o.name.en,opDesc=o=>o.desc[S.lang]||o.desc.en,opEx=o=>S.lang==='ru'?o.exru:o.exen;
 const BOOK_FILES=['a.tsv','b.tsv','c.tsv','d.tsv','e.tsv'];
-let BOOK={},BOOKSTAT={lines:0,pos:0,ms:0,skipped:0};
+let BOOK={},BOOKSTAT={lines:0,pos:0,ms:0,files:0,skipped:0};
 function bookAddLine(tokens){const p=newPos();let n=0;
 for(const san of tokens){const m=parseSAN(p,san);if(!m)break;const k=fenKey(p),u=uci(m);
 const arr=BOOK[k]||(BOOK[k]=[]);const e=arr.find(x=>x.uci===u);if(e)e.w++;else arr.push({uci:u,w:1});
 doMove(p,m);n++}
-return n>0}
-function bookParseText(txt){let lines=0;const raw=txt.split(/\r?\n/);
-for(let i=0;i<raw.length;i++){const L=raw[i];if(!L||L[0]==='#')continue;
-const cols=L.split('\t');if(cols.length<3)continue;
-const toks=cols[2].replace(/\d+\.(\.\.)?/g,' ').replace(/[{}]/g,'').split(/\s+/).filter(x=>x&&x!=='*');
-if(!toks.length)continue;
-if(bookAddLine(toks))lines++}
+return n}
+function bookCell(line){const cols=line.split(TAB);
+for(let i=cols.length-1;i>=0;i--){const c=cols[i];
+if(/(^|\s)\d+\./.test(c)||/(^|\s)(e4|d4|c4|Nf3|e5|d5|c5|Nf6)(\s|$)/.test(c))return c}
+return null}
+function bookTokens(cell){return cell.replace(/\{[^}]*\}/g," ").replace(/\([^)]*\)/g," ").replace(/\$\d+/g," ").replace(/\d+\.(\.\.)?/g," ").replace(/1-0|0-1|1\/2-1\/2|\*/g," ").split(/\s+/).filter(x=>x&&/^[O0KQRBNPa-h]/.test(x))}
+function bookParseText(txt){let lines=0;const raw=txt.split(NL_RE);
+for(let i=0;i<raw.length;i++){const L=raw[i];if(!L||L[0]==="#")continue;
+const cell=bookCell(L);if(!cell)continue;
+const toks=bookTokens(cell);if(toks.length<2)continue;
+if(bookAddLine(toks)>=2)lines++}
 return lines}
-async function loadBook(){const t0=performance.now();BOOK={};BOOKSTAT={lines:0,pos:0,ms:0,skipped:0};renderBookChip();
+async function loadBook(){const t0=performance.now();BOOK={};BOOKSTAT={lines:0,pos:0,ms:0,files:0,skipped:0};renderBookChip();
 for(const f of BOOK_FILES){let txt=null;
-try{const r=await fetch(f,{cache:'force-cache'});if(r.ok)txt=await r.text()}catch(e){}
-if(txt==null){BOOKSTAT.skipped++;continue}
-BOOKSTAT.lines+=bookParseText(txt);
+try{const r=await fetch(f,{cache:"no-store"});if(r.ok)txt=await r.text()}catch(e){}
+if(txt==null){BOOKSTAT.skipped++;renderBookChip();continue}
+BOOKSTAT.files++;BOOKSTAT.lines+=bookParseText(txt);BOOKSTAT.pos=Object.keys(BOOK).length;
 await new Promise(r=>setTimeout(r,0));renderBookChip()}
 BOOKSTAT.pos=Object.keys(BOOK).length;BOOKSTAT.ms=Math.round(performance.now()-t0);renderBookChip();return BOOKSTAT}
-function renderBookChip(){const c=$("chipBook");if(c){c.textContent="BOOK "+BOOKSTAT.pos;c.title=BOOKSTAT.lines+" "+t('bookLines')+" · "+BOOKSTAT.ms+" ms"}}
+function renderBookChip(){const c=$("chipBook");if(!c)return;
+c.textContent="BOOK "+BOOKSTAT.pos;
+c.classList.toggle("ok",BOOKSTAT.pos>0);c.classList.toggle("bad",BOOKSTAT.pos===0);
+c.title=BOOKSTAT.files+"/"+BOOK_FILES.length+" "+t('bookFiles')+" · "+BOOKSTAT.lines+" "+t('bookLines')+" · "+BOOKSTAT.ms+" ms"}
+function bookMove(){const bk=BOOK[fenKey(P)];if(!bk||!bk.length)return null;
+let mx=0;for(const x of bk)if(x.w>mx)mx=x.w;
+const pool=bk.filter(x=>x.w>=Math.max(1,mx*0.25));
+const tot=pool.reduce((a,x)=>a+x.w,0);let r=Math.random()*tot,pick=pool[0];
+for(const x of pool){r-=x.w;if(r<=0){pick=x;break}}
+const m=pickLegal(pick.uci);if(!m)return null;
+const us=P.turn,uu=doMove(P,m),bl=C.hangingLoss(P.b,us);undoMove(P,m,uu);
+if(bl-seeGain(P,m)>=80)return null;
+return m}
 function detectOpening(){let best="—",bn=0;for(const o of OPENINGS){const q=newPos();let ok=0;for(let i=0;i<o.moves.length&&i<HIST.length;i++){const m=parseSAN(q,o.moves[i]);if(!m||uci(m)!==HIST[i].uci)break;doMove(q,m);ok++}if(ok>=3&&ok>bn){bn=ok;best=opName(o)}}return best}
 const AVATARS=["♞","♜","♝","♛","♚","♟","🦁","🐺","🦅","🐉","🔥","⚡","🌊","🗿","🎯","👑","🧠","🛰"];
-const BOTS=[{id:"vorty",name:"Vorty",elo:1000,ava:"♞"}];
 const accounts=()=>{try{return JSON.parse(localStorage.getItem("vo.accounts")||"[]")}catch(e){return[]}};
 const setAccounts=a=>{try{localStorage.setItem("vo.accounts",JSON.stringify(a))}catch(e){}};
 const sessionId=()=>{try{return localStorage.getItem("vo.session")}catch(e){return null}};
@@ -983,8 +1000,7 @@ let ONLINE=[];
 function normOnline(p){if(!p||typeof p!=="object")return null;const nm=String(p.name||p.nick||p.username||p.login||"").trim();if(!nm)return null;
 const rt=p.ratings||p.rating||{};const e=p.elo!=null?+p.elo:(typeof p.rating==="number"?+p.rating:300);
 const pick=(k)=>{const v=p[k]!=null?p[k]:(rt[k]!=null?rt[k]:e);const n=Math.round(+v);return isFinite(n)?clamp(n,0,4000):300};
-return{name:nm,ava:p.ava||p.emoji||"♟",img:p.img||p.avatar||p.photo||null,id:p.id||p.uid||null,
-games:+p.games||0,wins:+p.wins||0,
+return{name:nm,ava:p.ava||p.emoji||"♟",img:p.img||p.avatar||p.photo||null,id:p.id||p.uid||null,games:+p.games||0,wins:+p.wins||0,
 ratings:{bullet:pick("bullet"),blitz:pick("blitz"),rapid:pick("rapid"),classical:pick("classical")}}}
 function mergeOnline(list){const map=new Map(ONLINE.map(p=>[p.name.toLowerCase(),p]));
 (list||[]).forEach(raw=>{const n=normOnline(raw);if(!n)return;const ex=map.get(n.name.toLowerCase());
@@ -996,7 +1012,7 @@ for(const c of CATS){try{const r=await fetch("/api/leaders?cat="+c,{cache:"no-st
 const j=await r.json();if(!j||!Array.isArray(j.list))continue;ok=true;
 mergeOnline(j.list.map(p=>Object.assign({},p,{[c]:p.rating})))}catch(e){}}
 return ok}
-window.voSetLeaders=arr=>{ONLINE=(Array.isArray(arr)?arr:[]).map(normOnline).filter(Boolean);renderLeaders();if(curScreen==="engine")renderEngine()};
+window.voSetLeaders=arr=>{mergeOnline(arr);renderLeaders();if(curScreen==="engine")renderEngine()};
 window.voAddLeader=p=>{mergeOnline([p]);renderLeaders();if(curScreen==="engine")renderEngine()};
 window.addEventListener("vo:leaders",e=>{mergeOnline(e.detail);renderLeaders()});
 window.addEventListener("vo:accounts",e=>{mergeOnline(e.detail);dedupeAccounts();renderLeaders()});
@@ -1034,7 +1050,7 @@ const o=ONLINE.find(p=>p.name.toLowerCase()===key);
 const a=accounts().find(x=>String(x.name).toLowerCase()===key);
 const base={name:(o&&o.name)||(a&&a.name)||name,ava:(o&&o.ava)||(a&&a.ava)||"♞",img:(o&&o.img)||(a&&(avaStore(a.id)||a.img))||null,
 id:(o&&o.id)||(a&&a.id)||null,country:(a&&a.country)||"",bio:(a&&a.bio)||"",created:(a&&a.created)||0,
-games:a?gamesOf(a.id):[],wins:(o&&o.games?o.wins:0)||0,total:(o&&o.games)||0};
+games:a?gamesOf(a.id):[],wins:(o&&o.wins)||0,total:(o&&o.games)||0};
 for(const p of ["user?name=","profile?name=","player?name="]){try{
 const r=await fetch("/api/"+p+encodeURIComponent(name),{cache:"no-store"});if(!r.ok)continue;
 const j=await r.json();const u=j&&(j.user||j.profile||j);
@@ -1080,8 +1096,8 @@ if(!$("regCountry").options.length)$("regCountry").innerHTML=COUNTRIES.map(c=>"<
 const list=accounts();$("accList").innerHTML=list.length?list.map(a=>'<button type="button" class="oitem" data-act="accLogin" data-id="'+a.id+'" style="display:flex;gap:10px;align-items:center"><span class="ava" style="width:34px;height:34px" data-id="'+a.id+'">'+avaHTML(a)+'</span><span style="flex:1;min-width:0"><b>'+esc(a.name)+'</b><span>'+esc(a.country||"")+'</span></span><span class="eco">'+esc(t('signIn'))+'</span></button>').join(""):'<div class="hint">'+esc(t('noProfiles'))+'</div>';normalizeAvatars($("accList"));renderTabs();return}
 if(m.img&&!avaStore(m.id))avaSave(m.id,m.img);if(m.img)AVA_REG[m.id]=m.img;
 const s=stats();paintProfileBody(m,s,getGames());
-const rec=$("pRecent").querySelectorAll(".oitem");const gs=getGames().slice(0,6);
-rec.forEach((el,i)=>{if(gs[i]){el.setAttribute("data-act","gopen");el.setAttribute("data-id",gs[i].id);el.style.cursor="pointer"}});
+const gs=getGames().slice(0,6);
+$("pRecent").querySelectorAll(".oitem").forEach((el,i)=>{if(gs[i]){el.setAttribute("data-act","gopen");el.setAttribute("data-id",gs[i].id);el.style.cursor="pointer"}});
 renderTabs()}
 function handleAvaFile(file){if(!file)return;if(!/^image\//.test(file.type)){toast(t('imgBad'),"bad");return}if(file.size>8*1024*1024){toast(t('imgBig'),"bad");return}
 const rd=new FileReader();rd.onerror=()=>toast(t('imgBad'),"bad");
@@ -1111,7 +1127,9 @@ try{window.dispatchEvent(new CustomEvent("vo:match",{detail:{win:S.win,cat:S.cat
 function netSendMove(u){mpCall("sendMove",u)}
 function netSendResign(){mpCall("resign")}
 function netSendDraw(kind){mpCall(kind)}
-function fitBoard(){const vw=document.documentElement.clientWidth,vh=window.innerHeight;const avail=Math.min(vw-24-26,820);const bs=Math.round(clamp(Math.min(T.size,avail,Math.max(vh-320,300)),232,820));document.documentElement.style.setProperty("--bs",bs+"px");const of=$("oFrame");if(of)of.style.width=Math.min(bs,vw<760?vw-60:420)+"px"}
+function fitBoard(){const vw=document.documentElement.clientWidth,vh=window.innerHeight;const avail=Math.min(vw-24-26,820);const bs=Math.round(clamp(Math.min(T.size,avail,Math.max(vh-320,300)),232,820));document.documentElement.style.setProperty("--bs",bs+"px");
+const of=$("oFrame");if(of)of.style.width=Math.min(bs,vw<760?vw-60:420)+"px";
+const af=$("anFrame");if(af)af.style.width=Math.min(bs,vw-40)+"px"}
 function playerLabel(color){const mini=u=>'<span class="ava mini">'+avaHTML(u)+"</span>";
 if(NET.on){const mine=color===NET.side;const u=mine?(me()||{ava:'♟'}):NET.opp;return mini(u)+esc(mine?(me()?me().name:t('guest')):(NET.opp.name||"Opponent"))+' <em>'+(mine?myElo():(NET.opp.elo||300))+'</em>'}
 if(G.mode==="self"){const m=me();return mini(m||{ava:'♟'})+(m?esc(m.name):esc(t('guest')))+' <em>'+esc(color==="w"?t('white'):t('black'))+'</em>'}
@@ -1232,7 +1250,7 @@ $("modal").classList.add("on");box.querySelector("#mRe").onclick=()=>{$("modal")
 box.querySelector("#mAn").onclick=()=>{$("modal").classList.remove("on");go("analyze");analyzeCurrent()};
 box.querySelector("#mCl").onclick=()=>$("modal").classList.remove("on");
 if(NET.on){NET.on=false;NET.gid=null;$("chipNet").style.display="none";updatePauseUI()}}
-function scheduleBot(){clearTimeout(botTimer);if(isPaused())return;botTimer=setTimeout(runBot,150)}
+function scheduleBot(){clearTimeout(botTimer);if(isPaused())return;botTimer=setTimeout(runBot,1000)}
 function pickLegal(u){if(!u)return null;return LEGA.find(x=>uci(x)===u)||null}
 function bestCapture(){let bm=null,bs=0;for(const x of LEGA)if(x.captured){const sv=seeGain(P,x);if(sv>bs){bs=sv;bm=x}}return bm?{m:bm,sv:bs}:null}
 async function runBot(){if(botBusy||!shouldBot())return;const myEp=epoch;botBusy=true;arrow=null;setStatus(t('botThink'),"bulb");renderBoard();
@@ -1240,8 +1258,7 @@ clearTimeout(watchdog);watchdog=setTimeout(()=>{if(botBusy&&myEp===epoch){botBus
 let chosen=null;
 try{if(!LEGA.length){botBusy=false;clearTimeout(watchdog);return}
 const cap=bestCapture();
-if(T.useBook&&HIST.length<24&&(!cap||cap.sv<120)){const bk=BOOK[fenKey(P)];if(bk&&bk.length){const tot=bk.reduce((a,x)=>a+x.w,0);let r=Math.random()*tot,pick=bk[0];for(const x of bk){r-=x.w;if(r<=0){pick=x;break}}
-const m=pickLegal(pick.uci);if(m){const us=P.turn,uu=doMove(P,m),bl=C.hangingLoss(P.b,us);undoMove(P,m,uu);if(bl-seeGain(P,m)<80){chosen=m;sfx("book")}}}}
+if(T.useBook&&HIST.length<40&&(!cap||cap.sv<120)){const bm=bookMove();if(bm){chosen=bm;sfx("book")}}
 if(!chosen){const r=await calc(P,{depth:T.depth,time:T.think,trade:T.trade,rep:REP.slice(-10),tactics:!!T.tactics},i=>{if(myEp!==epoch)return;lastEval=(P.turn==="w"?i.score:-i.score);renderEval()});
 if(myEp!==epoch||isPaused()){botBusy=false;clearTimeout(watchdog);return}
 chosen=r&&pickLegal(r.uci)}}catch(e){}
@@ -1290,8 +1307,8 @@ for(const u of live.ucis){const m=legal(P).find(x=>uci(x)===u);if(!m)break;HIST.
 refreshLegal();G.mode=live.mode||"bot";G.side=live.side||"w";S.mode=G.mode;S.side=G.side;if(live.tc!=null)S.tc=live.tc;clock=live.clock||{w:S.tc||600,b:S.tc||600};
 started=true;pauseUser=false;pauseNav=false;flipped=(G.side==="b"&&G.mode==="bot");go("play");fitBoard();renderBoard();syncPause();return true}
 function pgnOf(sans,res,wn,bn){const d=new Date(),ds=d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
-let s='[Event "VoChess"]\n[Site "VoChess"]\n[Date "'+ds+'"]\n[White "'+wn+'"]\n[Black "'+bn+'"]\n[Result "'+res+'"]\n\n',body="";
-for(let i=0;i<sans.length;i++){if(i%2===0)body+=(i/2+1)+". ";body+=sans[i]+" ";if((i+1)%8===0)body+="\n"}return s+body+res}
+let s='[Event "VoChess"]'+NL+'[Site "VoChess"]'+NL+'[Date "'+ds+'"]'+NL+'[White "'+wn+'"]'+NL+'[Black "'+bn+'"]'+NL+'[Result "'+res+'"]'+NL+NL,body="";
+for(let i=0;i<sans.length;i++){if(i%2===0)body+=(i/2+1)+". ";body+=sans[i]+" ";if((i+1)%8===0)body+=NL}return s+body+res}
 function copyPGN(){if(!HIST.length){toast(t('noMoves'),"warn");return}
 const res=over?(over.res==="draw"?"1/2-1/2":(over.res==="win"?(mySide()==="w"?"1-0":"0-1"):(mySide()==="w"?"0-1":"1-0"))):"*";
 const pn=me()?me().name:t('guest'),on=NET.on?(NET.opp.name||"Opponent"):"Vorty (1000)";
@@ -1313,18 +1330,31 @@ function hideResign(){if(NET.on&&started&&!over){resignSide(NET.side,t('youResig
 const BAD={brilliant:{color:"var(--bril)",svg:"mv-brilliant"},excellent:{color:"var(--excel)",svg:"mv-excellent"},best:{color:"var(--best)",svg:"mv-best"},good:{color:"var(--good)",svg:"mv-good"},decent:{color:"var(--decent)",svg:"mv-decent"},book:{color:"var(--bookc)",svg:"mv-book"},forced:{color:"var(--forcedc)",svg:"mv-forced"},inacc:{color:"var(--inacc)",svg:"mv-inacc"},mistake:{color:"var(--mist)",svg:"mv-mistake"},blunder:{color:"var(--blun)",svg:"mv-blunder"}};
 const HIER=["brilliant","excellent","best","good","decent","book","forced","inacc","mistake","blunder"];
 const badLabel=k=>k==="book"?t('theory'):t(k);
-let AN={rows:[],src:"",step:0};
+let AN={rows:[],src:"",step:0},anAuto=null;
 function renderLegend(){const h=HIER.map(k=>'<span>'+mvSVG(BAD[k].svg,13)+" "+esc(badLabel(k))+"</span>").join("");const b=$("anLegend");if(b)b.innerHTML=h}
 function anReplay(step){const p=newPos();let lm=null;for(let i=0;i<step&&i<AN.rows.length;i++){const m=parseSAN(p,AN.rows[i].san);if(!m)break;doMove(p,m);lm=m}return{p,lm}}
 function renderAnBoard(){const el=$("anBoard");if(!el)return;el.innerHTML="";const step=clamp(AN.step||0,0,AN.rows.length);const rp=anReplay(step),p=rp.p,lm=rp.lm;const bdg=step>0?AN.rows[step-1].badge:null;
 for(let v=0;v<64;v++){const i=flipped?63-v:v,r=Math.floor(i/8),c=i%8;const d=document.createElement("div");d.className="cell "+((r+c)%2===0?"l":"d");
 if(lm&&(i===lm.from||i===lm.to))d.classList.add("last");
 if(T.coords){if(c===0){const s=document.createElement("div");s.className="co r";s.textContent=8-r;d.appendChild(s)}if(r===7){const s=document.createElement("div");s.className="co f";s.textContent="abcdefgh"[c];d.appendChild(s)}}
-if(p.b[i])d.appendChild(pieceNode(p.b[i]));if(lm&&bdg&&i===lm.to)d.insertAdjacentHTML("beforeend",mvSVG(bdg.svg,16));el.appendChild(d)}
+if(p.b[i])d.appendChild(pieceNode(p.b[i]));if(lm&&bdg&&i===lm.to)d.insertAdjacentHTML("beforeend",mvSVG(bdg.svg,18));el.appendChild(d)}
 $("anStep").textContent=step+"/"+AN.rows.length}
-function anNav(d){if(d==="first")AN.step=0;else if(d==="last")AN.step=AN.rows.length;else AN.step=clamp((AN.step||0)+(d==="next"?1:-1),0,AN.rows.length);renderAnBoard();sfx("ui")}
+function renderAnPlayBtn(){const b=$("btnAnPlay");if(!b)return;
+b.innerHTML='<svg class="ico"><use href="#i-'+(anAuto?'pause':'play')+'"/></svg><span>'+esc(anAuto?t('anPause'):t('anPlay'))+'</span>'}
+function anStop(){if(anAuto){clearInterval(anAuto);anAuto=null}renderAnPlayBtn()}
+function anPlayToggle(){
+if(anAuto){anStop();sfx("ui");return}
+if(!AN.rows.length){toast(t('noGame'),"warn");return}
+if(AN.step>=AN.rows.length){AN.step=0;renderAnBoard()}
+anAuto=setInterval(()=>{
+if(curScreen!=="analyze"||!AN.rows.length){anStop();return}
+if(AN.step>=AN.rows.length){anStop();return}
+AN.step++;renderAnBoard();sfx("move");
+if(AN.step>=AN.rows.length)anStop()},1000);
+renderAnPlayBtn();sfx("ui")}
+function anNav(d){anStop();if(d==="first")AN.step=0;else if(d==="last")AN.step=AN.rows.length;else AN.step=clamp((AN.step||0)+(d==="next"?1:-1),0,AN.rows.length);renderAnBoard();sfx("ui")}
 async function analyzeMoves(sans,label){if(!sans.length){toast(t('noMoves'),"warn");return}
-$("anState").textContent=t('analyzing');$("anProg").style.display="";const rows=[],p=newPos(),rep=[C.key(p)];
+anStop();$("anState").textContent=t('analyzing');$("anProg").style.display="";const rows=[],p=newPos(),rep=[C.key(p)];
 for(let i=0;i<sans.length;i++){const m=parseSAN(p,sans[i]);if(!m)break;const san=toSAN(p,m),u=uci(m),L=legal(p);
 const inBook=!!(BOOK[fenKey(p)]&&BOOK[fenKey(p)].find(x=>x.uci===u));const evB=C.evalWhite(p,T.trade);let best=u;
 if(!inBook){try{const r=await calc(p,{depth:5,time:300,trade:T.trade,rep:rep.slice(-8),tactics:true});if(r&&r.uci)best=r.uci}catch(e){}}
@@ -1335,7 +1365,7 @@ else if(u===best&&hl>=250&&cpl<=40)kind="brilliant";else if(u===best&&cpl<=12)ki
 const bd=Object.assign({},BAD[kind]);bd.kind=kind;rows.push({i,san,cpl,badge:bd,evalWhite:evA,side:w?"w":"b"});
 $("anBar").style.width=Math.round((i+1)/sans.length*100)+"%";$("anTxt").textContent=(i+1)+" / "+sans.length+" · "+san+" · "+badLabel(kind);
 await new Promise(r=>setTimeout(r,0))}
-AN.rows=rows;AN.src=label;AN.step=rows.length;$("anState").textContent=t('done');renderAnalysis();renderAnBoard();
+AN.rows=rows;AN.src=label;AN.step=rows.length;$("anState").textContent=t('done');renderAnalysis();renderAnBoard();renderAnPlayBtn();
 const acc=accOf(rows);toast(t('accuracy')+" "+acc.toFixed(1)+"%","ok");
 if(label==="current"){rows.forEach(r=>{if(HIST[r.i])HIST[r.i].badge=r.badge});renderBoard();if(G.savedId){const g=getGames().find(x=>x.id===G.savedId);if(g){g.acc=acc;saveGameRec(g);renderGames();renderProfile()}}}}
 function accOf(rows){if(!rows.length)return 0;const mine=rows.filter(r=>r.side===mySide()),use=mine.length?mine:rows;const avg=use.reduce((a,r)=>a+Math.min(400,r.cpl),0)/use.length;return clamp(103.1668*Math.exp(-0.04354*avg)-3.1669,0,100)}
@@ -1351,7 +1381,7 @@ const tb=$("anRows");tb.innerHTML="";
 for(let i=0;i<rows.length;i+=2){const a=rows[i],b=rows[i+1],tr=document.createElement("tr");
 const cell=r=>r?'<td><span class="mono sel-ok">'+esc(r.san)+'</span>'+mvSVG(r.badge.svg,14)+'</td><td class="mono sel-ok">'+(r.evalWhite/100).toFixed(2)+"</td>":"<td>—</td><td>—</td>";
 tr.innerHTML='<td class="mono">'+(i/2+1)+"</td>"+cell(a)+cell(b)+'<td class="mono">'+(a?a.cpl:0)+(b?" / "+b.cpl:"")+"</td>";
-tr.onclick=()=>{AN.step=a.i+1;renderAnBoard()};tr.ondblclick=()=>{if(AN.src==="current"){go("play");goto(a.i)}};tb.appendChild(tr)}}
+tr.onclick=()=>{anStop();AN.step=a.i+1;renderAnBoard()};tr.ondblclick=()=>{if(AN.src==="current"){go("play");goto(a.i)}};tb.appendChild(tr)}}
 function analyzeCurrent(){if(!HIST.length){toast(t('noGame'),"warn");return}go("analyze");analyzeMoves(HIST.map(h=>h.san),"current")}
 function analyzePGN(){const raw=$("pgnIn").value.trim();if(!raw){toast(t('needPgn'),"warn");return}
 const clean=raw.replace(/\[[^\]]*\]/g," ").replace(/\{[^}]*\}/g," ").replace(/\([^)]*\)/g," ").replace(/\d+\.(\.\.)?/g," ").replace(/1-0|0-1|1\/2-1\/2|\*/g," ");
@@ -1400,8 +1430,8 @@ CATS.map(c=>'<td class="num'+(c===ldSortBy?' hot':'')+'">'+r[c]+'</td>').join(""
 normalizeAvatars(tb)}
 window.renderLeaders=renderLeaders;
 function renderBots(){const el=$("botList");if(!el)return;
-$("botCount").textContent=BOTS.length;
-el.innerHTML=BOTS.map(b=>'<div class="botrow"><span class="ava">'+esc(b.ava)+'</span><span class="bn"><b>'+esc(b.name)+'</b><em>ELO '+b.elo+'</em></span><button type="button" class="btn pri sm" data-act="botPick" data-v="'+b.id+'">'+esc(t('playMenu'))+'</button></div>').join("")}
+$("botCount").textContent="1";
+el.innerHTML='<div class="botrow"><span class="ava">♞</span><span class="bn"><b>Vorty</b><em>ELO 1000</em></span><button type="button" class="btn pri sm" data-act="botPick">'+esc(t('playMenu'))+'</button></div>'}
 const ENG={player:"",cat:"blitz"};
 function renderEngine(){if(!isOwner())return;const sel=$("engPlayer");if(!sel)return;pullNetworkAccounts();
 const players=allPlayers();if(!ENG.player||!players.some(p=>p.name===ENG.player))ENG.player=players[0]?players[0].name:"";
@@ -1470,7 +1500,7 @@ $("lbDepth").textContent=t('depth');$("lbThink").textContent=t('think');$("lbTra
 $("lbPre").textContent=t('premove');$("lbMotion").textContent="✨ "+t('anim');$("lbSound").textContent="🔊 "+t('vol');$("lbFx").textContent="✨ "+t('pScale');$("lbDrag").textContent=t('dragM');$("lbAutoQ").textContent=t('autoQ');$("lbBook").textContent=t('bookOn');$("lbTactics").textContent=t('tactics');
 $("dragNote").textContent=COARSE?t('dragTouch'):t('dragMouse');$("dragNote").className="note"+(COARSE?" warn":"");$("togDrag").classList.toggle("off",COARSE);
 $("hOpen").textContent=t('openingsT');$("oSearch").placeholder=t('search');const os=$("oSide").options;os[0].textContent=t('vAll');os[1].textContent=t('asWhite');os[2].textContent=t('asBlack');$("btnPlayHere").textContent=t('playHere');
-$("hAn").textContent=t('analyzeT');$("anHint").textContent=t('pastePgn');$("btnAnPgn").textContent=t('anPgn');$("btnAnCur").textContent=t('anCur');$("hGraph").textContent=t('graph');$("hAnMoves").textContent=t('moves');$("hAnBoard").textContent=t('anBoard');$("anBoardHint").textContent=t('anBoardHint');
+$("hAn").textContent=t('analyzeT');$("anHint").textContent=t('pastePgn');$("btnAnPgn").textContent=t('anPgn');$("btnAnCur").textContent=t('anCur');$("hGraph").textContent=t('graph');$("hAnMoves").textContent=t('moves');$("hAnBoard").textContent=t('anBoard');
 $("thW").textContent=t('white');$("thB").textContent=t('black');$("thEw").textContent=t('evalT');$("thEb").textContent=t('evalT');$("thLoss").textContent=t('loss');$("anState").textContent=t('ready');
 $("hGames").textContent=t('library');$("gSearch").placeholder=t('search');const gr=$("gRes").options;gr[0].textContent=t('allRes');gr[1].textContent=t('wins');gr[2].textContent=t('losses');gr[3].textContent=t('draws');
 const gs=$("gSort").options;gs[0].textContent=t('newest');gs[1].textContent=t('oldest');gs[2].textContent=t('byAcc');gs[3].textContent=t('byLen');gs[4].textContent=t('manual');$("btnSaveFilter").textContent=t('saveFilter');$("btnClearSel").textContent=t('cancel');
@@ -1478,7 +1508,7 @@ $("thDate").textContent=t('date');$("thOpp").textContent=t('opponent');$("thRes"
 $("hLead").textContent=t('leadT');$("ldSearch").placeholder=t('search');$("thLdName").textContent=t('name');
 $("thLdBullet").textContent=t('bullet');$("thLdBlitz").textContent=t('blitz');$("thLdRapid").textContent=t('rapid');$("thLdClassical").textContent=t('classical');
 const ls=$("ldSort").options;ls[0].textContent=t('bullet');ls[1].textContent=t('blitz');ls[2].textContent=t('rapid');ls[3].textContent=t('classical');ls[4].textContent=t('ldByName');$("ldEmptyVoT").textContent=t('ldEmpty');
-$("hBots").textContent=t('bots');$("btnBots").textContent=t('playBots');
+$("hBots").textContent=t('bots');$("btnBots").textContent=t('playBots');renderAnPlayBtn();
 $("hEngine").textContent=t('engineT');$("lbEngPlayer").textContent=t('engPlayer');$("lbEngCat").textContent=t('engCat');$("lbEngElo").textContent=t('engElo');
 $("btnEngApply").textContent=t('engApply');$("btnEngReset").textContent=t('engReset');$("btnEngMax").textContent=t('engMax');$("hEngTable").textContent=t('engTable');$("thEngName").textContent=t('engName');
 $("thEngBu").textContent=t('bullet');$("thEngBl").textContent=t('blitz');$("thEngRa").textContent=t('rapid');$("thEngCl").textContent=t('classical');
@@ -1500,6 +1530,7 @@ $("tabs").innerHTML=NAV.map(v=>'<button type="button" class="tab'+(act===v[0]?" 
 :'<button type="button" class="tab locked" data-act="locked"><svg class="ico"><use href="#i-lock"/></svg><span>'+esc(t('engine'))+"</span></button>")}
 window.voRenderTabs=renderTabs;
 function go(v){if(v==="engine"&&!isOwner()){verifyOwner().then(ok=>{if(ok)go("engine");else toast(t('ownerNeed'),"warn")});return}
+if(v!=="analyze")anStop();
 const wasPlay=curScreen==='play';curScreen=v;document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));const el=$("s-"+v);if(el)el.classList.add("on");renderTabs();
 if(v==='play')pauseNav=false;else if(wasPlay&&!NET.on)pauseNav=true;
 window.scrollTo({top:0,behavior:T.motion?"smooth":"auto"});syncPause();
@@ -1507,10 +1538,10 @@ if(v==="games")renderGames();if(v==="profile")renderProfile();
 if(v==="leaders"){renderLeaders();srvLeaders().then(()=>{if(curScreen==="leaders")renderLeaders()})}
 if(v==="engine"){renderEngine();srvLeaders().then(()=>{if(curScreen==="engine")renderEngine()})}
 if(v==="bots")renderBots();
-if(v==="open"){renderOpenings();renderOpening()}if(v==="analyze")renderAnBoard();if(v==="online"){renderWinInfo();pushMatchState()}if(v==="home")renderHome();if(v==="pult")renderPult();
+if(v==="open"){renderOpenings();renderOpening()}if(v==="analyze"){renderAnBoard();renderAnPlayBtn()}if(v==="online"){renderWinInfo();pushMatchState()}if(v==="home")renderHome();if(v==="pult")renderPult();
 fitBoard();if(v==="play")renderBoard();normalizeAvatars(el||document);sfx("ui")}
 function renderHome(){const live=(()=>{try{return JSON.parse(localStorage.getItem("vo.live")||"null")}catch(e){return null}})();
-const cards=[{v:"online",i:"i-play",c:"var(--a1)",b:t('playMenu'),s:t('playBots'),big:true},{v:"pult",i:"i-cog",c:"var(--a2)",b:t('cPult'),s:t('cPultS')},{v:"open",i:"i-book",c:"var(--ok)",b:t('cOpen'),s:t('cOpenS')},{v:"analyze",i:"i-chart",c:"var(--a3)",b:t('cAn'),s:t('cAnS')},{v:"leaders",i:"i-crown",c:"var(--warn)",b:t('cLead'),s:t('cLeadS')},{v:"profile",i:"i-user",c:"var(--info)",b:t('cProf'),s:t('cProfS')},{v:"games",i:"i-lib",c:"var(--decent)",b:t('cGames'),s:t('cGamesS')}];
+const cards=[{v:"online",i:"i-play",c:"var(--a1)",b:t('playMenu'),s:t('playMenuS'),big:true},{v:"pult",i:"i-cog",c:"var(--a2)",b:t('cPult'),s:t('cPultS')},{v:"open",i:"i-book",c:"var(--ok)",b:t('cOpen'),s:t('cOpenS')},{v:"analyze",i:"i-chart",c:"var(--a3)",b:t('cAn'),s:t('cAnS')},{v:"leaders",i:"i-crown",c:"var(--warn)",b:t('cLead'),s:t('cLeadS')},{v:"profile",i:"i-user",c:"var(--info)",b:t('cProf'),s:t('cProfS')},{v:"games",i:"i-lib",c:"var(--decent)",b:t('cGames'),s:t('cGamesS')}];
 if(isOwner())cards.push({v:"engine",i:"i-key",c:"var(--a3)",b:t('cEng'),s:t('cEngS')});
 let html=cards.map(c=>'<button type="button" class="card'+(c.big?" big":"")+'" style="--cc:'+c.c+'" data-act="go" data-v="'+c.v+'"><span class="ci"><svg class="ico"><use href="#'+c.i+'"/></svg></span><span><b>'+esc(c.b)+"</b><span>"+esc(c.s)+"</span></span></button>").join("");
 const resumable=(started&&HIST.length&&!over&&!NET.on)||(live&&live.ucis&&live.ucis.length);
@@ -1554,22 +1585,23 @@ $("modal").onclick=e=>{if(e.target===$("modal")&&!pendingPromo)$("modal").classL
 document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();
 if(k==="m"){$("btnSound").click();return}
 if(k==="escape"){if(premove){clearPremove();return}closeDrawer();$("modal").classList.remove("on");if(DR)dragEnd(false);return}
-if(curScreen==='analyze'){if(k==="arrowleft"){anNav("prev");e.preventDefault();return}if(k==="arrowright"){anNav("next");e.preventDefault();return}if(k==="home"){anNav("first");e.preventDefault();return}if(k==="end"){anNav("last");e.preventDefault();return}}
+if(curScreen==='analyze'){if(k==="arrowleft"){anNav("prev");e.preventDefault();return}if(k==="arrowright"){anNav("next");e.preventDefault();return}if(k==="home"){anNav("first");e.preventDefault();return}if(k==="end"){anNav("last");e.preventDefault();return}if(k===" "){anPlayToggle();e.preventDefault();return}}
 if(curScreen!=='play')return;
 if(k==="p"&&!NET.on){pauseUser=!pauseUser;syncPause();sfx(pauseUser?'pause':'resume');return}
 if(isPaused())return;
 if(k==="arrowleft")nav("prev");else if(k==="arrowright")nav("next");else if(k==="home")nav("first");else if(k==="end")nav("last");
 else if(k==="f"){flipped=!flipped;renderBoard()}else if(k==="h")hint();else if(k==="u"||k==="z")undoUI()});
-let rt=null;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fitBoard();if(curScreen==="play")renderBoard();renderOpening();renderPreview()},120)});
+let rt=null;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fitBoard();if(curScreen==="play")renderBoard();renderOpening();renderPreview();renderAnBoard()},120)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id,k=b.dataset.k;
 if(a==="go"){if(v==="profile"){VIEW=null;OTHER=null}go(v)}
 else if(a==="ldProfile")openProfile(v);
 else if(a==="profBack"){VIEW=null;OTHER=null;go("leaders")}
 else if(a==="botPick"){S.mode="bot";saveS();$("segMode").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v==="bot"));$("rowSide").style.display="";go("new")}
+else if(a==="anPlay")anPlayToggle();
 else if(a==="locked")toast(t('locked'),"warn");
 else if(a==="pmCancel")clearPremove();
 else if(a==="ldRefresh"){srvLeaders().then(()=>{renderLeaders();renderEngine()});sfx("ui")}
-else if(a==="bookReload"){loadBook().then(s=>toast((s.pos?t('bookReady'):t('bookMissing'))+": "+s.lines+" "+t('bookLines'),s.pos?"ok":"warn"))}
+else if(a==="bookReload"){loadBook().then(s=>toast((s.pos?t('bookReady'):t('bookMissing'))+": "+s.files+"/"+BOOK_FILES.length+" "+t('bookFiles')+" · "+s.lines+" "+t('bookLines'),s.pos?"ok":"warn"))}
 else if(a==="pause"){if(NET.on){toast(t('pauseHint'),"warn");return}pauseUser=!pauseUser;syncPause();sfx(pauseUser?'pause':'resume')}
 else if(a==="resume"){pauseUser=false;pauseNav=false;syncPause();sfx("resume")}
 else if(a==="theme")setTheme(v);
@@ -1667,19 +1699,17 @@ $("ldSort").value="blitz";
 $("rowSide").style.display=S.mode==="bot"?"":"none";
 $("btnSound").innerHTML='<svg class="ico"><use href="#i-'+(T.sound?'snd':'mute')+'"/></svg>';$("btnSound").classList.toggle("live",!!T.sound);
 document.querySelectorAll('[data-act="th"]').forEach(b=>{const k=b.dataset.k;b.classList.toggle("on",k==='drag'?!!T.drag&&!COARSE:!!T[k])});
-renderLegend();renderPult();renderOpenings();renderGames();renderLeaders();renderBots();renderProfile();renderHome();renderAnBoard();
+renderLegend();renderPult();renderOpenings();renderGames();renderLeaders();renderBots();renderProfile();renderHome();renderAnBoard();renderAnPlayBtn();
 refreshLegal();fitBoard();renderBoard();renderOpening();setStatus(t('yourTurn'),"play");paintAva($("btnAva"),me());
 (function(){const m=me();if(m&&m.img)AVA_REG[m.id]=m.img;accounts().forEach(a=>{const s=avaStore(a.id)||a.img;if(s)AVA_REG[a.id]=s})})();
 pushMatchState();
-loadBook().then(()=>{renderBoard();renderPult()});
+loadBook().then(s=>{renderBoard();renderPult();if(!s.pos)toast(t('bookMissing'),"warn")});
 srvLeaders().then(()=>{renderLeaders();if(curScreen==="engine")renderEngine()});
 verifyOwner();
 let lastTok=srvToken();
-setInterval(()=>{const tk=srvToken();if(tk!==lastTok){lastTok=tk;verifyOwner()}
-dedupeAccounts();
-if(curScreen==="leaders"||curScreen==="engine"){pullNetworkAccounts();curScreen==="leaders"?renderLeaders():renderEngine()}},4000);
+setInterval(()=>{const tk=srvToken();if(tk!==lastTok){lastTok=tk;verifyOwner()}dedupeAccounts()},4000);
 showDisclaimer();window.addEventListener("beforeunload",()=>{hideResign();saveLive()});
 </script>
-<script src="mp.js?v=33"></script>
+<script src="mp.js?v=34"></script>
 </body>
 </html>
