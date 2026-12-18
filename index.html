@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0908">
 <title>VoChess</title>
 <style>
-:root{--void:#0b0908;--pitch:#120e0b;--surf:#1b1511;--surf2:#241c16;--over:#30251c;--line:#3a2c21;--line2:#4d3a2b;--text:#ece0ca;--dim:#a5947c;--dim2:#7b6a57;--sqL:#efd9b4;--sqD:#a97a52;--pcW:#fffaf0;--pcB:#2a211a;--ok:#7fc93f;--warn:#ffbf3c;--bad:#ff5247;--info:#49b6ff;--bril:#1fc8a9;--excel:#2f6bff;--best:#81b64c;--good:#4caf50;--decent:#9ecb45;--inacc:#f0b429;--mist:#ff9800;--blun:#cf3b34;--bookc:#9c8b7a;--forcedc:#a8d08d;--a1:#ffab2e;--a2:#31d7f0;--a3:#ff4f9a;--glow:.6;--grain:.05;--bs:640px;--head:56px;--navw:214px;--rad:12px;--fs:1;--psc:93;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+:root{--void:#0b0908;--pitch:#120e0b;--surf:#1b1511;--surf2:#241c16;--over:#30251c;--line:#3a2c21;--line2:#4d3a2b;--text:#ece0ca;--dim:#a5947c;--dim2:#7b6a57;--sqL:#efd9b4;--sqD:#a97a52;--pcW:#fffaf0;--pcB:#2a211a;--ok:#7fc93f;--warn:#ffbf3c;--bad:#ff5247;--info:#49b6ff;--bril:#1fc8a9;--great:#5ad1ff;--excel:#2f6bff;--best:#81b64c;--good:#4caf50;--decent:#9ecb45;--inacc:#f0b429;--mist:#ff9800;--blun:#cf3b34;--miss:#b04ad6;--bookc:#9c8b7a;--forcedc:#a8d08d;--a1:#ffab2e;--a2:#31d7f0;--a3:#ff4f9a;--glow:.6;--grain:.05;--bs:640px;--head:56px;--navw:214px;--rad:12px;--fs:1;--psc:93;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,.sel-ok{-webkit-user-select:text;user-select:text}
@@ -126,7 +126,7 @@ main{max-width:1180px;margin:0 auto;padding:calc(var(--head) + 36px) 12px 88px}
 .co.f{bottom:2px;right:3px}.co.r{top:2px;left:3px}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 .mvb{vertical-align:-3px;margin-left:3px;flex:none}
-.cell .mvb{position:absolute;top:1px;right:1px;width:16px;height:16px;margin:0;z-index:6;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
+.cell .mvb{position:absolute;top:1px;right:1px;width:17px;height:17px;margin:0;z-index:6;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
 #ratingNote,#profHint,#onlineStatus,#onlineHint{display:none!important}
 .fx,.arrows{position:absolute;inset:7px;pointer-events:none}.fx{z-index:8}.arrows{z-index:7}
 .pauseveil{position:absolute;inset:7px;z-index:11;display:none;place-items:center;text-align:center;border-radius:calc(var(--rad)*.4);background:color-mix(in srgb,var(--pitch) 86%,transparent);backdrop-filter:blur(5px);padding:16px}
@@ -242,7 +242,7 @@ input[type=color]::-webkit-color-swatch{border:none;border-radius:calc(var(--rad
 .ach{display:flex;gap:10px;align-items:center;padding:9px;border-radius:calc(var(--rad)*.75);background:var(--surf2);border:1px solid var(--line);opacity:.5}
 .ach.got{opacity:1;border-color:color-mix(in srgb,var(--a1) 45%,var(--line2))}
 .ach .em{font-size:21px;flex:none}.ach b{display:block;font-size:calc(12.5px*var(--fs))}
-.graph{width:100%;height:128px;display:block;background:var(--pitch);border-radius:calc(var(--rad)*.75);border:1px solid var(--line)}
+.graph{width:100%;height:132px;display:block;background:var(--pitch);border-radius:calc(var(--rad)*.75);border:1px solid var(--line);touch-action:pan-y}
 .glegend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .glegend span{display:inline-flex;align-items:center;gap:5px;font:10.5px/1 var(--mono);color:var(--dim)}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:120;background:linear-gradient(180deg,var(--surf),var(--pitch));border-left:1px solid var(--line2);transform:translateX(103%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
@@ -286,6 +286,26 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 .note{padding:10px 12px;border-radius:calc(var(--rad)*.75);font-size:calc(12.5px*var(--fs));line-height:1.55;border:1px solid var(--line2);background:var(--pitch)}
 .note.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line2));background:color-mix(in srgb,var(--warn) 10%,var(--pitch))}
 .swatchrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:9px}
+.acc2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.accdial{position:relative;padding:12px;border-radius:calc(var(--rad)*.9);background:linear-gradient(155deg,var(--surf2),var(--pitch));border:1px solid var(--line);text-align:center;overflow:hidden}
+.accdial .sd{font:9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim2);margin-bottom:7px}
+.accdial .ring{width:92px;height:92px;margin:0 auto 6px;display:block}
+.accdial .nm{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accdial .sub{font:10px/1.4 var(--mono);color:var(--dim2);margin-top:3px}
+.rvlist{display:flex;flex-direction:column;gap:5px;max-height:460px;overflow-y:auto;padding:2px}
+.rv{display:grid;grid-template-columns:34px 22px 1fr auto;gap:9px;align-items:center;padding:8px 10px;border-radius:calc(var(--rad)*.7);background:var(--surf2);border:1px solid var(--line);border-left:3px solid var(--bc,var(--line2));cursor:pointer;transition:.14s;text-align:left;width:100%}
+.rv:hover{background:var(--over)}
+.rv.on{background:var(--over);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a1) 55%,transparent)}
+.rv .no2{font:10.5px/1 var(--mono);color:var(--dim2)}
+.rv .san{font:700 calc(13.5px*var(--fs))/1.2 var(--mono)}
+.rv .lbl{font:10px/1.3 var(--mono);color:var(--bc,var(--dim));letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.rv .dl{font:700 11.5px/1 var(--mono);color:var(--bc,var(--dim2));text-align:right;white-space:nowrap}
+.rv .dl small{display:block;font-weight:500;font-size:9.5px;color:var(--dim2);margin-top:3px}
+.bestline{margin-top:9px;padding:9px 11px;border-radius:calc(var(--rad)*.7);background:color-mix(in srgb,var(--a2) 9%,var(--pitch));border:1px dashed color-mix(in srgb,var(--a2) 45%,var(--line2));font:12px/1.6 var(--mono);color:var(--dim);word-break:break-word}
+.bestline b{color:var(--a2)}
+.wbar{height:12px;border-radius:7px;overflow:hidden;display:flex;border:1px solid var(--line2);background:#1b1511}
+.wbar i{display:block;height:100%;background:linear-gradient(90deg,#f6ecd8,#e6d6b4);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.wbar span{flex:1;background:linear-gradient(90deg,#2a211a,#171210)}
 #disclaimer{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);cursor:pointer}
 #disclaimer.on{display:flex;animation:vin .3s ease}
 #disclaimer .dbox{background:linear-gradient(160deg,var(--surf2),var(--pitch));border:1px solid color-mix(in srgb,var(--a1) 45%,var(--line2));border-radius:calc(var(--rad)*1.2);padding:22px;max-width:520px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.7)}
@@ -295,8 +315,8 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 #disclaimer li b{color:var(--a1);flex:none}
 #disclaimer .df{margin-top:14px;font:10.5px/1 var(--mono);color:var(--dim2);text-align:center}
 @media(max-width:900px){:root{--navw:56px}nav.tabs{padding:8px 5px}.tab{justify-content:center;padding:11px 0;gap:0}.tab span{display:none}}
-@media(max-width:760px){.brand span{display:none}select,input[type=text],input[type=search],input[type=number],textarea{font-size:16px}}
-@media(max-width:520px){.topr .chip{display:none}.tray .who{max-width:40%}.botrow .ava{width:38px;height:38px;font-size:20px}}
+@media(max-width:760px){.brand span{display:none}select,input[type=text],input[type=search],input[type=number],textarea{font-size:16px}.rvlist{max-height:none}.acc2{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.topr .chip{display:none}.tray .who{max-width:40%}.botrow .ava{width:38px;height:38px;font-size:20px}.rv{grid-template-columns:28px 20px 1fr auto;gap:7px;padding:8px}}
 </style>
 </head>
 <body data-motion="1" data-drag="1">
@@ -339,14 +359,16 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 20c3 1 6-1 6-4 0-2-2-3-3-2s-2 4-3 6z"/><path d="M10 14l9-9 2 2-9 9"/><path d="M17 3l4 4"/></symbol>
 <symbol id="mv-book" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#9c8b7a"/><path d="M6.3 6.5h4.5a1.7 1.7 0 011.7 1.7v9.2a1.5 1.5 0 00-1.5-1.5H6.3z" fill="#fff"/><path d="M17.7 6.5h-4.5a1.7 1.7 0 00-1.7 1.7v9.2a1.5 1.5 0 011.5-1.5h4.7z" fill="#efe4d6"/></symbol>
 <symbol id="mv-brilliant" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1fc8a9"/><text x="12" y="16.9" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="900" fill="#fff">!!</text></symbol>
-<symbol id="mv-excellent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f6bff"/><text x="12" y="16.9" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="900" fill="#fff">!</text></symbol>
+<symbol id="mv-great" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#5ad1ff"/><text x="12" y="17" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="900" fill="#08222c">!</text></symbol>
+<symbol id="mv-excellent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f6bff"/><path d="M6.8 12.4l3.4 3.4 7-7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="mv-best" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#81b64c"/><path d="M12 5.3l2 4.1 4.5.6-3.3 3.2.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.2 4.5-.6z" fill="#fff"/></symbol>
 <symbol id="mv-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#4caf50"/><path transform="translate(4.8 5.4) scale(0.6 0.6)" d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" fill="#fff"/></symbol>
 <symbol id="mv-decent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#9ecb45"/><path d="M6.8 12.4l3.4 3.4 7-7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="mv-forced" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#a8d08d"/><path d="M7 12.4l3.3 3.3 6.7-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="mv-forced" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#a8d08d"/><path d="M8 6l6 6-6 6" fill="none" stroke="#26361c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="mv-inacc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f0b429"/><text x="12" y="17" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="900" fill="#fff" stroke="#9a6200" stroke-width=".7" paint-order="stroke">?</text></symbol>
 <symbol id="mv-mistake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ff9800"/><text x="12" y="16.9" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="900" fill="#fff">?!</text></symbol>
 <symbol id="mv-blunder" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#cf3b34"/><text x="12" y="16.9" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="900" fill="#fff">??</text></symbol>
+<symbol id="mv-miss" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#b04ad6"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
 </svg>
 <nav class="tabs" id="tabs"></nav>
 <header class="top">
@@ -356,9 +378,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <span class="chip own" id="chipOwn" style="display:none">OWNER</span>
 <span class="chip net" id="chipNet" style="display:none">NET</span>
 <span class="chip ok" id="chipBook">BOOK</span>
-<span class="chip ok" id="chipBot">Vorty 1000</span>
-<button type="button" class="ib live" id="btnSound"><svg class="ico"><use href="#i-snd"/></svg></button>
-<button type="button" class="ava" id="btnAva" data-act="go" data-v="profile">♟</button>
+<span class="chip ok" id="chipBot">Vorty</span>
+<button type="button" class="ib live" id="btnSound" aria-label="sound"><svg class="ico"><use href="#i-snd"/></svg></button>
+<button type="button" class="ava" id="btnAva" data-act="go" data-v="profile" aria-label="profile">♟</button>
 </div>
 </header>
 <div class="ticker" id="ticker"><span class="pulse"></span><b>VoChess</b></div>
@@ -386,13 +408,13 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 </section>
 <section class="screen" id="s-bots">
 <div class="wrap stg"><div class="panel">
-<div class="ph"><button type="button" class="ib" data-act="go" data-v="online"><svg class="ico"><use href="#i-prev"/></svg></button><svg class="ico" style="color:var(--a1)"><use href="#i-bot"/></svg><h2 id="hBots"></h2><span class="grow"></span><span class="n" id="botCount">1</span></div>
+<div class="ph"><button type="button" class="ib" data-act="go" data-v="online" aria-label="back"><svg class="ico"><use href="#i-prev"/></svg></button><svg class="ico" style="color:var(--a1)"><use href="#i-bot"/></svg><h2 id="hBots"></h2><span class="grow"></span><span class="n" id="botCount">1</span></div>
 <div class="pb" id="botList" style="display:flex;flex-direction:column;gap:8px"></div>
 </div></div>
 </section>
 <section class="screen" id="s-new">
 <div class="wrap"><div class="panel stg">
-<div class="ph"><button type="button" class="ib" data-act="go" data-v="bots"><svg class="ico"><use href="#i-prev"/></svg></button><svg class="ico" style="color:var(--a1)"><use href="#i-play"/></svg><h2 id="ngTitle"></h2></div>
+<div class="ph"><button type="button" class="ib" data-act="go" data-v="bots" aria-label="back"><svg class="ico"><use href="#i-prev"/></svg></button><svg class="ico" style="color:var(--a1)"><use href="#i-play"/></svg><h2 id="ngTitle"></h2></div>
 <div class="pb ctl">
 <div class="crow"><div class="clab"><span id="lbMode"></span></div><div class="seg" id="segMode">
 <button type="button" data-act="mode" data-v="bot"></button><button type="button" data-act="mode" data-v="self"></button><button type="button" data-act="mode" data-v="watch"></button></div></div>
@@ -417,20 +439,20 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <div class="status" id="status"></div>
 <div class="pmbar" id="pmBar" style="display:none"><span class="pmi">⇢</span><b id="pmTxt"></b><span class="grow"></span><button type="button" class="btn sm" data-act="pmCancel"><svg class="ico"><use href="#i-x"/></svg><span id="pmCancelT"></span></button></div>
 <div class="ess">
-<button type="button" class="btn" data-act="nav" data-d="first"><svg class="ico"><use href="#i-first"/></svg></button>
-<button type="button" class="btn" data-act="nav" data-d="prev"><svg class="ico"><use href="#i-prev"/></svg></button>
-<button type="button" class="btn" data-act="nav" data-d="next"><svg class="ico"><use href="#i-next"/></svg></button>
-<button type="button" class="btn" data-act="nav" data-d="last"><svg class="ico"><use href="#i-last"/></svg></button>
-<button type="button" class="btn" data-act="flip"><svg class="ico"><use href="#i-flip"/></svg></button>
-<button type="button" class="btn" data-act="undo"><svg class="ico"><use href="#i-undo"/></svg></button>
+<button type="button" class="btn" data-act="nav" data-d="first" aria-label="first"><svg class="ico"><use href="#i-first"/></svg></button>
+<button type="button" class="btn" data-act="nav" data-d="prev" aria-label="prev"><svg class="ico"><use href="#i-prev"/></svg></button>
+<button type="button" class="btn" data-act="nav" data-d="next" aria-label="next"><svg class="ico"><use href="#i-next"/></svg></button>
+<button type="button" class="btn" data-act="nav" data-d="last" aria-label="last"><svg class="ico"><use href="#i-last"/></svg></button>
+<button type="button" class="btn" data-act="flip" aria-label="flip"><svg class="ico"><use href="#i-flip"/></svg></button>
+<button type="button" class="btn" data-act="undo" aria-label="undo"><svg class="ico"><use href="#i-undo"/></svg></button>
 </div>
 <div class="ess">
-<button type="button" class="btn" id="btnPause" data-act="pause"><svg class="ico"><use href="#i-pause"/></svg></button>
-<button type="button" class="btn" data-act="hint"><svg class="ico"><use href="#i-bulb"/></svg></button>
-<button type="button" class="btn" data-act="drawOffer"><svg class="ico"><use href="#i-half"/></svg></button>
-<button type="button" class="btn dg" data-act="resign"><svg class="ico"><use href="#i-flag"/></svg></button>
-<button type="button" class="btn" data-act="pgn"><svg class="ico"><use href="#i-copy"/></svg></button>
-<button type="button" class="btn pri" data-act="go" data-v="online"><svg class="ico"><use href="#i-refresh"/></svg></button>
+<button type="button" class="btn" id="btnPause" data-act="pause" aria-label="pause"><svg class="ico"><use href="#i-pause"/></svg></button>
+<button type="button" class="btn" data-act="hint" aria-label="hint"><svg class="ico"><use href="#i-bulb"/></svg></button>
+<button type="button" class="btn" data-act="drawOffer" aria-label="draw"><svg class="ico"><use href="#i-half"/></svg></button>
+<button type="button" class="btn dg" data-act="resign" aria-label="resign"><svg class="ico"><use href="#i-flag"/></svg></button>
+<button type="button" class="btn" data-act="pgn" aria-label="pgn"><svg class="ico"><use href="#i-copy"/></svg></button>
+<button type="button" class="btn pri" data-act="go" data-v="online" aria-label="new"><svg class="ico"><use href="#i-refresh"/></svg></button>
 </div>
 <div class="panel"><div class="ph"><h3 id="movesT"></h3><span class="grow"></span><span class="n" id="mvCount">0</span></div><div class="moves" id="moves"></div></div>
 <div class="hint" id="playHint" style="text-align:center"></div>
@@ -450,11 +472,11 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <div class="kpi" style="--kc:var(--a3)"><div class="k" id="kPcs"></div><div class="v" id="pvPieces" style="font-size:12px">—</div></div>
 </div>
 <div class="ess" style="margin-top:11px">
-<button type="button" class="btn" data-act="randomTheme"><svg class="ico"><use href="#i-dice"/></svg></button>
-<button type="button" class="btn" data-act="exportTheme"><svg class="ico"><use href="#i-dl"/></svg></button>
-<button type="button" class="btn" data-act="importTheme"><svg class="ico"><use href="#i-up"/></svg></button>
-<button type="button" class="btn" data-act="shareTheme"><svg class="ico"><use href="#i-copy"/></svg></button>
-<button type="button" class="btn dg" data-act="resetTheme"><svg class="ico"><use href="#i-refresh"/></svg></button>
+<button type="button" class="btn" data-act="randomTheme" aria-label="random"><svg class="ico"><use href="#i-dice"/></svg></button>
+<button type="button" class="btn" data-act="exportTheme" aria-label="export"><svg class="ico"><use href="#i-dl"/></svg></button>
+<button type="button" class="btn" data-act="importTheme" aria-label="import"><svg class="ico"><use href="#i-up"/></svg></button>
+<button type="button" class="btn" data-act="shareTheme" aria-label="share"><svg class="ico"><use href="#i-copy"/></svg></button>
+<button type="button" class="btn dg" data-act="resetTheme" aria-label="reset"><svg class="ico"><use href="#i-refresh"/></svg></button>
 </div></div></div>
 <div style="display:flex;flex-direction:column;gap:13px">
 <div class="panel"><div class="ph"><h2 id="hAppearance"></h2><span class="grow"></span><span class="n" id="themeCount">—</span></div>
@@ -462,9 +484,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <div class="sws themes" id="stThemes"></div>
 <div class="crow"><div class="clab"><span id="lbAccent"></span><b id="stAccVal">—</b></div><div class="accents" id="stAccents"></div><input type="color" id="stAcc"></div>
 <div class="crow"><div class="clab"><span id="lbBg"></span><b id="stBgVal">—</b></div><div class="accents" id="stBgs"></div><input type="color" id="stBg"></div>
-<div class="tog"><span id="lbAutoSurf"></span><button type="button" class="sw" data-act="th" data-k="autoSurf"></button></div>
+<div class="tog"><span id="lbAutoSurf"></span><button type="button" class="sw" data-act="th" data-k="autoSurf" aria-label="autoSurf"></button></div>
 <div class="crow" id="surfRow"><div class="clab"><span id="lbPanel"></span></div><input type="color" id="stSurf"></div>
-<div class="tog"><span id="lbAutoText"></span><button type="button" class="sw" data-act="th" data-k="autoText"></button></div>
+<div class="tog"><span id="lbAutoText"></span><button type="button" class="sw" data-act="th" data-k="autoText" aria-label="autoText"></button></div>
 <div class="crow" id="textRow"><div class="clab"><span id="lbText"></span></div><input type="color" id="stText"></div>
 </div></div>
 <div class="panel"><div class="ph"><h2 id="hBoard"></h2><span class="grow"></span><span class="n" id="boardCount">—</span></div>
@@ -475,8 +497,8 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <div class="crow"><div class="clab"><span id="lbDark"></span></div><input type="color" id="stSqD"></div>
 </div>
 <div class="crow"><div class="clab"><span id="lbBoardSize"></span><b id="lblSize">640</b></div><input type="range" id="rSize" min="280" max="820" step="10" value="640"></div>
-<div class="tog"><span id="lbCoords"></span><button type="button" class="sw" data-act="th" data-k="coords"></button></div>
-<div class="tog"><span id="lbEvalBar"></span><button type="button" class="sw" data-act="th" data-k="evalBar"></button></div>
+<div class="tog"><span id="lbCoords"></span><button type="button" class="sw" data-act="th" data-k="coords" aria-label="coords"></button></div>
+<div class="tog"><span id="lbEvalBar"></span><button type="button" class="sw" data-act="th" data-k="evalBar" aria-label="evalBar"></button></div>
 </div></div>
 <div class="panel"><div class="ph"><h2 id="hPieces"></h2><span class="grow"></span><span class="n" id="pieceCount">—</span></div>
 <div class="pb ctl">
@@ -497,18 +519,19 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <div class="crow"><div class="clab"><span id="lbGrain"></span><b id="lblGrain">5%</b></div><input type="range" id="rGrain" min="0" max="15" step="1" value="5"></div>
 <div class="crow"><div class="clab"><span id="lbAnim"></span><b id="lblAnim">100%</b></div><input type="range" id="rAnim" min="0" max="200" step="10" value="100"></div>
 <div class="crow"><div class="clab"><span id="lbVol"></span><b id="lblVol">60%</b></div><input type="range" id="rVol" min="0" max="100" step="5" value="60"></div>
-<div class="crow"><div class="clab"><span id="lbDepth"></span><b id="lblDepth">12</b></div><input type="range" id="rDepth" min="3" max="18" step="1" value="12"></div>
+<div class="crow"><div class="clab"><span id="lbDepth"></span><b id="lblDepth">14</b></div><input type="range" id="rDepth" min="4" max="20" step="1" value="14"></div>
 <div class="crow"><div class="clab"><span id="lbThink"></span><b id="lblThink">2200</b></div><input type="range" id="rThink" min="300" max="6000" step="100" value="2200"></div>
+<div class="crow"><div class="clab"><span id="lbAnDepth"></span><b id="lblAnDepth">16</b></div><input type="range" id="rAnDepth" min="8" max="20" step="1" value="16"></div>
 <div class="crow"><div class="clab"><span id="lbTrade"></span><b id="lblTrade">70</b></div><input type="range" id="rTrade" min="0" max="150" step="5" value="70"></div>
-<div class="tog"><span id="lbPre"></span><button type="button" class="sw" data-act="th" data-k="premove"></button></div>
-<div class="tog"><span id="lbMotion"></span><button type="button" class="sw" data-act="th" data-k="motion"></button></div>
-<div class="tog"><span id="lbSound"></span><button type="button" class="sw" data-act="th" data-k="sound"></button></div>
-<div class="tog"><span id="lbFx"></span><button type="button" class="sw" data-act="th" data-k="dragFx"></button></div>
-<div class="tog" id="togDrag"><span id="lbDrag"></span><button type="button" class="sw" data-act="th" data-k="drag"></button></div>
+<div class="tog"><span id="lbPre"></span><button type="button" class="sw" data-act="th" data-k="premove" aria-label="premove"></button></div>
+<div class="tog"><span id="lbMotion"></span><button type="button" class="sw" data-act="th" data-k="motion" aria-label="motion"></button></div>
+<div class="tog"><span id="lbSound"></span><button type="button" class="sw" data-act="th" data-k="sound" aria-label="sound"></button></div>
+<div class="tog"><span id="lbFx"></span><button type="button" class="sw" data-act="th" data-k="dragFx" aria-label="fx"></button></div>
+<div class="tog" id="togDrag"><span id="lbDrag"></span><button type="button" class="sw" data-act="th" data-k="drag" aria-label="drag"></button></div>
 <div class="note" id="dragNote"></div>
-<div class="tog"><span id="lbAutoQ"></span><button type="button" class="sw" data-act="th" data-k="autoQueen"></button></div>
-<div class="tog"><span id="lbBook"></span><button type="button" class="sw" data-act="th" data-k="useBook"></button></div>
-<div class="tog"><span id="lbTactics"></span><button type="button" class="sw" data-act="th" data-k="tactics"></button></div>
+<div class="tog"><span id="lbAutoQ"></span><button type="button" class="sw" data-act="th" data-k="autoQueen" aria-label="autoQueen"></button></div>
+<div class="tog"><span id="lbBook"></span><button type="button" class="sw" data-act="th" data-k="useBook" aria-label="book"></button></div>
+<div class="tog"><span id="lbDeep"></span><button type="button" class="sw" data-act="th" data-k="deepReview" aria-label="deep"></button></div>
 <button type="button" class="btn w" data-act="bookReload"><svg class="ico"><use href="#i-refresh"/></svg><span id="btnBookReload"></span></button>
 </div></div>
 </div></div>
@@ -521,12 +544,12 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <div class="pb"><p class="hint" id="oDesc" style="margin-bottom:10px"></p><div class="omoves" id="oMoves"></div>
 <div class="frame" id="oFrame" style="margin:0 auto 11px"><div class="board" id="oboard"></div></div>
 <div class="ess" style="margin-bottom:9px">
-<button type="button" class="btn" data-act="onav" data-d="first"><svg class="ico"><use href="#i-first"/></svg></button>
-<button type="button" class="btn" data-act="onav" data-d="prev"><svg class="ico"><use href="#i-prev"/></svg></button>
-<button type="button" class="btn" data-act="onav" data-d="next"><svg class="ico"><use href="#i-next"/></svg></button>
-<button type="button" class="btn" data-act="onav" data-d="last"><svg class="ico"><use href="#i-last"/></svg></button>
+<button type="button" class="btn" data-act="onav" data-d="first" aria-label="first"><svg class="ico"><use href="#i-first"/></svg></button>
+<button type="button" class="btn" data-act="onav" data-d="prev" aria-label="prev"><svg class="ico"><use href="#i-prev"/></svg></button>
+<button type="button" class="btn" data-act="onav" data-d="next" aria-label="next"><svg class="ico"><use href="#i-next"/></svg></button>
+<button type="button" class="btn" data-act="onav" data-d="last" aria-label="last"><svg class="ico"><use href="#i-last"/></svg></button>
 <button type="button" class="btn" data-act="oauto" id="btnOAuto">▶</button>
-<button type="button" class="btn" data-act="oflip"><svg class="ico"><use href="#i-flip"/></svg></button>
+<button type="button" class="btn" data-act="oflip" aria-label="flip"><svg class="ico"><use href="#i-flip"/></svg></button>
 </div>
 <button type="button" class="btn pri w" data-act="oplay"><svg class="ico"><use href="#i-play"/></svg><span id="btnPlayHere"></span></button>
 </div></div></div>
@@ -538,21 +561,29 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 <div class="ess" style="margin-top:10px"><button type="button" class="btn pri" data-act="anPgn" id="btnAnPgn"></button><button type="button" class="btn" data-act="anCur" id="btnAnCur"></button></div>
 <div id="anProg" style="margin-top:10px;display:none"><div class="bar"><i id="anBar" style="width:0;background:linear-gradient(90deg,var(--a1),var(--a2))"></i></div><div class="hint mono" id="anTxt" style="margin-top:6px"></div></div>
 </div></div>
-<div class="panel"><div class="ph"><h2 id="hGraph"></h2><span class="grow"></span><span class="n" id="anAcc">—</span></div>
-<div class="pb"><svg class="graph" id="graph" viewBox="0 0 600 128" preserveAspectRatio="none"></svg><div class="glegend" id="anLegend"></div><div class="grid3" id="anSummary" style="margin-top:11px"></div></div></div>
+<div class="panel"><div class="ph"><h2 id="hAcc"></h2><span class="grow"></span><span class="n" id="anAcc">—</span></div>
+<div class="pb"><div class="acc2" id="accDials"></div>
+<div class="grid3" id="anSummary" style="margin-top:11px"></div></div></div>
 </div>
+<div class="panel" style="margin-top:13px"><div class="ph"><h2 id="hGraph"></h2><span class="grow"></span><span class="n" id="graphMode">%</span></div>
+<div class="pb"><svg class="graph" id="graph" viewBox="0 0 600 132" preserveAspectRatio="none"></svg>
+<div class="ess" style="margin-top:9px"><button type="button" class="btn sm" data-act="graphToggle" id="btnGraph"></button><button type="button" class="btn sm" data-act="anExport"><svg class="ico"><use href="#i-dl"/></svg>PGN</button></div>
+<div class="glegend" id="anLegend"></div></div></div>
 <div class="panel" style="margin-top:13px"><div class="ph"><h2 id="hAnBoard"></h2><span class="grow"></span><span class="n" id="anStep">0/0</span></div>
 <div class="pb">
+<div class="wbar" id="anWbar" style="margin-bottom:10px"><i id="anWfill" style="width:50%"></i><span></span></div>
 <div class="frame" id="anFrame" style="margin:0 auto 12px"><div class="board" id="anBoard"></div></div>
 <div class="ess" style="max-width:560px;margin:0 auto">
-<button type="button" class="btn" data-act="anNav" data-d="first"><svg class="ico"><use href="#i-first"/></svg></button>
-<button type="button" class="btn" data-act="anNav" data-d="prev"><svg class="ico"><use href="#i-prev"/></svg></button>
+<button type="button" class="btn" data-act="anNav" data-d="first" aria-label="first"><svg class="ico"><use href="#i-first"/></svg></button>
+<button type="button" class="btn" data-act="anNav" data-d="prev" aria-label="prev"><svg class="ico"><use href="#i-prev"/></svg></button>
 <button type="button" class="btn pri" data-act="anPlay" id="btnAnPlay" style="flex:2"></button>
-<button type="button" class="btn" data-act="anNav" data-d="next"><svg class="ico"><use href="#i-next"/></svg></button>
-<button type="button" class="btn" data-act="anNav" data-d="last"><svg class="ico"><use href="#i-last"/></svg></button>
-</div></div></div>
-<div class="panel" style="margin-top:13px"><div class="ph"><h2 id="hAnMoves"></h2><span class="grow"></span><button type="button" class="btn sm" data-act="anExport"><svg class="ico"><use href="#i-dl"/></svg>PGN</button></div>
-<div class="pb tblwrap" style="max-height:330px"><table class="tbl"><thead><tr><th>№</th><th id="thW"></th><th id="thEw"></th><th id="thB"></th><th id="thEb"></th><th id="thLoss"></th></tr></thead><tbody id="anRows"></tbody></table></div></div>
+<button type="button" class="btn" data-act="anNav" data-d="next" aria-label="next"><svg class="ico"><use href="#i-next"/></svg></button>
+<button type="button" class="btn" data-act="anNav" data-d="last" aria-label="last"><svg class="ico"><use href="#i-last"/></svg></button>
+</div>
+<div class="bestline" id="anBest" style="max-width:640px;margin:11px auto 0"></div>
+</div></div>
+<div class="panel" style="margin-top:13px"><div class="ph"><h2 id="hReview"></h2><span class="grow"></span><span class="n" id="rvCount">0</span></div>
+<div class="pb"><div class="rvlist" id="rvList"></div></div></div>
 </section>
 <section class="screen" id="s-games">
 <div class="panel stg"><div class="ph"><svg class="ico" style="color:var(--a1)"><use href="#i-lib"/></svg><h2 id="hGames"></h2><span class="grow"></span><span class="n" id="gCount">0</span></div>
@@ -616,13 +647,13 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 </div>
 <div id="profBody" style="display:none">
 <div class="grid2 stg">
-<div class="panel"><div class="ph"><button type="button" class="ib" id="pBack" data-act="profBack" style="display:none"><svg class="ico"><use href="#i-prev"/></svg></button><svg class="ico" style="color:var(--a1)"><use href="#i-user"/></svg><h2 id="hProf2"></h2><span class="grow"></span><button type="button" class="btn sm" data-act="profEdit" data-own="1"><svg class="ico"><use href="#i-edit"/></svg></button></div>
+<div class="panel"><div class="ph"><button type="button" class="ib" id="pBack" data-act="profBack" style="display:none" aria-label="back"><svg class="ico"><use href="#i-prev"/></svg></button><svg class="ico" style="color:var(--a1)"><use href="#i-user"/></svg><h2 id="hProf2"></h2><span class="grow"></span><button type="button" class="btn sm" data-act="profEdit" data-own="1"><svg class="ico"><use href="#i-edit"/></svg></button></div>
 <div class="pb">
 <div style="display:flex;gap:13px;align-items:center;margin-bottom:12px"><div class="avabig" id="pAva">♞</div>
 <div style="min-width:0"><div style="font-size:calc(19px*var(--fs));font-weight:800" id="pName"></div>
 <div class="mono" style="color:var(--a1);font-size:13px">ELO <b id="pElo">300</b> · <span id="pTitle"></span></div><div class="hint" id="pMeta"></div></div></div>
 <p class="hint" id="pBio" style="margin-bottom:11px"></p>
-<div class="ess" style="margin-bottom:11px" data-own="1"><button type="button" class="btn" data-act="avaPickFile"><svg class="ico"><use href="#i-img"/></svg></button><button type="button" class="btn" data-act="avaClear"><svg class="ico"><use href="#i-x"/></svg></button></div>
+<div class="ess" style="margin-bottom:11px" data-own="1"><button type="button" class="btn" data-act="avaPickFile" aria-label="avatar"><svg class="ico"><use href="#i-img"/></svg></button><button type="button" class="btn" data-act="avaClear" aria-label="clear"><svg class="ico"><use href="#i-x"/></svg></button></div>
 <svg id="spark" viewBox="0 0 300 34" preserveAspectRatio="none" style="width:100%;height:34px;display:block"></svg>
 <div class="grid3" style="margin-top:11px" id="pStats"></div><div class="grid3" style="margin-top:9px" id="pRatings"></div>
 <div class="note" id="ratingNote" style="margin-top:11px"></div>
@@ -639,7 +670,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 </main>
 <div id="dragLayer"></div>
 <div class="scrim" id="scrim" data-act="closeDrawer"></div>
-<aside class="drawer" id="drawer"><div class="dh"><h3 id="dTitle" style="font-size:14px;flex:1"></h3><button type="button" class="ib" data-act="closeDrawer"><svg class="ico"><use href="#i-x"/></svg></button></div><div class="db" id="dBody"></div></aside>
+<aside class="drawer" id="drawer"><div class="dh"><h3 id="dTitle" style="font-size:14px;flex:1"></h3><button type="button" class="ib" data-act="closeDrawer" aria-label="close"><svg class="ico"><use href="#i-x"/></svg></button></div><div class="db" id="dBody"></div></aside>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toasts" id="toasts"></div>
 <div id="disclaimer"><div class="dbox"><h3 id="discT"></h3><ul id="discList"></ul><div class="df" id="discHint"></div></div></div>
@@ -648,8 +679,8 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--a1);cursor:pointe
 var drawPending=false;
 const NL=String.fromCharCode(10),NL_RE=/\r?\n/,TAB=String.fromCharCode(9);
 const I18N={
-ru:{home:"Меню",play:"Игра",pult:"Пульт",open:"Дебюты",analyze:"Разбор",games:"Партии",profile:"Профиль",online:"Онлайн",lead:"Лидеры",engine:"Движок",close:"Закрыть",save:"Сохранить",cancel:"Отмена",undo:"Отменить ход",reset:"Сброс",random:"Случайно",export:"Экспорт",import:"Импорт",copy:"Копировать",copied:"Скопировано",search:"Поиск",free:"100% бесплатно",guest:"Гость",playMenu:"Играть",playMenuS:"С ботом или по сети — выберите режим",playBot:"С ботом",playNet:"По сети",playBots:"Играть с ботами",botsT:"Боты",anPlay:"Проиграть",anPause:"Пауза",newGame:"Новая партия",mode:"Режим",vsBot:"🤖 Против Vorty",selfPlay:"🤝 Сам с собой",watch:"👁 Vorty vs Vorty",color:"Ваш цвет",white:"Белые",black:"Чёрные",rnd:"Случайно",time:"Контроль времени",start:"Начать партию",yourTurn:"Ваш ход",botThink:"Vorty думает",oppThink:"Соперник думает",paused:"Пауза",pausedLong:"Часы остановлены, Vorty не ходит. Партия ждёт вас.",resume:"Продолжить",resign:"Сдаться",draw:"Ничья",hint:"Подсказка",flip:"Перевернуть",moves:"Ходы",check:"Шах!",mateW:"Мат! Победа белых",mateB:"Мат! Победа чёрных",stale:"Пат — ничья",d50:"Ничья: правило 50 ходов",dRep:"Ничья: троекратное повторение",dMat:"Ничья: недостаточно материала",timeout:"Время вышло",resignedS:"Партия сдана",agreedDraw:"Ничья по соглашению",noMoves:"Нет ходов",undone:"Ход отменён",offerSent:"Ничья предложена — соперник думает",offerAuto:"Предложение снято: соперник сделал ход",appearance:"Тема сайта",accent:"Акцент",bg:"Цвет заднего фона",autoSurf:"🎨 Панели от фона автоматически",panelC:"Цвет панелей",autoText:"🔤 Текст автоматически",textC:"Цвет текста",board:"Доска",lightSq:"Светлые клетки",darkSq:"Тёмные клетки",boardSize:"Размер доски в партии",pieces:"Фигуры",whiteP:"Белые фигуры",blackP:"Чёрные фигуры",outline:"Обводка",pScale:"Размер фигур",iface:"Интерфейс и атмосфера",fontS:"Масштаб текста",radius:"Скругление углов",glow:"Свечение",grain:"Зерно фона",anim:"Скорость анимации",vol:"Громкость",depth:"Глубина поиска",think:"Время на ход, мс",trade:"Тяга к разменам",premove:"⇢ Преход (ход заранее)",coords:"🔤 Координаты на доске",evalBar:"📊 Полоса оценки",autoQ:"♛ Авто-ферзь",bookOn:"Дебютная книга",tactics:"🛡 Тактический контроль",dragM:"🖐 Перетаскивание мышью",dragTouch:"На телефоне перетаскивание отключено: конфликтует с прокруткой. Ходите двумя касаниями.",dragMouse:"Перетаскивание работает мышью: зажмите фигуру и тяните.",lang:"Язык интерфейса",preview:"Живой предпросмотр",previewNote:"Начальная позиция. Доска выглядит точно как в партии — та же рамка, клетки, фигуры и координаты.",contrast:"Контраст текста",locked:"У вас нет нужных прав для использования этой функции",ownerNeed:"Войдите в сетевой аккаунт владельца",nickReserved:"Этот ник зарезервирован",onlineT:"Онлайн-подбор",windowR:"Разброс по рейтингу",anyRange:"любой рейтинг",wAny:"Любая",category:"Категория времени",bullet:"Пуля",blitz:"Блиц",rapid:"Рапид",classical:"Классика",rated:"Рейтинговая",unrated:"Без рейтинга",findGame:"Найти игру",createP:"Создать профиль",name:"Имя игрока",avatar:"Аватар",upload:"Загрузить свою картинку",removeImg:"Убрать картинку",imgHint:"JPG, PNG, WebP или GIF до 8 МБ. Обрежется по центру до 160×160 и сохранится.",country:"Страна",bio:"О себе",signIn:"Войти",signOut:"Сменить профиль",delProf:"Удалить профиль",editP:"Изменить",profilesHere:"Профили на этом устройстве",noProfiles:"Пока нет ни одного профиля.",rating:"Рейтинг",wins:"Победы",losses:"Поражения",draws:"Ничьи",gamesN:"Партий",avgAcc:"Ср. точность",streak:"Серия",achv:"Достижения",recent:"Последние партии",library:"Библиотека партий",result:"Результат",date:"Дата",opponent:"Соперник",accuracy:"Точность",opening:"Дебют",note:"Заметка",saveNote:"Сохранить заметку",toBoard:"На доску",analyzeThis:"Разобрать",deleted:"Удалено партий",selected:"выбрано",emptyG:"Партий пока нет.",analyzeT:"Разбор партии",pastePgn:"Вставьте PGN или разберите текущую партию. Каждый ход сравнивается с лучшим ходом Vorty.",anPgn:"Разобрать PGN",anCur:"Текущую партию",analyzing:"идёт",graph:"График оценки",anBoard:"Просмотр партии",brilliant:"Бриллиантовый",excellent:"Блестящий",best:"Лучший ход",good:"Хороший ход",decent:"Неплохой ход",theory:"Теоретический ход",inacc:"Неточность",mistake:"Ошибка",blunder:"Зевок",forced:"Вынужденный",needPgn:"Вставьте PGN",noGame:"Сначала сыграйте партию",openingsT:"Изучение дебютов",asWhite:"За белых",asBlack:"За чёрных",playHere:"Играть отсюда",pm:"Преход",pmSet:"Преход записан",pmCanceled:"Преход отменён",pmIllegal:"Преход невозможен — отменён",hideResign:"Соперник свернул партию — сдача",youResigned:"Вы свернули партию — сдача",oppResigned:"Соперник сдался — ваша победа",youWin:"Победа!",youLose:"Поражение",drawResult:"Ничья",drawIncoming:"Соперник предлагает ничью",accept:"Принять",decline:"Отклонить",drawAccepted:"Ничья принята",oppDeclined:"Соперник отклонил ничью",botAccepted:"Vorty принял ничью",botDeclined:"Vorty моментально отклонил ничью — он выигрывает",matched:"Соперник найден",bookReady:"Книга готова",bookMissing:"Файлы книги не загрузились — Vorty играет поиском",bookLines:"линий",bookFiles:"файлов",bookReload:"Перезагрузить книгу",ready:"Готово",demo:"демо",newest:"Сначала новые",oldest:"Сначала старые",byAcc:"По точности",byLen:"По длине",manual:"Свой порядок",allRes:"Любой результат",vAll:"Все",vWins:"Победы",vClean:"Точность >85%",vWeek:"За неделю",loss:"Потеря",evalT:"Оценка",done:"готово",saveFilter:"Сохранить фильтр",tagline:"Начинающий шахматный проект. Полностью бесплатный и настраивается под себя целиком: цвета сайта, фон, доска, фигуры, аватар.",themesN:"тем",boardsN:"досок",piecesN:"фигур",continueG:"Продолжить партию",pausedS:"на паузе · часы стоят",runningS:"партия идёт",mouseHint:"🖱 Зажмите фигуру и тяните либо нажмите на неё, потом на клетку.",touchHint:"📱 Тап по фигуре → тап по клетке. Перетаскивание на телефоне отключено.",pauseHint:"⏸ Выход в меню или на другую вкладку ставит партию на паузу: часы стоят, Vorty не ходит.",imgBad:"Нужна картинка: JPG, PNG, WebP или GIF",imgBig:"Файл больше 8 МБ",nameShort:"Имя минимум 2 символа",nameTaken:"Такое имя уже есть",restored:"Восстановлено",achA:"Первая победа",achB:"Без зевков",achC:"Знаток теории",achD:"Три победы",achE:"Серия из трёх",achF:"Марафон",achG:"Рейтинг 400",achH:"Свой стиль",discT:"⚠️ Добро пожаловать в VoChess",disc1:"Проект начинающий: рейтинг может отниматься и постоянно меняться.",disc2:"В разделе «Дебюты» возможны ошибки.",disc3:"За читерство и нечестную накрутку рейтинг сбрасывается до 100.",disc4:"Популярные шахматисты могут получить свой ник и титул — напишите тикет с доказательством.",discHint:"Закроется через 2.5 сек · нажмите, чтобы закрыть",cPult:"Пульт и настройки",cPultS:"Темы, фон, доска, фигуры, язык, звук и поведение — всё в одном месте.",cOpen:"Дебюты",cOpenS:"20 дебютов с кодами ECO, точными линиями и объяснением каждого хода.",cAn:"Разбор партии",cAnS:"Вставьте PGN — получите оценку каждого хода, график и точность.",cProf:"Профиль",cProfS:"Свой аватар картинкой, ник, рейтинг, статистика и достижения.",cGames:"Библиотека партий",cGamesS:"Поиск, фильтры, заметки, разбор, свой порядок и удаление с отменой.",cLead:"Лидеры",cLeadS:"Все игроки и их рейтинг во всех режимах.",leadT:"Лидеры",players:"игроков",you:"это вы",ldEmpty:"Игроков пока нет.",ldByName:"По имени",owner:"Владелец",engineT:"Движок",engPlayer:"Игрок",engCat:"Категория",engElo:"Новый рейтинг",engApply:"Применить",engReset:"Сброс 300",engMax:"Макс 3500",engTable:"Все игроки",engName:"Игрок",applied:"Рейтинг обновлён",engPick:"Выбрать",cEng:"Движок",cEngS:"Панель владельца: рейтинги игроков."},
-en:{home:"Menu",play:"Play",pult:"Console",open:"Openings",analyze:"Analysis",games:"Games",profile:"Profile",online:"Online",lead:"Leaders",engine:"Engine",close:"Close",save:"Save",cancel:"Cancel",undo:"Undo move",reset:"Reset",random:"Random",export:"Export",import:"Import",copy:"Copy",copied:"Copied",search:"Search",free:"100% free",guest:"Guest",playMenu:"Play",playMenuS:"Against the bot or online — pick a mode",playBot:"Vs bot",playNet:"Online",playBots:"Play vs bots",botsT:"Bots",anPlay:"Play through",anPause:"Pause",newGame:"New game",mode:"Mode",vsBot:"🤖 vs Vorty",selfPlay:"🤝 Play yourself",watch:"👁 Vorty vs Vorty",color:"Your colour",white:"White",black:"Black",rnd:"Random",time:"Time control",start:"Start game",yourTurn:"Your turn",botThink:"Vorty is thinking",oppThink:"Opponent is thinking",paused:"Paused",pausedLong:"Clock stopped, Vorty is waiting. The game is on hold for you.",resume:"Resume",resign:"Resign",draw:"Draw",hint:"Hint",flip:"Flip",moves:"Moves",check:"Check!",mateW:"Checkmate! White wins",mateB:"Checkmate! Black wins",stale:"Stalemate — draw",d50:"Draw: 50-move rule",dRep:"Draw: threefold repetition",dMat:"Draw: insufficient material",timeout:"Time out",resignedS:"Game resigned",agreedDraw:"Draw by agreement",noMoves:"No moves",undone:"Move undone",offerSent:"Draw offered — opponent is thinking",offerAuto:"Offer withdrawn: the opponent moved",appearance:"Site theme",accent:"Accent",bg:"Background colour",autoSurf:"🎨 Derive panels from background",panelC:"Panel colour",autoText:"🔤 Automatic text colour",textC:"Text colour",board:"Board",lightSq:"Light squares",darkSq:"Dark squares",boardSize:"Board size in game",pieces:"Pieces",whiteP:"White pieces",blackP:"Black pieces",outline:"Outline",pScale:"Piece size",iface:"Interface & atmosphere",fontS:"Text scale",radius:"Corner radius",glow:"Glow",grain:"Background grain",anim:"Animation speed",vol:"Volume",depth:"Search depth",think:"Time per move, ms",trade:"Trade appetite",premove:"⇢ Premove",coords:"🔤 Board coordinates",evalBar:"📊 Evaluation bar",autoQ:"♛ Auto-queen",bookOn:"Opening book",tactics:"🛡 Tactical check",dragM:"🖐 Mouse dragging",dragTouch:"Dragging is disabled on phones: it fights with scrolling. Use two taps.",dragMouse:"Dragging works with a mouse: hold a piece and drag.",lang:"Interface language",preview:"Live preview",previewNote:"Starting position. The board looks exactly like in a game — same frame, squares, pieces and coordinates.",contrast:"Text contrast",locked:"You do not have the required permissions to use this feature",ownerNeed:"Sign in with the owner network account",nickReserved:"This nickname is reserved",onlineT:"Online matchmaking",windowR:"Rating spread",anyRange:"any rating",wAny:"Any",category:"Time category",bullet:"Bullet",blitz:"Blitz",rapid:"Rapid",classical:"Classical",rated:"Rated",unrated:"Unrated",findGame:"Find game",createP:"Create profile",name:"Player name",avatar:"Avatar",upload:"Upload your own picture",removeImg:"Remove picture",imgHint:"JPG, PNG, WebP or GIF up to 8 MB. Centre-cropped to 160×160 and stored.",country:"Country",bio:"About you",signIn:"Sign in",signOut:"Switch profile",delProf:"Delete profile",editP:"Edit",profilesHere:"Profiles on this device",noProfiles:"No profiles yet.",rating:"Rating",wins:"Wins",losses:"Losses",draws:"Draws",gamesN:"Games",avgAcc:"Avg accuracy",streak:"Streak",achv:"Achievements",recent:"Recent games",library:"Game library",result:"Result",date:"Date",opponent:"Opponent",accuracy:"Accuracy",opening:"Opening",note:"Note",saveNote:"Save note",toBoard:"To board",analyzeThis:"Analyse",deleted:"Games deleted",selected:"selected",emptyG:"No games yet.",analyzeT:"Game analysis",pastePgn:"Paste a PGN or analyse the current game. Every move is compared with Vorty's best move.",anPgn:"Analyse PGN",anCur:"Current game",analyzing:"running",graph:"Evaluation graph",anBoard:"Game view",brilliant:"Brilliant",excellent:"Excellent",best:"Best move",good:"Good move",decent:"Decent move",theory:"Theoretical move",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",forced:"Forced",needPgn:"Paste a PGN",noGame:"Play a game first",openingsT:"Opening study",asWhite:"As White",asBlack:"As Black",playHere:"Play from here",pm:"Premove",pmSet:"Premove queued",pmCanceled:"Premove cancelled",pmIllegal:"Premove illegal — cancelled",hideResign:"Opponent minimised the game — resigned",youResigned:"You minimised the game — resigned",oppResigned:"Opponent resigned — you win",youWin:"Victory!",youLose:"Defeat",drawResult:"Draw",drawIncoming:"Opponent offers a draw",accept:"Accept",decline:"Decline",drawAccepted:"Draw accepted",oppDeclined:"Opponent declined the draw",botAccepted:"Vorty accepted the draw",botDeclined:"Vorty instantly declined — it is winning",matched:"Opponent found",bookReady:"Book ready",bookMissing:"Book files failed to load — Vorty plays by search",bookLines:"lines",bookFiles:"files",bookReload:"Reload book",ready:"Ready",demo:"demo",newest:"Newest first",oldest:"Oldest first",byAcc:"By accuracy",byLen:"By length",manual:"Custom order",allRes:"Any result",vAll:"All",vWins:"Wins",vClean:"Accuracy >85%",vWeek:"This week",loss:"Loss",evalT:"Eval",done:"done",saveFilter:"Save filter",tagline:"A young chess project. Completely free and fully customisable: site colours, background, board, pieces, avatar.",themesN:"themes",boardsN:"boards",piecesN:"piece sets",continueG:"Continue game",pausedS:"paused · clock stopped",runningS:"game running",mouseHint:"🖱 Hold a piece and drag, or tap it and then the target square.",touchHint:"📱 Tap a piece → tap a square. Dragging is disabled on phones.",pauseHint:"⏸ Leaving to the menu or another tab pauses the game: the clock stops and Vorty waits.",imgBad:"Need an image: JPG, PNG, WebP or GIF",imgBig:"File is larger than 8 MB",nameShort:"Name needs at least 2 characters",nameTaken:"That name already exists",restored:"Restored",achA:"First win",achB:"No blunders",achC:"Theory expert",achD:"Three wins",achE:"Streak of three",achF:"Marathon",achG:"Rating 400",achH:"Own style",discT:"⚠️ Welcome to VoChess",disc1:"This is a young project: rating may be deducted and keep changing.",disc2:"The Openings section may contain mistakes.",disc3:"Cheating or unfair rating boosting resets your rating to 100.",disc4:"Popular chess players can claim their nickname and title — send a ticket with proof.",discHint:"Closes in 2.5 s · tap to close",cPult:"Console & settings",cPultS:"Themes, background, board, pieces, language, sound and behaviour — all in one place.",cOpen:"Openings",cOpenS:"20 openings with ECO codes, verified lines and an explanation for every move.",cAn:"Game analysis",cAnS:"Paste a PGN — get a verdict for every move, a graph and accuracy.",cProf:"Profile",cProfS:"Your own picture avatar, nickname, rating, stats and achievements.",cGames:"Game library",cGamesS:"Search, filters, notes, analysis, custom order and delete with undo.",cLead:"Leaders",cLeadS:"All players and their rating in every mode.",leadT:"Leaders",players:"players",you:"this is you",ldEmpty:"No players yet.",ldByName:"By name",owner:"Owner",engineT:"Engine",engPlayer:"Player",engCat:"Category",engElo:"New rating",engApply:"Apply",engReset:"Reset 300",engMax:"Max 3500",engTable:"All players",engName:"Player",applied:"Rating updated",engPick:"Select",cEng:"Engine",cEngS:"Owner console: player ratings."}
+ru:{home:"Меню",play:"Игра",pult:"Пульт",open:"Дебюты",analyze:"Разбор",games:"Партии",profile:"Профиль",online:"Онлайн",lead:"Лидеры",engine:"Движок",close:"Закрыть",save:"Сохранить",cancel:"Отмена",undo:"Отменить ход",reset:"Сброс",random:"Случайно",export:"Экспорт",import:"Импорт",copy:"Копировать",copied:"Скопировано",search:"Поиск",free:"100% бесплатно",guest:"Гость",playMenu:"Играть",playMenuS:"С ботом или по сети — выберите режим",playBot:"С ботом",playNet:"По сети",playBots:"Играть с ботами",botsT:"Боты",anPlay:"Проиграть",anPause:"Пауза",newGame:"Новая партия",mode:"Режим",vsBot:"🤖 Против Vorty",selfPlay:"🤝 Сам с собой",watch:"👁 Vorty vs Vorty",color:"Ваш цвет",white:"Белые",black:"Чёрные",rnd:"Случайно",time:"Контроль времени",start:"Начать партию",yourTurn:"Ваш ход",botThink:"Vorty думает",oppThink:"Соперник думает",paused:"Пауза",pausedLong:"Часы остановлены, Vorty не ходит. Партия ждёт вас.",resume:"Продолжить",resign:"Сдаться",draw:"Ничья",hint:"Подсказка",flip:"Перевернуть",moves:"Ходы",check:"Шах!",mateW:"Мат! Победа белых",mateB:"Мат! Победа чёрных",stale:"Пат — ничья",d50:"Ничья: правило 50 ходов",dRep:"Ничья: троекратное повторение",dMat:"Ничья: недостаточно материала",timeout:"Время вышло",resignedS:"Партия сдана",agreedDraw:"Ничья по соглашению",noMoves:"Нет ходов",undone:"Ход отменён",offerSent:"Ничья предложена — соперник думает",offerAuto:"Предложение снято: соперник сделал ход",appearance:"Тема сайта",accent:"Акцент",bg:"Цвет заднего фона",autoSurf:"🎨 Панели от фона автоматически",panelC:"Цвет панелей",autoText:"🔤 Текст автоматически",textC:"Цвет текста",board:"Доска",lightSq:"Светлые клетки",darkSq:"Тёмные клетки",boardSize:"Размер доски в партии",pieces:"Фигуры",whiteP:"Белые фигуры",blackP:"Чёрные фигуры",outline:"Обводка",pScale:"Размер фигур",iface:"Интерфейс и атмосфера",fontS:"Масштаб текста",radius:"Скругление углов",glow:"Свечение",grain:"Зерно фона",anim:"Скорость анимации",vol:"Громкость",depth:"Глубина игры",think:"Время на ход, мс",anDepth:"Глубина разбора",trade:"Тяга к разменам",premove:"⇢ Преход (ход заранее)",coords:"🔤 Координаты на доске",evalBar:"📊 Полоса оценки",autoQ:"♛ Авто-ферзь",bookOn:"Дебютная книга",deepReview:"🔬 Глубокая перепроверка ошибок",dragM:"🖐 Перетаскивание мышью",dragTouch:"На телефоне перетаскивание отключено: конфликтует с прокруткой. Ходите двумя касаниями.",dragMouse:"Перетаскивание работает мышью: зажмите фигуру и тяните.",lang:"Язык интерфейса",preview:"Живой предпросмотр",previewNote:"Начальная позиция. Доска выглядит точно как в партии — та же рамка, клетки, фигуры и координаты.",contrast:"Контраст текста",locked:"У вас нет нужных прав для использования этой функции",ownerNeed:"Войдите в сетевой аккаунт владельца",nickReserved:"Этот ник зарезервирован",onlineT:"Онлайн-подбор",windowR:"Разброс по рейтингу",anyRange:"любой рейтинг",wAny:"Любая",category:"Категория времени",bullet:"Пуля",blitz:"Блиц",rapid:"Рапид",classical:"Классика",rated:"Рейтинговая",unrated:"Без рейтинга",findGame:"Найти игру",createP:"Создать профиль",name:"Имя игрока",avatar:"Аватар",upload:"Загрузить свою картинку",removeImg:"Убрать картинку",imgHint:"JPG, PNG, WebP или GIF до 8 МБ. Обрежется по центру до 160×160 и сохранится.",country:"Страна",bio:"О себе",signIn:"Войти",signOut:"Сменить профиль",delProf:"Удалить профиль",editP:"Изменить",profilesHere:"Профили на этом устройстве",noProfiles:"Пока нет ни одного профиля.",rating:"Рейтинг",wins:"Победы",losses:"Поражения",draws:"Ничьи",gamesN:"Партий",avgAcc:"Ср. точность",streak:"Серия",achv:"Достижения",recent:"Последние партии",library:"Библиотека партий",result:"Результат",date:"Дата",opponent:"Соперник",accuracy:"Точность",opening:"Дебют",note:"Заметка",saveNote:"Сохранить заметку",toBoard:"На доску",analyzeThis:"Разобрать",deleted:"Удалено партий",selected:"выбрано",emptyG:"Партий пока нет.",analyzeT:"Разбор партии",pastePgn:"Вставьте PGN или разберите текущую партию. Быстрый проход по всем ходам, затем глубокая перепроверка ошибок на глубине 16.",anPgn:"Разобрать PGN",anCur:"Текущую партию",analyzing:"идёт",pass1:"Быстрый проход",pass2:"Глубокая проверка",graph:"График преимущества",anBoard:"Просмотр партии",brilliant:"Бриллиантовый",great:"Отличный",excellent:"Превосходный",best:"Лучший ход",good:"Хороший ход",decent:"Неплохой ход",theory:"Теоретический ход",inacc:"Неточность",mistake:"Ошибка",blunder:"Зевок",miss:"Упущено",forced:"Вынужденный",needPgn:"Вставьте PGN",noGame:"Сначала сыграйте партию",openingsT:"Изучение дебютов",asWhite:"За белых",asBlack:"За чёрных",playHere:"Играть отсюда",pm:"Преход",pmSet:"Преход записан",pmCanceled:"Преход отменён",pmIllegal:"Преход невозможен — отменён",hideResign:"Соперник свернул партию — сдача",youResigned:"Вы свернули партию — сдача",oppResigned:"Соперник сдался — ваша победа",youWin:"Победа!",youLose:"Поражение",drawResult:"Ничья",drawIncoming:"Соперник предлагает ничью",accept:"Принять",decline:"Отклонить",drawAccepted:"Ничья принята",oppDeclined:"Соперник отклонил ничью",botAccepted:"Vorty принял ничью",botDeclined:"Vorty отклонил ничью — он выигрывает",matched:"Соперник найден",bookReady:"Книга готова",bookMissing:"Файлы книги не загрузились — Vorty играет поиском",bookLines:"линий",bookFiles:"файлов",bookReload:"Перезагрузить книгу",ready:"Готово",demo:"демо",newest:"Сначала новые",oldest:"Сначала старые",byAcc:"По точности",byLen:"По длине",manual:"Свой порядок",allRes:"Любой результат",vAll:"Все",vWins:"Победы",vClean:"Точность >85%",vWeek:"За неделю",loss:"Потеря",evalT:"Оценка",done:"готово",saveFilter:"Сохранить фильтр",tagline:"Шахматный проект с разбором уровня chess.com: вероятность выигрыша, точность по сторонам и глубокая перепроверка ошибок.",themesN:"тем",boardsN:"досок",piecesN:"фигур",continueG:"Продолжить партию",pausedS:"на паузе · часы стоят",runningS:"партия идёт",mouseHint:"🖱 Зажмите фигуру и тяните либо нажмите на неё, потом на клетку.",touchHint:"📱 Тап по фигуре → тап по клетке.",pauseHint:"⏸ Выход в меню ставит партию на паузу: часы стоят, Vorty не ходит.",imgBad:"Нужна картинка: JPG, PNG, WebP или GIF",imgBig:"Файл больше 8 МБ",nameShort:"Имя минимум 2 символа",nameTaken:"Такое имя уже есть",restored:"Восстановлено",achA:"Первая победа",achB:"Без зевков",achC:"Знаток теории",achD:"Три победы",achE:"Серия из трёх",achF:"Марафон",achG:"Рейтинг 400",achH:"Свой стиль",discT:"⚠️ Добро пожаловать в VoChess",disc1:"Проект начинающий: рейтинг может отниматься и постоянно меняться.",disc2:"В разделе «Дебюты» возможны ошибки.",disc3:"За читерство и нечестную накрутку рейтинг сбрасывается до 100.",disc4:"Популярные шахматисты могут получить свой ник и титул — напишите тикет с доказательством.",discHint:"Закроется через 2.5 сек · нажмите, чтобы закрыть",cPult:"Пульт и настройки",cPultS:"Темы, фон, доска, фигуры, язык, звук и глубина разбора.",cOpen:"Дебюты",cOpenS:"20 дебютов с кодами ECO, точными линиями и объяснением каждого хода.",cAn:"Разбор партии",cAnS:"Вероятность выигрыша, точность обеих сторон, категории ходов и глубокая проверка.",cProf:"Профиль",cProfS:"Свой аватар картинкой, ник, рейтинг, статистика и достижения.",cGames:"Библиотека партий",cGamesS:"Поиск, фильтры, заметки, разбор, свой порядок и удаление с отменой.",cLead:"Лидеры",cLeadS:"Все игроки и их рейтинг во всех режимах.",leadT:"Лидеры",players:"игроков",you:"это вы",ldEmpty:"Игроков пока нет.",ldByName:"По имени",owner:"Владелец",engineT:"Движок",engPlayer:"Игрок",engCat:"Категория",engElo:"Новый рейтинг",engApply:"Применить",engReset:"Сброс 300",engMax:"Макс 3500",engTable:"Все игроки",engName:"Игрок",applied:"Рейтинг обновлён",engPick:"Выбрать",cEng:"Движок",cEngS:"Панель владельца: рейтинги игроков.",hAcc:"Точность сторон",hReview:"Разбор по ходам",winChance:"Шанс победы",bestIs:"Лучший ход",playedIs:"Сыграно",pvLine:"Главная линия",noReview:"Разберите партию, чтобы увидеть разбор по ходам.",graphWin:"Шанс победы",graphCp:"Пешки",avgLoss:"Ср. потеря",acpl:"ACPL",movesReviewed:"ходов разобрано",deepDone:"глубоко проверено"},
+en:{home:"Menu",play:"Play",pult:"Console",open:"Openings",analyze:"Analysis",games:"Games",profile:"Profile",online:"Online",lead:"Leaders",engine:"Engine",close:"Close",save:"Save",cancel:"Cancel",undo:"Undo move",reset:"Reset",random:"Random",export:"Export",import:"Import",copy:"Copy",copied:"Copied",search:"Search",free:"100% free",guest:"Guest",playMenu:"Play",playMenuS:"Against the bot or online — pick a mode",playBot:"Vs bot",playNet:"Online",playBots:"Play vs bots",botsT:"Bots",anPlay:"Play through",anPause:"Pause",newGame:"New game",mode:"Mode",vsBot:"🤖 vs Vorty",selfPlay:"🤝 Play yourself",watch:"👁 Vorty vs Vorty",color:"Your colour",white:"White",black:"Black",rnd:"Random",time:"Time control",start:"Start game",yourTurn:"Your turn",botThink:"Vorty is thinking",oppThink:"Opponent is thinking",paused:"Paused",pausedLong:"Clock stopped, Vorty is waiting.",resume:"Resume",resign:"Resign",draw:"Draw",hint:"Hint",flip:"Flip",moves:"Moves",check:"Check!",mateW:"Checkmate! White wins",mateB:"Checkmate! Black wins",stale:"Stalemate — draw",d50:"Draw: 50-move rule",dRep:"Draw: threefold repetition",dMat:"Draw: insufficient material",timeout:"Time out",resignedS:"Game resigned",agreedDraw:"Draw by agreement",noMoves:"No moves",undone:"Move undone",offerSent:"Draw offered",offerAuto:"Offer withdrawn: the opponent moved",appearance:"Site theme",accent:"Accent",bg:"Background colour",autoSurf:"🎨 Derive panels from background",panelC:"Panel colour",autoText:"🔤 Automatic text colour",textC:"Text colour",board:"Board",lightSq:"Light squares",darkSq:"Dark squares",boardSize:"Board size in game",pieces:"Pieces",whiteP:"White pieces",blackP:"Black pieces",outline:"Outline",pScale:"Piece size",iface:"Interface & atmosphere",fontS:"Text scale",radius:"Corner radius",glow:"Glow",grain:"Background grain",anim:"Animation speed",vol:"Volume",depth:"Play depth",think:"Time per move, ms",anDepth:"Analysis depth",trade:"Trade appetite",premove:"⇢ Premove",coords:"🔤 Board coordinates",evalBar:"📊 Evaluation bar",autoQ:"♛ Auto-queen",bookOn:"Opening book",deepReview:"🔬 Deep re-check of errors",dragM:"🖐 Mouse dragging",dragTouch:"Dragging is disabled on phones. Use two taps.",dragMouse:"Dragging works with a mouse.",lang:"Interface language",preview:"Live preview",previewNote:"Starting position, exactly as in a game.",contrast:"Text contrast",locked:"You do not have the required permissions",ownerNeed:"Sign in with the owner network account",nickReserved:"This nickname is reserved",onlineT:"Online matchmaking",windowR:"Rating spread",anyRange:"any rating",wAny:"Any",category:"Time category",bullet:"Bullet",blitz:"Blitz",rapid:"Rapid",classical:"Classical",rated:"Rated",unrated:"Unrated",findGame:"Find game",createP:"Create profile",name:"Player name",avatar:"Avatar",upload:"Upload your own picture",removeImg:"Remove picture",imgHint:"JPG, PNG, WebP or GIF up to 8 MB.",country:"Country",bio:"About you",signIn:"Sign in",signOut:"Switch profile",delProf:"Delete profile",editP:"Edit",profilesHere:"Profiles on this device",noProfiles:"No profiles yet.",rating:"Rating",wins:"Wins",losses:"Losses",draws:"Draws",gamesN:"Games",avgAcc:"Avg accuracy",streak:"Streak",achv:"Achievements",recent:"Recent games",library:"Game library",result:"Result",date:"Date",opponent:"Opponent",accuracy:"Accuracy",opening:"Opening",note:"Note",saveNote:"Save note",toBoard:"To board",analyzeThis:"Analyse",deleted:"Games deleted",selected:"selected",emptyG:"No games yet.",analyzeT:"Game analysis",pastePgn:"Paste a PGN or analyse the current game. Fast pass over all moves, then a deep re-check of errors at depth 16.",anPgn:"Analyse PGN",anCur:"Current game",analyzing:"running",pass1:"Fast pass",pass2:"Deep check",graph:"Advantage graph",anBoard:"Game view",brilliant:"Brilliant",great:"Great",excellent:"Excellent",best:"Best move",good:"Good move",decent:"Decent move",theory:"Theoretical move",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",miss:"Miss",forced:"Forced",needPgn:"Paste a PGN",noGame:"Play a game first",openingsT:"Opening study",asWhite:"As White",asBlack:"As Black",playHere:"Play from here",pm:"Premove",pmSet:"Premove queued",pmCanceled:"Premove cancelled",pmIllegal:"Premove illegal — cancelled",hideResign:"Opponent minimised the game — resigned",youResigned:"You minimised the game — resigned",oppResigned:"Opponent resigned — you win",youWin:"Victory!",youLose:"Defeat",drawResult:"Draw",drawIncoming:"Opponent offers a draw",accept:"Accept",decline:"Decline",drawAccepted:"Draw accepted",oppDeclined:"Opponent declined the draw",botAccepted:"Vorty accepted the draw",botDeclined:"Vorty declined — it is winning",matched:"Opponent found",bookReady:"Book ready",bookMissing:"Book files failed to load",bookLines:"lines",bookFiles:"files",bookReload:"Reload book",ready:"Ready",demo:"demo",newest:"Newest first",oldest:"Oldest first",byAcc:"By accuracy",byLen:"By length",manual:"Custom order",allRes:"Any result",vAll:"All",vWins:"Wins",vClean:"Accuracy >85%",vWeek:"This week",loss:"Loss",evalT:"Eval",done:"done",saveFilter:"Save filter",tagline:"Chess project with chess.com-grade review: win probability, per-side accuracy and deep error re-checking.",themesN:"themes",boardsN:"boards",piecesN:"piece sets",continueG:"Continue game",pausedS:"paused · clock stopped",runningS:"game running",mouseHint:"🖱 Hold a piece and drag, or tap it and then the target square.",touchHint:"📱 Tap a piece → tap a square.",pauseHint:"⏸ Leaving to the menu pauses the game.",imgBad:"Need an image: JPG, PNG, WebP or GIF",imgBig:"File is larger than 8 MB",nameShort:"Name needs at least 2 characters",nameTaken:"That name already exists",restored:"Restored",achA:"First win",achB:"No blunders",achC:"Theory expert",achD:"Three wins",achE:"Streak of three",achF:"Marathon",achG:"Rating 400",achH:"Own style",discT:"⚠️ Welcome to VoChess",disc1:"This is a young project: rating may be deducted.",disc2:"The Openings section may contain mistakes.",disc3:"Cheating resets your rating to 100.",disc4:"Popular chess players can claim their nickname and title.",discHint:"Closes in 2.5 s · tap to close",cPult:"Console & settings",cPultS:"Themes, board, pieces, language, sound and analysis depth.",cOpen:"Openings",cOpenS:"20 openings with ECO codes and verified lines.",cAn:"Game analysis",cAnS:"Win probability, per-side accuracy, move categories and deep checking.",cProf:"Profile",cProfS:"Your own picture avatar, nickname, rating, stats.",cGames:"Game library",cGamesS:"Search, filters, notes, analysis, custom order.",cLead:"Leaders",cLeadS:"All players and their rating in every mode.",leadT:"Leaders",players:"players",you:"this is you",ldEmpty:"No players yet.",ldByName:"By name",owner:"Owner",engineT:"Engine",engPlayer:"Player",engCat:"Category",engElo:"New rating",engApply:"Apply",engReset:"Reset 300",engMax:"Max 3500",engTable:"All players",engName:"Player",applied:"Rating updated",engPick:"Select",cEng:"Engine",cEngS:"Owner console: player ratings.",hAcc:"Per-side accuracy",hReview:"Move-by-move review",winChance:"Win chance",bestIs:"Best move",playedIs:"Played",pvLine:"Main line",noReview:"Analyse a game to see the move-by-move review.",graphWin:"Win chance",graphCp:"Pawns",avgLoss:"Avg loss",acpl:"ACPL",movesReviewed:"moves reviewed",deepDone:"deeply checked"}
 };
 const LANGS={ru:"🇷🇺 Русский",en:"🇬🇧 English"};
 const COUNTRIES=["🇷🇺 Россия","🇺🇦 Україна","🇧🇾 Беларусь","🇰🇿 Қазақстан","🇺🇸 USA","🇬🇧 UK","🇩🇪 Deutschland","🇫🇷 France","🇪🇸 España","🇮🇹 Italia","🇵🇱 Polska","🇮🇳 India","🇨🇳 中国","🇯🇵 日本","🇰🇷 한국","🌍 Other"];
@@ -672,12 +703,12 @@ const BOARDS=[{id:'walnut',n:'Walnut',l:'#efd9b4',d:'#a97a52'},{id:'lichess',n:'
 const PSETS=[{id:'vo',n:'VoChess',kind:'svg',style:'grad'},{id:'flat',n:'Flat',kind:'svg',style:'flat'},{id:'outline',n:'Line',kind:'svg',style:'outline'},{id:'neo',n:'Geo',kind:'svg',style:'neo'},{id:'neoflat',n:'Geo Flat',kind:'svg',style:'neoflat'},{id:'glyph',n:'♞ Symbols',kind:'glyph'},{id:'cburnett',n:'cburnett',kind:'cdn'},{id:'alpha',n:'alpha',kind:'cdn'},{id:'merida',n:'merida',kind:'cdn'},{id:'pixel',n:'pixel',kind:'cdn'},{id:'maestro',n:'maestro',kind:'cdn'},{id:'leipzig',n:'leipzig',kind:'cdn'},{id:'chess7',n:'chess7',kind:'cdn'},{id:'staunty',n:'staunty',kind:'cdn'}];
 const ACCENTS=['#ffab2e','#ff7a18','#ff5247','#ff4f9a','#c084fc','#a78bfa','#7c3aed','#5b8cff','#31d7f0','#22d3ee','#2dd4bf','#9ede3f','#7fc93f','#f4bf30','#d4d4d8','#1f6feb'];
 const BGS=['#0b0908','#070a10','#070c08','#0a0714','#0d0708','#0a0c0d','#04101a','#100810','#100a06','#05100e','#0e0714','#060912','#0c0c0d','#1a1a1e','#efe6d6','#f4f4f2','#e8f3ee','#efeaf7','#f7ebe4','#ffffff'];
-const TDEF={theme:'espresso',acc:'#ffab2e',bg:'#0b0908',autoSurf:1,surf:'#1b1511',autoText:1,text:'#ece0ca',board:'walnut',sqL:'#efd9b4',sqD:'#a97a52',piece:'staunty',pcW:'#fffaf0',pcB:'#2a211a',pcO:'#4a3524',psc:93,fs:100,rad:12,glow:60,grain:5,anim:100,size:640,coords:1,evalBar:1,motion:1,sound:1,vol:60,dragFx:1,drag:1,autoQueen:1,useBook:1,tactics:1,premove:1,depth:12,think:2200,trade:70};
+const TDEF={theme:'espresso',acc:'#ffab2e',bg:'#0b0908',autoSurf:1,surf:'#1b1511',autoText:1,text:'#ece0ca',board:'walnut',sqL:'#efd9b4',sqD:'#a97a52',piece:'staunty',pcW:'#fffaf0',pcB:'#2a211a',pcO:'#4a3524',psc:93,fs:100,rad:12,glow:60,grain:5,anim:100,size:640,coords:1,evalBar:1,motion:1,sound:1,vol:60,dragFx:1,drag:1,autoQueen:1,useBook:1,tactics:1,premove:1,deepReview:1,depth:14,think:2200,anDepth:16,trade:70};
 let T=Object.assign({},TDEF);
 try{const r=localStorage.getItem('vo.theme');if(r)Object.assign(T,JSON.parse(r))}catch(e){}
-['premove','depth','think','trade'].forEach(k=>{if(T[k]===undefined)T[k]=TDEF[k]});
-if(!localStorage.getItem('vo.vorty2')){T.depth=12;T.think=2200;try{localStorage.setItem('vo.vorty2','1')}catch(e){}}
-if(T.depth<10)T.depth=12;if(T.think<1500)T.think=2200;
+['premove','depth','think','trade','anDepth','deepReview'].forEach(k=>{if(T[k]===undefined)T[k]=TDEF[k]});
+if(!localStorage.getItem('vo.v16')){T.depth=14;T.think=2200;T.anDepth=16;T.deepReview=1;try{localStorage.setItem('vo.v16','1')}catch(e){}}
+if(T.depth<10)T.depth=14;if(T.anDepth<10)T.anDepth=16;
 if(COARSE)T.drag=0;
 const saveT=()=>{try{localStorage.setItem('vo.theme',JSON.stringify(T))}catch(e){}};
 const SDEF={lang:null,mode:'bot',side:'w',tc:0,win:'50',cat:'blitz',rated:1};
@@ -701,15 +732,11 @@ var PST={1:[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,
 4:[0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
 5:[-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
 6:[-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20]};
+var EGP={1:[0,0,0,0,0,0,0,0,90,90,90,90,90,90,90,90,55,55,55,55,55,55,55,55,30,30,30,30,30,30,30,30,15,15,15,15,15,15,15,15,5,5,5,5,5,5,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};
 var KE=[-50,-40,-30,-20,-20,-30,-40,-50,-30,-20,-10,0,0,-10,-20,-30,-30,-10,20,30,30,20,-10,-30,-30,-10,30,40,40,30,-10,-30,-30,-10,30,40,40,30,-10,-30,-30,-10,20,30,30,20,-10,-30,-30,-30,0,0,0,0,-30,-30,-50,-30,-30,-30,-30,-30,-30,-50];
 var PASS=[0,8,16,28,48,80,120,0];
 var START=[12,10,11,13,14,11,10,12,9,9,9,9,9,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,3,2,4];
 var KM=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],DIAG=[[-1,-1],[-1,1],[1,-1],[1,1]],ORTH=[[-1,0],[1,0],[0,-1],[0,1]];
-var ZL=new Int32Array(793),ZH=new Int32Array(793);
-(function(){var s=123456789;function r(){s=(s^(s<<13))>>>0;s=(s^(s>>>17))>>>0;s=(s^(s<<5))>>>0;return s}for(var i=0;i<793;i++){ZL[i]=r();ZH[i]=r()&0xFFFFF}})();
-var TTS=1<<20,TTM=TTS-1;
-var ttK=new Float64Array(TTS),ttD=new Int8Array(TTS),ttS=new Int32Array(TTS),ttF=new Uint8Array(TTS),ttM=new Int32Array(TTS),ttA=new Uint8Array(TTS),ttG=1;
-var RED=[];for(var rd=0;rd<64;rd++){RED[rd]=new Int8Array(64);for(var rm=0;rm<64;rm++){var rv=(rd<3||rm<3)?0:Math.floor(0.75+Math.log(rd)*Math.log(rm)/2.4);RED[rd][rm]=rv>6?6:rv}}
 function pt(p){return p>8?p-8:p}function pc(p){return p>8?"b":(p>0?"w":null)}
 function sval(p){return pt(p)===6?10000:VAL[pt(p)]}
 function sqName(i){return "abcdefgh"[i%8]+(8-Math.floor(i/8))}
@@ -717,16 +744,9 @@ function sqIndex(s){return (8-parseInt(s[1],10))*8+(s.charCodeAt(0)-97)}
 function newPos(){return{b:new Int8Array(START),turn:"w",cas:{wK:1,wQ:1,bK:1,bQ:1},ep:-1,half:0,full:1}}
 function mk(s){return{b:new Int8Array(s.b),turn:s.turn,cas:{wK:s.cas.wK?1:0,wQ:s.cas.wQ?1:0,bK:s.cas.bK?1:0,bQ:s.cas.bQ?1:0},ep:s.ep,half:s.half||0,full:s.full||1}}
 function snap(p){return{b:Array.prototype.slice.call(p.b),turn:p.turn,cas:{wK:p.cas.wK,wQ:p.cas.wQ,bK:p.cas.bK,bQ:p.cas.bQ},ep:p.ep,half:p.half,full:p.full}}
-function key(p){var lo=0,hi=0,i,q,id,j;
-for(i=0;i<64;i++){q=p.b[i];if(!q)continue;id=q>8?q-3:q-1;j=id*64+i;lo^=ZL[j];hi^=ZH[j]}
-var c=(p.cas.wK?1:0)|(p.cas.wQ?2:0)|(p.cas.bK?4:0)|(p.cas.bQ?8:0);
-lo^=ZL[768+c];hi^=ZH[768+c];
-if(p.turn==="b"){lo^=ZL[784];hi^=ZH[784]}
-if(p.ep>=0){var f=p.ep%8;lo^=ZL[785+f];hi^=ZH[785+f]}
-return (hi>>>0)*4294967296+(lo>>>0)}
-function enc(m){return ((m.promotion||0)<<12)|(m.from<<6)|m.to}
-function dec(v){return{from:(v>>6)&63,to:v&63,promotion:(v>>12)&15}}
-function ttClear(){ttK.fill(0);ttD.fill(0);ttA.fill(0);ttG=1}
+function key(p){var lo=0,hi=0,i,q;for(i=0;i<64;i++){q=p.b[i];if(!q)continue;lo=(lo*31+q*7+i*13)>>>0;hi=(hi*17+q*11+i*29)>>>0}
+lo=(lo^(p.turn==="b"?0x9e37:0))>>>0;lo=(lo^(p.cas.wK*3+p.cas.wQ*5+p.cas.bK*7+p.cas.bQ*11))>>>0;
+if(p.ep>=0){lo=(lo^(p.ep+1)*2654435761)>>>0}return (hi>>>0)*4294967296+(lo>>>0)}
 function attacked(b,sq,by){var r=Math.floor(sq/8),c=sq%8,W=by==="w",pv=W?1:9,pd=W?1:-1,q,i,nr,nc,d,rr,cc,dr,dc;
 if(c>0){q=sq+pd*8-1;if(q>=0&&q<64&&b[q]===pv)return true}
 if(c<7){q=sq+pd*8+1;if(q>=0&&q<64&&b[q]===pv)return true}
@@ -793,146 +813,145 @@ for(i=0;i<M.length;i++){m=M[i];if(m.to!==to||pt(m.piece)!==Tp)continue;if(promo&
 if(head.length===1){if("abcdefgh".indexOf(head)>=0){if("abcdefgh"[m.from%8]!==head)continue}else if("12345678".indexOf(head)>=0){if(8-Math.floor(m.from/8)!==+head)continue}}
 else if(head.length===2&&sqName(m.from)!==head)continue;return m}return null}
 function c01(v){return v<0?0:v>1?1:v}
-function evalWhite(p,tw){var b=p.b,mg=0,eg=0,npm=0,wp=[0,0,0,0,0,0,0,0],bp=[0,0,0,0,0,0,0,0],wb=0,bb=0,i,q,Tp,W,idx,v,f,s,c,rr,df,ff,passed,own,open,semi,qq,sh,r2,r3,r4,mob=0,cen,mgW=0,mgB=0,pW=0,pB=0,k2=(tw==null?70:tw)/70;
-var wk=findKing(b,"w"),bk=findKing(b,"b"),dW=0,dB=0,tg,dr2,dc2,dist,wg,add;
+function evalWhite(p,tw){var b=p.b,mg=0,eg=0,npm=0,wp=[0,0,0,0,0,0,0,0],bp=[0,0,0,0,0,0,0,0],wb=0,bb=0,i,q,Tp,W,idx,v,f,s,c,rr,df,ff,passed,own,open,semi,qq,sh,r2,r3,r4,mob=0,mgW=0,mgB=0,pieceW=0,pieceB=0,k2=(tw==null?70:tw)/70;
+var wk=findKing(b,"w"),bk=findKing(b,"b"),dW=0,dB=0,pawW=0,pawB=0;
 for(i=0;i<64;i++){q=b[i];if(!q)continue;Tp=pt(q);W=pc(q)==="w";idx=W?i:(i^56);
-if(Tp!==1&&Tp!==6){npm+=VAL[Tp];if(W){pW++;mgW+=VAL[Tp]}else{pB++;mgB+=VAL[Tp]}}else if(Tp===1){if(W)mgW+=VAL[Tp];else mgB+=VAL[Tp]}
-v=VAL[Tp]+(Tp===6?0:PST[Tp][idx]);if(W){mg+=v;if(Tp===1)wp[i%8]++;if(Tp===3)wb++}else{mg-=v;if(Tp===1)bp[i%8]++;if(Tp===3)bb++}
-if(Tp===2||Tp===3){cen=(3.5-Math.abs(3.5-(i%8)))+(3.5-Math.abs(3.5-Math.floor(i/8)));mob+=W?cen*1.6:-cen*1.6}
-if(Tp!==6){tg=W?bk:wk;if(tg>=0){dr2=Math.abs((i>>3)-(tg>>3));dc2=Math.abs((i&7)-(tg&7));dist=dr2>dc2?dr2:dc2;
-if(dist<=2){wg=Tp===1?1:Tp===2?4:Tp===3?5:Tp===4?7:11;add=dist<=1?wg*3:wg;if(W)dB+=add;else dW+=add}}}}
-f=c01(1-npm/6200);if(wk>=0)eg+=KE[wk];if(bk>=0)eg-=KE[bk^56];s=mg*(1-f)+eg*f+mob;
+if(Tp!==1&&Tp!==6){npm+=VAL[Tp];if(W){pieceW++;mgW+=VAL[Tp]}else{pieceB++;mgB+=VAL[Tp]}}else if(Tp===1){if(W)mgW+=VAL[Tp];else mgB+=VAL[Tp]}
+v=VAL[Tp]+(Tp===6?0:PST[Tp][idx]);
+if(W){mg+=v;eg+=(Tp===1?VAL[1]+EGP[1][idx]:VAL[Tp]+PST[Tp][idx]);if(Tp===1)wp[i%8]++;if(Tp===3)wb++}
+else{mg-=v;eg-=(Tp===1?VAL[1]+EGP[1][idx]:VAL[Tp]+PST[Tp][idx]);if(Tp===1)bp[i%8]++;if(Tp===3)bb++}
+if(Tp===6)continue;
+var tg=W?bk:wk;
+if(tg>=0){var dr=Math.abs((i>>3)-(tg>>3)),dc=Math.abs((i&7)-(tg&7)),dist=dr>dc?dr:dc;
+if(dist<=2){var wg=Tp===1?1:Tp===2?4:Tp===3?5:Tp===4?7:11,ad=dist<=1?wg*3:wg;if(W)dB+=ad;else dW+=ad}}
+if(Tp===2||Tp===3||Tp===4||Tp===5){var cnt=0,ds=Tp===2?null:Tp===3?DIAG:Tp===4?ORTH:null;
+if(Tp===2){var off=[-17,-15,-10,-6,6,10,15,17];for(var z=0;z<8;z++){var u2=i+off[z];if(u2<0||u2>63)continue;if(Math.abs((u2>>3)-(i>>3))+Math.abs((u2&7)-(i&7))!==3)continue;if(!b[u2]||pc(b[u2])!==pc(q))cnt++}}
+else{for(var z2=0;z2<ds.length;z2++){var u3=i+ds[z2][0]*8+ds[z2][1];while(u3>=0&&u3<64){if(Math.abs((u3>>3)-Math.floor((u3-ds[z2][0]*8-ds[z2][1])/8))>1||Math.abs((u3&7)-((u3-ds[z2][0]*8-ds[z2][1])&7))>1)break;if(b[u3]){if(pc(b[u3])!==pc(q))cnt++;break}cnt++;u3+=ds[z2][0]*8+ds[z2][1]}}}
+var wgt=Tp===2?4:Tp===3?5:Tp===4?2:1;mob+=W?cnt*wgt:-cnt*wgt;
+if(Tp===1){var opp=W?9:1;if((W?(i-9>=0&&(i>>3)>0&&(i&7)>0&&b[i-9]===1):(i+7<64&&(i>>3)<7&&(i&7)<7&&b[i+7]===1))||(W?(i-7>=0&&(i>>3)>0&&(i&7)<7&&b[i-7]===1):(i+9<64&&(i>>3)<7&&(i&7)>0&&b[i+9]===1))){}}}
+f=c01(1-npm/6200);if(wk>=0)eg+=KE[wk];if(bk>=0)eg-=KE[bk^56];s=mg*(1-f)+eg*f+mob*0.9;
 if(wb>=2)s+=32;if(bb>=2)s-=32;
 var dg=dB-dW;if(dg>40)dg=40;if(dg<-40)dg=-40;s+=dg*6*(1-f);
 var pw=0,pb=0;
 for(c=0;c<8;c++){pw+=wp[c];pb+=bp[c];if(wp[c]>1)s-=13*(wp[c]-1);if(bp[c]>1)s+=13*(bp[c]-1);if(wp[c]&&!(c>0&&wp[c-1])&&!(c<7&&wp[c+1]))s-=15;if(bp[c]&&!(c>0&&bp[c-1])&&!(c<7&&bp[c+1]))s+=15}
 var pmul=0.7+0.8*f;
 for(i=0;i<64;i++){q=b[i];if(!q)continue;Tp=pt(q);W=pc(q)==="w";rr=Math.floor(i/8);c=i%8;
-if(Tp===1){passed=true;if(W){for(r2=rr-1;r2>=0;r2--)for(df=-1;df<=1;df++){ff=c+df;if(ff>=0&&ff<8&&b[r2*8+ff]===9)passed=false}if(passed)s+=PASS[6-rr]*pmul}else{for(r3=rr+1;r3<8;r3++)for(df=-1;df<=1;df++){ff=c+df;if(ff>=0&&ff<8&&b[r3*8+ff]===1)passed=false}if(passed)s-=PASS[rr]*pmul}}
+if(Tp===1){passed=true;if(W){for(r2=rr-1;r2>=0;r2--)for(df=-1;df<=1;df++){ff=c+df;if(ff>=0&&ff<8&&b[r2*8+ff]===9)passed=false}if(passed){var nx=i-8;var blk=nx>=0&&b[nx];s+=PASS[6-rr]*pmul*(blk?0.55:1)}}
+else{for(r3=rr+1;r3<8;r3++)for(df=-1;df<=1;df++){ff=c+df;if(ff>=0&&ff<8&&b[r3*8+ff]===1)passed=false}if(passed){var nx2=i+8;var blk2=nx2<64&&b[nx2];s-=PASS[rr]*pmul*(blk2?0.55:1)}}}
 if(Tp===4){own=W?1:9;open=true;semi=true;for(r4=0;r4<8;r4++){qq=b[r4*8+c];if(qq===own)open=false;if(qq===(W?9:1))semi=false}
-s+=W?(open?20:semi?10:0):(open?-20:semi?-10:0);if(W){if(rr===1)s+=20}else{if(rr===6)s-=20}}}
-if(wk>=0){sh=0;for(df=-1;df<=1;df++){ff=wk%8+df;if(ff>=0&&ff<8&&wk-8+df>=0&&b[wk-8+df]===1)sh++}s+=sh*10;if(sh===0)s-=12}
-if(bk>=0){sh=0;for(df=-1;df<=1;df++){ff=bk%8+df;if(ff>=0&&ff<8&&bk+8+df<64&&b[bk+8+df]===9)sh++}s-=sh*10;if(sh===0)s+=12}
-var lead=mgW-mgB,pieces=pW+pB,pawns=pw+pb;
+s+=W?(open?22:semi?11:0):(open?-22:semi?-11:0);if(W){if(rr===1)s+=20}else{if(rr===6)s-=20}}
+if(Tp===2){var rel=W?(6-rr):(rr-1);if(rel>=2&&rel<=4&&c>=1&&c<=6){var sup=W?b[i+9]===1||b[i+7]===1:b[i-9]===9||b[i-7]===9;if(sup)s+=W?18:-18}}}
+if(wk>=0){sh=0;for(df=-1;df<=1;df++){ff=wk%8+df;if(ff>=0&&ff<8&&wk-8+df>=0&&b[wk-8+df]===1)sh++}s+=sh*11;if(sh===0)s-=13}
+if(bk>=0){sh=0;for(df=-1;df<=1;df++){ff=bk%8+df;if(ff>=0&&ff<8&&bk+8+df<64&&b[bk+8+df]===9)sh++}s-=sh*11;if(sh===0)s+=13}
+var lead=mgW-mgB,pieces=pieceW+pieceB,pawns=pw+pb;
 if(lead>=0)s+=((16-pieces)*3.4-(16-pawns)*1.6)*k2;else s-=((16-pieces)*2.4-(16-pawns)*1.6)*k2;
+s+=(p.turn==="w"?9:-9);
 return Math.round(s)}
 function evalSide(p,tw){var s=evalWhite(p,tw);return p.turn==="w"?s:-s}
-function quick(p){var M=legal(p),i,m,u,s,best,bs=-INF;if(!M.length)return{uci:null,score:inCheck(p,p.turn)?-MATE:0,depth:0,nodes:0,ms:0,pv:[]};best=M[0];for(i=0;i<M.length;i++){m=M[i];u=doMove(p,m);s=-evalSide(p);undoMove(p,m,u);if(s>bs){bs=s;best=m}}return{uci:uci(best),score:bs,depth:1,nodes:M.length,ms:0,pv:[uci(best)]}}
-function rawSearch(p,o,onInfo){
-var t0=Date.now(),limit=Math.max(o.time||2200,1200),maxD=Math.max(o.depth||12,12),nodes=0,stop=false,tw=o.trade==null?70:o.trade,rep=o.rep||[];
-if(ttG>=250){ttA.fill(0);ttG=1}else ttG++;
-var kill=[],hist=new Int32Array(4096);
+function quick(p){var M=legal(p),i,m,u,s,best,bs=-INF;if(!M.length)return{uci:null,score:inCheck(p,p.turn)?-MATE:0,depth:0,nodes:0,ms:0,pv:[],second:0};best=M[0];for(i=0;i<M.length;i++){m=M[i];u=doMove(p,m);s=-evalSide(p);undoMove(p,m,u);if(s>bs){bs=s;best=m}}return{uci:uci(best),score:bs,depth:1,nodes:M.length,ms:0,pv:[uci(best)],second:bs}}
+function rawSearch(p,o,onInfo){var t0=Date.now(),limit=Math.max(o.time||2000,120),maxD=Math.max(o.depth||14,2),nodes=0,stop=false,tw=o.trade==null?70:o.trade,TT=new Map(),kill=[],hist=new Int32Array(4096),rep=o.rep||[];
+var RED=[];for(var dd=0;dd<64;dd++){RED[dd]=new Int8Array(64);for(var mm=0;mm<64;mm++)RED[dd][mm]=(dd<3||mm<3)?0:Math.min(6,Math.floor(0.75+Math.log(dd)*Math.log(mm)/2.4))}
 function now(){return Date.now()-t0}
-function tick(){if((++nodes&1023)===0&&now()>limit)stop=true;return stop}
+function tick(){if((++nodes&511)===0&&now()>limit)stop=true;return stop}
 function mvv(m){var s=0;if(m.captured)s=1e5+VAL[pt(m.captured)]*10-VAL[pt(m.piece)];if(m.promotion)s+=9e4+VAL[m.promotion];return s}
-function order(M,ttm,ply){var i,m,s,K;for(i=0;i<M.length;i++){m=M[i];s=mvv(m);
-if(ttm&&m.from===ttm.from&&m.to===ttm.to&&(m.promotion||0)===(ttm.promotion||0))s+=1e7;
-else if(!m.captured&&!m.promotion){K=kill[ply];if(K){if(K[0]&&K[0].from===m.from&&K[0].to===m.to)s+=8e4;else if(K[1]&&K[1].from===m.from&&K[1].to===m.to)s+=7e4}s+=hist[m.from*64+m.to]}
-m._s=s}M.sort(function(a,b){return b._s-a._s})}
-function adjIn(s,ply){if(s>MATE-2000)return s+ply;if(s<-MATE+2000)return s-ply;return s}
-function adjOut(s,ply){if(s>MATE-2000)return s-ply;if(s<-MATE+2000)return s+ply;return s}
-function quies(alpha,beta,ply){if(tick())return 0;var us=p.turn,chk=inCheck(p,us),M,i,m,u,s,best,n=0;
-if(chk){if(ply>26)return evalSide(p,tw);M=gen(p);order(M,null,ply);best=-INF;
-for(i=0;i<M.length;i++){m=M[i];u=doMove(p,m);if(inCheck(p,us)){undoMove(p,m,u);continue}n++;
-s=-quies(-beta,-alpha,ply+1);undoMove(p,m,u);if(stop)return 0;
-if(s>best)best=s;if(s>alpha)alpha=s;if(alpha>=beta)break}
-return n?best:-MATE+ply}
-var stand=evalSide(p,tw);if(stand>=beta)return beta;if(stand>alpha)alpha=stand;if(ply>30)return alpha;
+function order(M,ttm,ply){var i,m,s,K;for(i=0;i<M.length;i++){m=M[i];s=mvv(m);if(ttm&&m.from===ttm.from&&m.to===ttm.to&&(m.promotion||0)===(ttm.promotion||0))s+=1e7;else if(!m.captured&&!m.promotion){K=kill[ply];if(K){if(K[0]&&K[0].from===m.from&&K[0].to===m.to)s+=8e4;else if(K[1]&&K[1].from===m.from&&K[1].to===m.to)s+=7e4}s+=hist[m.from*64+m.to]}m._s=s}M.sort(function(a,b){return b._s-a._s})}
+function quies(alpha,beta,ply){if(tick())return 0;var us=p.turn,chk=inCheck(p,us),M,i,m,u,s,n=0,best;
+if(chk){if(ply>30)return evalSide(p,tw);M=legal(p);if(!M.length)return -MATE+ply;best=-INF;
+for(i=0;i<M.length;i++){m=M[i];u=doMove(p,m);s=-quies(-beta,-alpha,ply+1);undoMove(p,m,u);if(stop)return 0;if(s>best)best=s;if(s>alpha)alpha=s;if(alpha>=beta)break}return best}
+var stand=evalSide(p,tw);if(stand>=beta)return beta;if(stand>alpha)alpha=stand;if(ply>32)return alpha;
 M=gen(p);var caps=[];for(i=0;i<M.length;i++)if(M[i].captured||M[i].promotion)caps.push(M[i]);
 caps.sort(function(a,b){return mvv(b)-mvv(a)});
-for(i=0;i<caps.length;i++){m=caps[i];
-var gain=(m.captured?VAL[pt(m.captured)]:0)+(m.promotion?VAL[m.promotion]-100:0);
-if(m.captured&&seeGain(p,m)<-20)continue;
-if(stand+gain+200<alpha)continue;
+for(i=0;i<caps.length;i++){m=caps[i];var gain=(m.captured?VAL[pt(m.captured)]:0)+(m.promotion?VAL[m.promotion]-100:0);
+if(m.captured&&seeGain(p,m)<-20)continue;if(stand+gain+210<alpha)continue;
 u=doMove(p,m);if(inCheck(p,us)){undoMove(p,m,u);continue}
-s=-quies(-beta,-alpha,ply+1);undoMove(p,m,u);if(stop)return 0;
-if(s>=beta)return beta;if(s>alpha)alpha=s}
+s=-quies(-beta,-alpha,ply+1);undoMove(p,m,u);if(stop)return 0;if(s>=beta)return beta;if(s>alpha)alpha=s}
 return alpha}
-function ab(depth,alpha,beta,ply,canNull){if(tick())return 0;
-var us=p.turn,chk=inCheck(p,us);if(chk&&ply<64)depth++;
+function ab(depth,alpha,beta,ply,canNull){if(tick())return 0;var us=p.turn,chk=inCheck(p,us),i;
+if(chk&&ply<60)depth++;
 if(depth<=0)return quies(alpha,beta,ply);
 if(p.half>=100)return 0;
-var k=key(p),idx=k&TTM,ks=k+1,ttm=null,i;
-if(ply>0){var lim=Math.max(0,rep.length-6);for(i=rep.length-1;i>=lim;i--)if(rep[i]===k)return 0}
-if(ttK[idx]===ks){var em=ttM[idx];if(em)ttm=dec(em);
-if(ttD[idx]>=depth&&ply>0){var sc=adjOut(ttS[idx],ply),fl=ttF[idx];
-if(fl===0)return sc;if(fl===1&&sc>=beta)return sc;if(fl===2&&sc<=alpha)return sc}}
+var k=key(p),e=TT.get(k),ttm=null;
+if(ply>0){var lim=Math.max(0,rep.length-8);for(i=rep.length-1;i>=lim;i--)if(rep[i]===k)return 0}
+if(e){ttm=e.best;if(e.depth>=depth&&ply>0){var sc=e.score;if(sc>MATE-2000)sc-=ply;else if(sc<-MATE+2000)sc+=ply;
+if(e.flag===0)return sc;if(e.flag===1&&sc>=beta)return sc;if(e.flag===2&&sc<=alpha)return sc}}
 var se=0,seD=false;
-if(!chk&&(depth<=6||(canNull&&depth>=3&&ply>0))){se=evalSide(p,tw);seD=true}
-if(canNull&&!chk&&depth>=3&&ply>0&&se>=beta){var heavy=false;
+if(!chk&&depth<=7){se=evalSide(p,tw);seD=true}
+if(!chk&&depth<=6&&ply>0&&seD&&Math.abs(beta)<MATE-2000&&se-88*depth>=beta)return se;
+if(canNull&&!chk&&depth>=3&&ply>0&&seD&&se>=beta){var heavy=false;
 for(i=0;i<64;i++){var qq=p.b[i];if(qq&&pc(qq)===us&&pt(qq)!==1&&pt(qq)!==6){heavy=true;break}}
 if(heavy){var sv={turn:p.turn,ep:p.ep,wK:p.cas.wK,wQ:p.cas.wQ,bK:p.cas.bK,bQ:p.cas.bQ,half:p.half};
-p.turn=us==="w"?"b":"w";p.ep=-1;
-var R0=2+Math.floor(depth/4);if(R0>depth-1)R0=depth-1;
+p.turn=us==="w"?"b":"w";p.ep=-1;var R0=3+Math.floor(depth/6);if(R0>depth-1)R0=depth-1;
 var ns0=-ab(depth-1-R0,-beta,-beta+1,ply+1,false);
 p.turn=sv.turn;p.ep=sv.ep;p.cas.wK=sv.wK;p.cas.wQ=sv.wQ;p.cas.bK=sv.bK;p.cas.bQ=sv.bQ;p.half=sv.half;
 if(stop)return 0;if(ns0>=beta)return beta}}
 var M=gen(p);order(M,ttm,ply);
-var best=-INF,bm=null,n=0,ao=alpha,fl2=2;
+var best=-INF,bm=null,n=0,ao=alpha,fl=2;
 for(i=0;i<M.length;i++){var m=M[i],quiet=!m.captured&&!m.promotion;
-if(!chk&&n>0&&depth<=6){
-if(quiet&&depth<=3&&i>=6+depth*depth)continue;
-if(quiet&&depth<=2&&seD&&se+120*depth<=alpha)continue;
-if(m.captured&&depth<=1&&seeGain(p,m)<-60)continue}
+if(!chk&&n>0&&depth<=6&&ply>0){
+if(quiet&&depth<=3&&i>=5+depth*depth)continue;
+if(quiet&&depth<=3&&seD&&se+130+110*depth<=alpha)continue;
+if(m.captured&&depth<=2&&seeGain(p,m)<-70)continue;
+if(quiet&&depth<=4&&hist[m.from*64+m.to]<-2200*depth)continue}
 var u=doMove(p,m);if(inCheck(p,us)){undoMove(p,m,u);continue}n++;
 var s;
 if(n===1)s=-ab(depth-1,-beta,-alpha,ply+1,true);
-else{var R=0;
-if(depth>=3&&i>=3&&quiet&&!chk){R=RED[depth>63?63:depth][i>63?63:i];if(R>depth-2)R=depth-2;if(R<0)R=0}
+else{var R=0;if(depth>=3&&i>=3&&quiet&&!chk){R=RED[Math.min(depth,63)][Math.min(i,63)];if(R>depth-2)R=depth-2;if(R<0)R=0}
 s=-ab(depth-1-R,-alpha-1,-alpha,ply+1,true);
 if(s>alpha&&R>0)s=-ab(depth-1,-alpha-1,-alpha,ply+1,true);
 if(s>alpha&&s<beta)s=-ab(depth-1,-beta,-alpha,ply+1,true)}
 undoMove(p,m,u);if(stop)return 0;
 if(s>best){best=s;bm=m}
-if(s>alpha){alpha=s;fl2=0}
-if(alpha>=beta){fl2=1;if(quiet){var K=kill[ply]||[];K[1]=K[0];K[0]=m;kill[ply]=K;
-var hi=m.from*64+m.to;if(hist[hi]>2e9)hist.fill(0);hist[hi]+=depth*depth}break}}
+if(s>alpha){alpha=s;fl=0}
+if(alpha>=beta){fl=1;if(quiet){var K=kill[ply]||[];K[1]=K[0];K[0]=m;kill[ply]=K;var hx=m.from*64+m.to;if(hist[hx]>2e9)hist.fill(0);hist[hx]+=depth*depth}break}}
 if(n===0)return chk?-MATE+ply:0;
-if(best<=ao)fl2=2;else if(best>=beta)fl2=1;else fl2=0;
-if(ttK[idx]!==ks||depth+2>=ttD[idx]||((ttG-ttA[idx])&255)>12){
-ttK[idx]=ks;ttD[idx]=depth>127?127:depth;ttS[idx]=adjIn(best,ply);ttF[idx]=fl2;ttM[idx]=bm?enc(bm):0;ttA[idx]=ttG}
+if(best<=ao)fl=2;else if(best>=beta)fl=1;else fl=0;
+var st=best;if(st>MATE-2000)st+=ply;else if(st<-MATE+2000)st-=ply;
+if(TT.size>600000)TT.clear();
+TT.set(k,{depth:depth,score:st,flag:fl,best:bm});
 return best}
 var us=p.turn,root=[],MG=gen(p),i,u,m;
 for(i=0;i<MG.length;i++){m=MG[i];u=doMove(p,m);if(!inCheck(p,us))root.push(m);undoMove(p,m,u)}
-if(!root.length)return{uci:null,score:inCheck(p,us)?-MATE:0,depth:0,nodes:nodes,ms:now(),pv:[]};
-var rk=key(p),ri=rk&TTM,rtm=null;
-if(ttK[ri]===rk+1&&ttM[ri])rtm=dec(ttM[ri]);
+if(!root.length)return{uci:null,score:inCheck(p,us)?-MATE:0,depth:0,nodes:nodes,ms:now(),pv:[],second:0};
+var rk=key(p),re=TT.get(rk),rtm=re?re.best:null;
 order(root,rtm,0);
-if(root.length===1)return{uci:uci(root[0]),score:0,depth:1,nodes:nodes,ms:now(),pv:[uci(root[0])],mat:matNet(p,root[0])};
-function rootSearch(d,alpha,beta){var lb=null,ls=-INF,scores=[],j,mm,uu,ss;
-for(j=0;j<root.length;j++){mm=root[j];uu=doMove(p,mm);
-if(lb===null)ss=-ab(d-1,-beta,-alpha,1,true);
-else{ss=-ab(d-1,-alpha-1,-alpha,1,true);if(ss>alpha&&ss<beta&&!stop)ss=-ab(d-1,-beta,-alpha,1,true)}
-undoMove(p,mm,uu);if(stop)break;
-scores.push({m:mm,s:ss});if(ss>ls){ls=ss;lb=mm}if(ss>alpha)alpha=ss;
-if(alpha>=beta)break}
-return{lb:lb,ls:ls,scores:scores}}
+if(root.length===1)return{uci:uci(root[0]),score:0,depth:1,nodes:nodes,ms:now(),pv:[uci(root[0])],second:0,only:true};
 var best=root[0],bs=0,done=0,last=null,d;
 for(d=1;d<=maxD;d++){
 var A=-INF,B=INF;
-if(d>=4&&Math.abs(bs)<MATE-200){A=bs-35;B=bs+35}
-var r=rootSearch(d,A,B);
-if(r.lb&&(r.ls<=A||r.ls>=B)&&!stop)r=rootSearch(d,-INF,INF);
-if(!r.lb)break;
-best=r.lb;bs=r.ls;done=d;last=r.scores.slice();
-var sorted=r.scores.slice().sort(function(a,b){return b.s-a.s});
+if(d>=4&&Math.abs(bs)<MATE-200){A=bs-28;B=bs+28}
+var lb=null,ls=-INF,scores=[],pass=0;
+while(pass<3){
+lb=null;ls=-INF;scores=[];var la=A;
+for(i=0;i<root.length;i++){m=root[i];u=doMove(p,m);var s;
+if(lb===null)s=-ab(d-1,-B,-la,1,true);
+else{s=-ab(d-1,-la-1,-la,1,true);if(s>la&&s<B&&!stop)s=-ab(d-1,-B,-la,1,true)}
+undoMove(p,m,u);if(stop)break;
+scores.push({m:m,s:s});if(s>ls){ls=s;lb=m}if(s>la)la=s}
+if(stop||!lb)break;
+if(ls<=A&&A>-INF){A=Math.max(-INF,A-56);B=Math.max(B,A+56);pass++;continue}
+if(ls>=B&&B<INF){B=Math.min(INF,B+56);pass++;continue}
+break}
+if(!lb)break;
+best=lb;bs=ls;done=d;last=scores.slice();
+var sorted=scores.slice().sort(function(a,b){return b.s-a.s});
 root=sorted.map(function(x){return x.m});
 if(onInfo)onInfo({depth:d,score:bs,nodes:nodes,ms:now(),pv:[]});
-if(stop||Math.abs(bs)>MATE-200||now()>limit*.55)break}
-var chosen=best;
-if(last&&last.length>1&&Math.abs(bs)<MATE-200&&matNet(p,chosen)<0){
-var pool=last.slice().sort(function(a,b){return b.s-a.s}).slice(0,24),j,y,yn,alt=null,aN=-INF,aS=-INF;
-for(j=0;j<pool.length;j++){y=pool[j];if(y.s<bs-150)continue;yn=matNet(p,y.m);if(yn<0)continue;
+if(stop||Math.abs(bs)>MATE-200||now()>limit*.6)break}
+var chosen=best,second=bs;
+if(last&&last.length>1){var so=last.slice().sort(function(a,b){return b.s-a.s});second=so[1]?so[1].s:bs;
+if(Math.abs(bs)<MATE-200&&matNet(p,chosen)<0){
+var alt=null,aN=-INF,aS=-INF;
+for(var j=0;j<so.length&&j<24;j++){var y=so[j];if(y.s<bs-150)continue;var yn=matNet(p,y.m);if(yn<0)continue;
 if(yn>aN||(yn===aN&&y.s>aS)){alt=y.m;aN=yn;aS=y.s}}
-if(alt){chosen=alt;bs=aS}}
+if(alt){chosen=alt;bs=aS}}}
 var cp=mk(snap(p));doMove(cp,chosen);var guard=0,pv=[uci(chosen)];
-while(guard++<(done||1)+2){var kk=key(cp),ix=kk&TTM;if(ttK[ix]!==kk+1)break;var em2=ttM[ix];if(!em2)break;
-var tm=dec(em2),lg=legal(cp),found=null,z;
-for(z=0;z<lg.length;z++)if(lg[z].from===tm.from&&lg[z].to===tm.to&&(lg[z].promotion||0)===(tm.promotion||0)){found=lg[z];break}
+while(guard++<(done||1)+3){var kk=key(cp),ee=TT.get(kk);if(!ee||!ee.best)break;
+var lg=legal(cp),found=null,z;
+for(z=0;z<lg.length;z++)if(lg[z].from===ee.best.from&&lg[z].to===ee.best.to&&(lg[z].promotion||0)===(ee.best.promotion||0)){found=lg[z];break}
 if(!found)break;pv.push(uci(found));doMove(cp,found)}
-return{uci:uci(chosen),score:bs,depth:done||1,nodes:nodes,ms:now(),pv:pv,mat:matNet(p,chosen)}}
-function search(p,o,onInfo){var r=null;try{r=rawSearch(p,o||{},onInfo)}catch(e){r=null}if(r&&r.uci)return r;try{return quick(p)}catch(e2){return{uci:null,score:0,depth:0,nodes:0,ms:0,pv:[]}}}
-return{VAL:VAL,newPos:newPos,mk:mk,snap:snap,key:key,pt:pt,pc:pc,sqName:sqName,sqIndex:sqIndex,legal:legal,doMove:doMove,undoMove:undoMove,inCheck:inCheck,findKing:findKing,toFEN:toFEN,fromFEN:fromFEN,uci:uci,toSAN:toSAN,parseSAN:parseSAN,perft:perft,search:search,quick:quick,evalWhite:evalWhite,evalSide:evalSide,hangingLoss:hangingLoss,seeGain:seeGain,matNet:matNet,ttClear:ttClear}}
+return{uci:uci(chosen),score:bs,depth:done||1,nodes:nodes,ms:now(),pv:pv,mat:matNet(p,chosen),second:second}}
+function search(p,o,onInfo){var r=null;try{r=rawSearch(p,o||{},onInfo)}catch(e){r=null}if(r&&r.uci)return r;try{return quick(p)}catch(e2){return{uci:null,score:0,depth:0,nodes:0,ms:0,pv:[],second:0}}}
+return{VAL:VAL,newPos:newPos,mk:mk,snap:snap,key:key,pt:pt,pc:pc,sqName:sqName,sqIndex:sqIndex,legal:legal,doMove:doMove,undoMove:undoMove,inCheck:inCheck,findKing:findKing,toFEN:toFEN,fromFEN:fromFEN,uci:uci,toSAN:toSAN,parseSAN:parseSAN,perft:perft,search:search,quick:quick,evalWhite:evalWhite,evalSide:evalSide,hangingLoss:hangingLoss,seeGain:seeGain,matNet:matNet}}
 const C=VortexCore();
 const pt=C.pt,pc=C.pc,sqName=C.sqName,sqIndex=C.sqIndex,legal=C.legal,doMove=C.doMove,undoMove=C.undoMove,inCheck=C.inCheck,findKing=C.findKing,toFEN=C.toFEN,fromFEN=C.fromFEN,uci=C.uci,toSAN=C.toSAN,parseSAN=C.parseSAN,newPos=C.newPos,cloneP=p=>C.mk(C.snap(p)),seeGain=C.seeGain,matNet=C.matNet;
 const fenKey=p=>{const f=toFEN(p).split(" ");return f[0]+" "+f[1]+" "+f[2]+" "+f[3]};
@@ -941,10 +960,10 @@ let WK=null,wkJobs=new Map(),wkId=0;
 WK=new Worker(URL.createObjectURL(new Blob([glue],{type:"text/javascript"})));
 WK.onmessage=e=>{const d=e.data,j=wkJobs.get(d.id);if(!j)return;if(d.t==="i"){if(j.info)j.info(d.i);return}wkJobs.delete(d.id);clearTimeout(j.to);j.res(d.r)};
 WK.onerror=()=>{WK=null}}catch(e){WK=null}})();
-function calc(p,opts,info){const st=C.snap(p),o=Object.assign({tactics:!!T.tactics,trade:T.trade},opts);const fb=()=>C.search(cloneP(p),Object.assign({},o,{time:420,depth:4}));
-if(WK)return new Promise(res=>{const id=++wkId;const to=setTimeout(()=>{wkJobs.delete(id);res(fb())},(o.time||2200)+4500);wkJobs.set(id,{res:r=>{clearTimeout(to);res(r)},info,to});try{WK.postMessage({id,p:st,o})}catch(e){wkJobs.delete(id);clearTimeout(to);res(fb())}});
-return new Promise(res=>setTimeout(()=>res(C.search(cloneP(p),Object.assign({},o,{time:Math.min(o.time||600,600)}),info)),10))}
-function perftAsync(fen,d){if(!WK)return Promise.resolve(C.perft(fromFEN(fen),d));return new Promise(res=>{const id=++wkId;const to=setTimeout(()=>{wkJobs.delete(id);res(C.perft(fromFEN(fen),Math.min(d,3)))},8000);wkJobs.set(id,{res:r=>{clearTimeout(to);res(r.n)},info:null,to});try{WK.postMessage({id,t:"p",p:C.snap(fromFEN(fen)),d})}catch(e){wkJobs.delete(id);clearTimeout(to);res(0)}})}
+function calc(p,opts,info){const st=C.snap(p),o=Object.assign({tactics:!!T.tactics,trade:T.trade},opts);const fb=()=>C.search(cloneP(p),Object.assign({},o,{time:Math.min(o.time||400,400),depth:5}));
+if(WK)return new Promise(res=>{const id=++wkId;const to=setTimeout(()=>{wkJobs.delete(id);res(fb())},(o.time||2000)+6000);wkJobs.set(id,{res:r=>{clearTimeout(to);res(r)},info,to});try{WK.postMessage({id,p:st,o})}catch(e){wkJobs.delete(id);clearTimeout(to);res(fb())}});
+return new Promise(res=>setTimeout(()=>res(C.search(cloneP(p),Object.assign({},o,{time:Math.min(o.time||500,500)}),info)),8))}
+function perftAsync(fen,d){if(!WK)return Promise.resolve(C.perft(fromFEN(fen),d));return new Promise(res=>{const id=++wkId;const to=setTimeout(()=>{wkJobs.delete(id);res(C.perft(fromFEN(fen),Math.min(d,3)))},9000);wkJobs.set(id,{res:r=>{clearTimeout(to);res(r.n)},info:null,to});try{WK.postMessage({id,t:"p",p:C.snap(fromFEN(fen)),d})}catch(e){wkJobs.delete(id);clearTimeout(to);res(0)}})}
 window.voPerft=perftAsync;
 const SHAPES={P:'<circle cx="22.5" cy="13" r="5.6"/><path d="M17.4 19h10.2l-1.4 6c3 3 4.6 7 5.1 12H13.7c.5-5 2.1-9 5.1-12z"/><rect x="11" y="36.5" width="23" height="5" rx="2.2"/>',R:'<path d="M12 11H16.5V14.3H20.25V11H24.75V14.3H28.5V11H33V19.5L28 22.5V33.5L31 37H14L17 33.5V22.5L12 19.5Z"/><rect x="10.5" y="36.5" width="24" height="5" rx="2.2"/>',N:'<path d="M21.5 9.5c6.4 0 11.6 5.4 11.6 12.6 0 9.4-3.2 12.4-3.2 15.4H14.6c0-6.4 3.2-9.6 7.4-12.6 2-1.5 2.2-3 1-4.2l-4.4 3.2-4-3.2 3.2-6.4z"/><rect x="11" y="36.5" width="23" height="5" rx="2.2"/>',B:'<circle cx="22.5" cy="8.6" r="2.7"/><path d="M22.5 12c5.2 4.2 8.2 8.4 8.2 13.2 0 4.2-3.2 7.2-8.2 7.2s-8.2-3-8.2-7.2C14.3 20.4 17.3 16.2 22.5 12z"/><path d="M15.4 32h14.2l1.8 4.5H13.6z"/><rect x="11" y="36.5" width="23" height="5" rx="2.2"/>',Q:'<circle cx="9" cy="12.4" r="2.5"/><circle cx="16" cy="9.4" r="2.5"/><circle cx="22.5" cy="7.8" r="2.7"/><circle cx="29" cy="9.4" r="2.5"/><circle cx="36" cy="12.4" r="2.5"/><path d="M9 15.6l3.2 13.6h20.6L36 15.6l-6 6.2-3.8-9.2-3.7 9.2-3.7-9.2-3.8 9.2z"/><path d="M12.6 30.4h19.8l1.2 6.1H11.4z"/><rect x="10.5" y="36.5" width="24" height="5" rx="2.2"/>',K:'<path d="M22.5 5.4v8.4M18.6 9.4h7.8" stroke-width="3"/><path d="M22.5 14.2c-6.2-4.2-12.4 0-12.4 6.2 0 5.2 5.2 8.2 12.4 12.4 7.2-4.2 12.4-7.2 12.4-12.4 0-6.2-6.2-10.4-12.4-6.2z"/><rect x="10.5" y="36.5" width="24" height="5" rx="2.2"/>'};
 const NEO={P:'<circle cx="22.5" cy="15" r="6"/><path d="M16 22h13l3 12H13z"/><rect x="11" y="34" width="23" height="4"/>',R:'<path d="M12 10h4v4h5v-4h3v4h5v-4h4v8H12z"/><rect x="16" y="18" width="13" height="16"/><rect x="12" y="34" width="21" height="4"/>',N:'<path d="M15 34V23l7-8-3-4 4-5h5l6 8v20z"/><rect x="12" y="34" width="21" height="4"/>',B:'<path d="M22.5 7l7.5 13-7.5 8-7.5-8z"/><rect x="15" y="28" width="15" height="4"/><rect x="12" y="34" width="21" height="4"/>',Q:'<path d="M11 13l4 9 3.5-11 4 11 4-11 3.5 11 4-9-3 21H14z"/><rect x="12" y="34" width="21" height="4"/>',K:'<path d="M20 5h5v5h5v5h-5v5h-5v-5h-5v-5h5z"/><path d="M14 21h17l-2 13H16z"/><rect x="12" y="34" width="21" height="4"/>'};
@@ -952,7 +971,7 @@ const GLYPH={w:{P:"♙",N:"♘",B:"♗",R:"♖",Q:"♕",K:"♔"},b:{P:"♟",N:"�
 let gid=0;
 function pieceNode(code,cls,setOverride){const set=PSETS.find(p=>p.id===(setOverride||T.piece))||PSETS[0];const L="PNBRQK"[pt(code)-1],W=pc(code)==="w";
 if(set.kind==='glyph'){const s=document.createElement("span");s.className=(cls?cls+" ":"")+"gl "+(W?"w":"b");s.textContent=GLYPH[W?"w":"b"][L];return s}
-if(set.kind==='cdn'){const img=document.createElement("img");img.className=cls||"pc";img.alt="";img.draggable=false;img.width=45;img.height=45;img.src="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/"+set.id+"/"+(W?"w":"b")+L+".svg";img.onerror=function(){this.replaceWith(pieceNode(code,cls,'vo'))};return img}
+if(set.kind==='cdn'){const img=document.createElement("img");img.className=cls||"pc";img.alt="";img.draggable=false;img.width=45;img.height=45;img.loading="lazy";img.src="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/"+set.id+"/"+(W?"w":"b")+L+".svg";img.onerror=function(){this.replaceWith(pieceNode(code,cls,'vo'))};return img}
 const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 45 45");svg.setAttribute("class",cls||"pc");
 const shapes=(set.style==='neo'||set.style==='neoflat')?NEO:SHAPES,base=W?T.pcW:T.pcB;
 if(set.style==='outline')svg.innerHTML='<g fill="none" stroke="'+base+'" stroke-width="2.4" stroke-linejoin="round">'+shapes[L]+'</g>';
@@ -963,32 +982,35 @@ let AC=null;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
 function tone(f,d,g,type,delay,slide){const c=ac();if(!c||!T.sound)return;const t0=c.currentTime+(delay||0),o=c.createOscillator(),v=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,slide),t0+d);v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g*(T.vol/100),t0+.008);v.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(v).connect(c.destination);o.start(t0);o.stop(t0+d+.02)}
 function noise(d,g,f,delay,q){const c=ac();if(!c||!T.sound)return;const t0=c.currentTime+(delay||0),len=Math.max(1,Math.floor(c.sampleRate*d)),buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);const src=c.createBufferSource();src.buffer=buf;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q||1.1;const v=c.createGain();v.gain.setValueAtTime(g*(T.vol/100),t0);v.gain.exponentialRampToValueAtTime(.0008,t0+d);src.connect(bp).connect(v).connect(c.destination);src.start(t0)}
-const SFX={move(){noise(.05,.42,980);tone(196,.07,.14,"triangle")},capture(){noise(.045,.2,1700,0,.8);tone(146,.17,.2,"sine",0,74);tone(392,.2,.115,"triangle",.014);tone(587.33,.26,.075,"sine",.032);tone(784,.16,.035,"sine",.05)},castle(){noise(.05,.4,900);noise(.05,.4,780,.085)},check(){tone(720,.13,.18,"square");tone(970,.16,.14,"square",.06)},book(){tone(880,.1,.11,"sine");tone(1320,.12,.07,"sine",.05)},mate(){[523,659,784,1046].forEach((f,i)=>tone(f,.42,.18,"sine",i*.13))},err(){tone(150,.16,.18,"sawtooth",0,90)},ui(){noise(.03,.2,1600)},pick(){tone(660,.06,.09,"sine")},low(){tone(1200,.05,.09,"square")},pause(){tone(440,.12,.1,"sine");tone(330,.16,.08,"sine",.07)},resume(){tone(330,.12,.1,"sine");tone(494,.16,.09,"sine",.07)}};
+const SFX={move(){noise(.05,.42,980);tone(196,.07,.14,"triangle")},capture(){noise(.045,.2,1700,0,.8);tone(146,.17,.2,"sine",0,74);tone(392,.2,.115,"triangle",.014);tone(587.33,.26,.075,"sine",.032)},castle(){noise(.05,.4,900);noise(.05,.4,780,.085)},check(){tone(720,.13,.18,"square");tone(970,.16,.14,"square",.06)},book(){tone(880,.1,.11,"sine");tone(1320,.12,.07,"sine",.05)},mate(){[523,659,784,1046].forEach((f,i)=>tone(f,.42,.18,"sine",i*.13))},err(){tone(150,.16,.18,"sawtooth",0,90)},ui(){noise(.03,.2,1600)},pick(){tone(660,.06,.09,"sine")},low(){tone(1200,.05,.09,"square")},pause(){tone(440,.12,.1,"sine");tone(330,.16,.08,"sine",.07)},resume(){tone(330,.12,.1,"sine");tone(494,.16,.09,"sine",.07)}};
 const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
-function toast(msg,kind,undo){const box=document.createElement("div");box.className="toast "+(kind||"");box.innerHTML='<span class="grow">'+esc(msg)+"</span>";
+let lastToastMsg="",lastToastAt=0;
+function toast(msg,kind,undo){const now=Date.now();if(!undo&&msg===lastToastMsg&&now-lastToastAt<1200)return;lastToastMsg=msg;lastToastAt=now;
+const wrap=$("toasts");while(wrap.children.length>=4)wrap.firstChild.remove();
+const box=document.createElement("div");box.className="toast "+(kind||"");box.innerHTML='<span class="grow">'+esc(msg)+"</span>";
 if(undo){const b=document.createElement("button");b.type="button";b.className="btn sm";b.textContent=t('undo');b.onclick=()=>{undo();box.remove();toast(t('restored'),"ok")};box.appendChild(b)}
-$("toasts").appendChild(box);setTimeout(()=>{box.style.transition="opacity .3s,transform .3s";box.style.opacity="0";box.style.transform="translateY(10px)";setTimeout(()=>box.remove(),320)},undo?7000:3200)}
+wrap.appendChild(box);setTimeout(()=>{box.style.transition="opacity .3s,transform .3s";box.style.opacity="0";box.style.transform="translateY(10px)";setTimeout(()=>box.remove(),320)},undo?7000:3200)}
 const OPENINGS=[
-{id:"italian",side:"white",eco:"C54",moves:["e4","e5","Nf3","Nc6","Bc4","Bc5","c3","Nf6","d4","exd4","cxd4","Bb4+"],name:{ru:"Итальянская · Джьоко Пиано",en:"Italian · Giuoco Piano"},desc:{ru:"Главная линия: 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ — центр и борьба за темп.",en:"Main line 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ — the centre and a fight for tempo."},exru:["Захват центра и линии для слона и ферзя.","Симметричный ответ: чёрные держат e5.","Конь атакует пешку e5.","Конь защищает e5 и борется за d4.","Слон прицеливается к слабой f7.","Симметричное развитие слона — Джьоко Пиано.","c3 готовит прорыв d4.","Конь выходит с темпом, атакуя e4.","Прорыв, пока чёрные не рокировали.","Размен, чтобы не отдать центр даром.","Пешка возвращается: центр e4+d4.","Шах с темпом."],exen:["Seizes the centre and opens lines.","Symmetrical reply, holding e5.","Knight attacks e5.","Knight defends e5 and fights for d4.","Bishop eyes the weak f7 square.","Symmetrical bishop — the Giuoco Piano.","c3 prepares the d4 break.","Knight develops with tempo on e4.","The break before Black castles.","Exchange to avoid losing the centre.","Pawn returns: the e4+d4 centre.","A check that gains tempo."]},
-{id:"ruy",side:"white",eco:"C84",moves:["e4","e5","Nf3","Nc6","Bb5","a6","Ba4","Nf6","O-O","Be7"],name:{ru:"Испанская партия",en:"Ruy Lopez"},desc:{ru:"Закрытая испанская: слон давит на c6, чёрные играют a6 и Nf6.",en:"Closed Ruy Lopez: the bishop pressures c6, Black plays a6 and Nf6."},exru:["Захват центра.","Чёрные отвечают тем же.","Конь атакует e5.","Конь защищает e5.","Давление на коня c6 — косвенно на e5.","Морфи: пешка прогоняет слона.","Слон сохраняет диагональ.","Конь атакует e4 с темпом.","Король в безопасности.","Слон развивается, готовя рокировку."],exen:["Seizes the centre.","Black answers in kind.","Knight attacks e5.","Knight defends e5.","Pressure on c6, indirectly on e5.","Morphy's move, chasing the bishop.","The bishop keeps its diagonal.","Knight hits e4 with tempo.","King to safety.","Bishop develops, ready to castle."]},
-{id:"scotch",side:"white",eco:"C45",moves:["e4","e5","Nf3","Nc6","d4","exd4","Nxd4","Nf6","Nxc6","bxc6","e5","Qe7"],name:{ru:"Шотландская · Мизес",en:"Scotch · Mieses"},desc:{ru:"Линия Мизеса: 4…Nf6 5.Nxc6 bxc6 6.e5 Qe7 — связка по линии e.",en:"Mieses line 4…Nf6 5.Nxc6 bxc6 6.e5 Qe7 — a pin down the e-file."},exru:["Захват центра.","Симметричный ответ.","Конь атакует e5.","Конь защищает e5.","Ранний d4 вскрывает центр.","Единственный верный размен.","Конь возвращается в центр.","Конь атакует e4, вынуждая размен.","У чёрных сдвоенные пешки c.","Взамен — полуоткрытая линия b.","Пешка гонит коня.","Ферзь связывает пешку e5 с королём."],exen:["Seizes the centre.","Symmetrical reply.","Knight attacks e5.","Knight defends e5.","Early d4 opens the centre.","The only correct exchange.","Knight returns to the centre.","Knight hits e4, forcing the trade.","Black gets doubled c-pawns.","In return, a half-open b-file.","The pawn kicks the knight.","The queen pins e5 to the king."]},
-{id:"sicilian",side:"white",eco:"B90",moves:["e4","c5","Nf3","d6","d4","cxd4","Nxd4","Nf6","Nc3","a6"],name:{ru:"Сицилианская · открытая",en:"Sicilian · Open"},desc:{ru:"Открытая сицилианка: белые меняют пешку d на пешку c.",en:"Open Sicilian: White trades the d-pawn for the c-pawn."},exru:["Захват центра.","Борьба за d4 с фланга.","Развитие коня, подготовка d4.","d6 держит e5 и открывает слону линию.","Центр вскрывается.","Размен фланговой пешки на центральную.","Конь занимает центр.","Конь атакует e4.","Конь защищает e4.","a6 — Найдорф: контроль b5."],exen:["Seizes the centre.","Fights for d4 from the flank.","Knight develops, preparing d4.","d6 holds e5 and opens the bishop.","The centre opens.","Flank pawn traded for a centre pawn.","Knight takes the centre.","Knight attacks e4.","Knight defends e4.","a6 — the Najdorf, controlling b5."]},
-{id:"french",side:"white",eco:"C14",moves:["e4","e6","d4","d5","Nc3","Nf6","Bg5","Be7","e5","Nfd7"],name:{ru:"Французская · классика",en:"French · Classical"},desc:{ru:"3…Nf6 сразу атакует пешку e4, дальше Bg5 Be7 e5 Nfd7 и подрыв c5.",en:"3…Nf6 attacks e4 at once, then Bg5 Be7 e5 Nfd7 and the c5 break."},exru:["Захват центра.","Подготовка d5.","Белые строят полный центр.","Удар по e4 — идея французской.","Конь защищает e4.","Конь атакует именно e4.","Слон связывает коня f6.","Слон разрывает связку.","Пешка гонит коня.","Конь на d7 готовит подрыв c5 или f6."],exen:["Seizes the centre.","Prepares d5.","White builds the full centre.","Hitting e4 — the French idea.","Knight defends e4.","The knight attacks e4 specifically.","Bishop pins the f6 knight.","Bishop breaks the pin.","The pawn kicks the knight.","Nd7 prepares the c5 or f6 break."]},
-{id:"caro",side:"white",eco:"B18",moves:["e4","c6","d4","d5","Nc3","dxe4","Nxe4","Bf5","Ng3","Bg6","h4","h6"],name:{ru:"Каро-Канн · классика",en:"Caro-Kann · Classical"},desc:{ru:"Слон выходит ДО пешечной цепи — главное отличие от французской.",en:"The bishop comes out BEFORE the pawn chain."},exru:["Захват центра.","c6 готовит d5, не запирая слона.","Белые строят центр.","Удар по e4.","Конь защищает e4.","Размен в центре.","Конь возвращается.","Слон вне пешечной цепи.","Конь гонит слона с темпом.","Слон остаётся активным.","h4 грозит запереть слона.","h6 даёт убежище на h7."],exen:["Seizes the centre.","c6 prepares d5 without locking the bishop.","White builds the centre.","Hitting e4.","Knight defends e4.","Exchange in the centre.","Knight returns.","Bishop outside the pawn chain.","Knight chases the bishop with tempo.","The bishop stays active.","h4 threatens to trap it.","h6 gives the h7 hideout."]},
-{id:"scandi",side:"white",eco:"B01",moves:["e4","d5","exd5","Qxd5","Nc3","Qa5","d4","Nf6","Nf3","Bf5"],name:{ru:"Скандинавская защита",en:"Scandinavian Defense"},desc:{ru:"Главная линия 3…Qa5: ферзь активен, слон выходит до e6.",en:"Main line 3…Qa5: the queen stays active."},exru:["Захват центра.","Чёрные сразу бьют по центру.","Размен обязателен.","Ферзь возвращает пешку рано.","Конь развивается с темпом.","Qa5 — ферзь остаётся активным.","Белые строят полный центр.","Конь контролирует e4 и d5.","Естественное развитие.","Слон выходит до e6."],exen:["Seizes the centre.","Black strikes the centre at once.","The exchange is forced.","The queen recovers early.","Knight develops with tempo.","Qa5 keeps the queen active.","White builds the full centre.","Knight covers e4 and d5.","Natural development.","Bishop out before e6."]},
-{id:"pirc",side:"white",eco:"B08",moves:["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","Be2","O-O"],name:{ru:"Защита Пирца",en:"Pirc Defense"},desc:{ru:"Чёрные отдают центр, фианкеттируют слона и подрывают его c5 или e5.",en:"Black concedes the centre, fianchettoes and strikes with c5 or e5."},exru:["Захват центра.","Гибкий ход без определения структуры.","Белые занимают центр.","Конь атакует e4.","Конь защищает e4.","Подготовка фианкетто.","Естественное развитие.","Слон на большой диагонали.","Надёжное развитие слона.","Рокировка перед ударом по центру."],exen:["Seizes the centre.","A flexible move, structure undecided.","White occupies the centre.","Knight attacks e4.","Knight defends e4.","Preparing the fianchetto.","Natural development.","Bishop on the long diagonal.","A safe bishop development.","Castling before striking the centre."]},
-{id:"alekhine",side:"white",eco:"B04",moves:["e4","Nf6","e5","Nd5","d4","d6","Nf3"],name:{ru:"Защита Алехина",en:"Alekhine Defense"},desc:{ru:"Конь провоцирует пешки вперёд, а d6 подрывает пешку e5.",en:"The knight provokes pawns forward and d6 undermines e5."},exru:["Захват центра.","Конь провоцирует пешку вперёд.","Белые гонят коня.","Конь на сильном центральном поле.","Белые строят широкий центр.","d6 подрывает именно e5.","Спокойное развитие — современный вариант."],exen:["Seizes the centre.","The knight provokes the pawn forward.","White chases the knight.","The knight lands on a strong central square.","White builds a broad centre.","d6 undermines e5 specifically.","Quiet development — the modern line."]},
-{id:"qgd",side:"white",eco:"D35",moves:["d4","d5","c4","e6","Nc3","Nf6","cxd5","exd5","Bg5","Be7"],name:{ru:"Ферзевый гамбит отказанный",en:"Queen's Gambit Declined"},desc:{ru:"Разменный вариант: 3…Nf6 защищает d5 и борется за e4.",en:"Exchange variation: 3…Nf6 defends d5 and fights for e4."},exru:["Захват центра ферзевой пешкой.","Симметричный ответ.","Гамбит: пешка ради центра.","e6 держит d5 — гамбит отказан.","Конь давит на d5.","Конь защищает d5 и борется за e4.","Разменный вариант.","Пешка возвращает материал, линия e открыта.","Слон связывает коня f6.","Слон разрывает связку."],exen:["Seizes the centre with the queen's pawn.","Symmetrical reply.","The gambit: a pawn for the centre.","e6 holds d5 — gambit declined.","Knight pressures d5.","Knight defends d5 and fights for e4.","The exchange variation.","Material returns, the e-file opens.","Bishop pins the f6 knight.","Bishop breaks the pin."]},
-{id:"dragon",side:"black",eco:"B72",moves:["e4","c5","Nf3","d6","d4","cxd4","Nxd4","Nf6","Nc3","g6","Be3","Bg7"],name:{ru:"Сицилианский дракон",en:"Sicilian Dragon"},desc:{ru:"Слон g7 бьёт по диагонали a1–h8; белые идут в югославскую атаку.",en:"The g7 bishop rakes a1–h8; White heads for the Yugoslav Attack."},exru:["Белые захватывают центр.","Борьба за d4 с фланга.","Развитие коня.","d6 держит e5.","Белые вскрывают центр.","Размен фланговой пешки.","Конь в центре.","Конь атакует e4.","Конь защищает e4.","g6 — подготовка фианкетто.","Слон e3: белые готовят f3 и атаку.","Слон g7 — сердце дракона."],exen:["White seizes the centre.","Fighting for d4 from the flank.","Knight develops.","d6 holds e5.","White opens the centre.","Flank pawn traded.","Knight in the centre.","Knight attacks e4.","Knight defends e4.","g6 prepares the fianchetto.","Be3: White prepares f3 and an attack.","Bg7 — the heart of the Dragon."]},
-{id:"najdorf",side:"black",eco:"B92",moves:["e4","c5","Nf3","d6","d4","cxd4","Nxd4","Nf6","Nc3","a6","Bg5","e6","f4","Be7"],name:{ru:"Сицилианский Найдорф",en:"Sicilian Najdorf"},desc:{ru:"5…a6 — оружие Фишера и Каспарова. Старая главная линия 6.Bg5.",en:"5…a6 — Fischer's and Kasparov's weapon. Old main line 6.Bg5."},exru:["Белые захватывают центр.","Борьба за d4 с фланга.","Развитие коня.","d6 держит e5.","Открытая сицилианка.","Размен пешек.","Конь в центре.","Конь атакует e4.","Конь защищает e4.","a6 — контроль b5 и гибкость.","Слон связывает коня f6.","e6 держит d5.","f4 берёт пространство.","Слон развивается, чёрные готовы рокировать."],exen:["White seizes the centre.","Fighting for d4 from the flank.","Knight develops.","d6 holds e5.","The Open Sicilian.","Pawns exchanged.","Knight in the centre.","Knight attacks e4.","Knight defends e4.","a6 controls b5 and stays flexible.","Bishop pins the f6 knight.","e6 holds d5.","f4 grabs space.","Bishop develops, Black is ready to castle."]},
-{id:"winawer",side:"black",eco:"C18",moves:["e4","e6","d4","d5","Nc3","Bb4","e5","c5","a3","Bxc3+","bxc3"],name:{ru:"Французский Винавер",en:"French Winawer"},desc:{ru:"Связка коня c3, затем e5 c5 a3 Bxc3+ bxc3 — сдвоенные пешки.",en:"The c3 knight is pinned, then e5 c5 a3 Bxc3+ bxc3."},exru:["Белые захватывают центр.","Подготовка d5.","Белые строят центр.","Удар по e4.","Конь защищает e4.","Слон связывает коня c3.","Белые закрывают центр.","Подрыв основания цепи d4.","Белые прогоняют слона.","Размен: сдвоенные пешки c.","Слабость, но и открытая линия b."],exen:["White seizes the centre.","Prepares d5.","White builds the centre.","Hitting e4.","Knight defends e4.","The bishop pins c3.","White closes the centre.","Undermining the base of the d4 chain.","White chases the bishop.","The trade doubles the c-pawns.","A weakness — but also the open b-file."]},
-{id:"caroClass",side:"black",eco:"B19",moves:["e4","c6","d4","d5","Nc3","dxe4","Nxe4","Bf5","Ng3","Bg6","h4","h6","Nf3","Nd7"],name:{ru:"Каро-Канн · Спасский",en:"Caro-Kann · Spassky"},desc:{ru:"Классика Спасского: 6.h4 h6 7.Nf3 Nd7 — самая надёжная расстановка.",en:"Spassky's classical: 6.h4 h6 7.Nf3 Nd7."},exru:["Белые захватывают центр.","c6 готовит d5.","Белые строят центр.","Удар по e4.","Конь защищает e4.","Размен в центре.","Конь возвращается.","Слон вне пешечной цепи.","Конь гонит слона.","Слон остаётся активным.","Белые грозят h5.","h6 — убежище на h7.","Конь держит e5.","Nd7 поддерживает f6 и готовит c5."],exen:["White seizes the centre.","c6 prepares d5.","White builds the centre.","Hitting e4.","Knight defends e4.","Exchange in the centre.","Knight returns.","Bishop outside the chain.","Knight chases the bishop.","The bishop stays active.","White threatens h5.","h6 gives the h7 hideout.","The knight covers e5.","Nd7 supports f6 and prepares c5."]},
-{id:"grunfeld",side:"black",eco:"D86",moves:["d4","Nf6","c4","g6","Nc3","d5","cxd5","Nxd5","e4","Nxc3","bxc3","Bg7"],name:{ru:"Грюнфельд · разменный",en:"Grünfeld · Exchange"},desc:{ru:"Чёрные отдают идеальный центр, чтобы разрушить его давлением фигур.",en:"Black hands over the ideal centre to destroy it with piece pressure."},exru:["Белые захватывают центр.","Конь контролирует e4 и d5.","Расширение на ферзевом фланге.","Подготовка фианкетто.","Конь развивается.","Удар по центру до укрепления.","Разменный вариант.","Конь возвращает материал.","Белые строят идеальный центр.","Размен коней обязателен.","Пешки c3+d4+e4 — мишень.","Слон g7 давит на d4."],exen:["White seizes the centre.","Knight covers e4 and d5.","Expansion on the queenside.","Preparing the fianchetto.","Knight develops.","Striking the centre before it solidifies.","The exchange variation.","The knight recovers material.","White builds the ideal centre.","Trading knights is mandatory.","c3+d4+e4 — a target.","Bg7 pressures d4."]},
-{id:"kid",side:"black",eco:"E92",moves:["d4","Nf6","c4","g6","Nc3","Bg7","e4","d6","Nf3","O-O","Be2","e5"],name:{ru:"Староиндийская защита",en:"King's Indian Defense"},desc:{ru:"d6 не пускает пешку на e5 и готовит собственный прорыв …e5.",en:"d6 stops e5 and prepares Black's own …e5 break."},exru:["Белые захватывают центр.","Конь контролирует e4.","Расширение.","Подготовка фианкетто.","Конь развивается.","Слон на большой диагонали.","Белые строят идеальный центр.","d6 не пускает e5 и готовит …e5.","Естественное развитие.","Рокировка перед ударом.","Классическое развитие слона.","Прорыв e5 — главная идея."],exen:["White seizes the centre.","Knight covers e4.","Expansion.","Preparing the fianchetto.","Knight develops.","Bishop on the long diagonal.","White builds the ideal centre.","d6 stops e5 and prepares …e5.","Natural development.","Castling before the strike.","Classical bishop development.","The e5 break — the main idea."]},
-{id:"nimzo",side:"black",eco:"E41",moves:["d4","Nf6","c4","e6","Nc3","Bb4","e3","O-O","Bd3","d5"],name:{ru:"Нимцо-индийская · Рубинштейн",en:"Nimzo-Indian · Rubinstein"},desc:{ru:"Связка коня c3 не даёт провести e4; 4.e3 — система Рубинштейна.",en:"Pinning c3 prevents e4; 4.e3 is Rubinstein's system."},exru:["Белые захватывают центр.","Конь контролирует e4.","Расширение.","e6 готовит слона и держит d5.","Конь развивается.","Связка не даёт провести e4.","Рубинштейн: белые укрепляют центр.","Рокировка.","Слон на активную диагональ.","Удар d5 — борьба за e4."],exen:["White seizes the centre.","Knight covers e4.","Expansion.","e6 prepares the bishop and holds d5.","Knight develops.","The pin prevents e4.","Rubinstein: White fortifies the centre.","Castling.","Bishop to an active diagonal.","The d5 strike fights for e4."]},
-{id:"slav",side:"black",eco:"D17",moves:["d4","d5","c4","c6","Nf3","Nf6","Nc3","dxc4","a4","Bf5"],name:{ru:"Славянская · чешская",en:"Slav · Czech"},desc:{ru:"c6 держит d5, не запирая слона; чешский вариант 4…dxc4 5.a4 Bf5.",en:"c6 holds d5 without locking the bishop; Czech line 4…dxc4 5.a4 Bf5."},exru:["Белые захватывают центр.","Симметричный ответ.","Ферзевый гамбит.","c6 держит d5 и не запирает слона.","Конь развивается.","Конь держит e4 и d5.","Конь давит на d5.","Чистая славянская: пешка взята.","a4 не даёт закрепить пешку ходом b5.","Слон на f5 до e6 — чешский вариант."],exen:["White seizes the centre.","Symmetrical reply.","The Queen's Gambit.","c6 holds d5 without locking the bishop.","Knight develops.","Knight covers e4 and d5.","Knight pressures d5.","The pure Slav: the pawn is taken.","a4 stops b5 from holding it.","Bf5 before e6 — the Czech variation."]},
-{id:"benoni",side:"black",eco:"A61",moves:["d4","Nf6","c4","c5","d5","e6","Nc3","exd5","cxd5","d6"],name:{ru:"Бенони · модернистская",en:"Modern Benoni"},desc:{ru:"Асимметричная структура и контригра на ферзевом фланге.",en:"An asymmetric structure and queenside counterplay."},exru:["Белые захватывают центр.","Конь контролирует e4.","Расширение.","c5 сразу бьёт по d4.","Белые берут пространство.","e6 подрывает пешку d5.","Конь развивается.","Размен: полуоткрытая линия e.","Структура асимметрична.","d6 держит e5 и готовит g6."],exen:["White seizes the centre.","Knight covers e4.","Expansion.","c5 hits d4 immediately.","White gains space.","e6 undermines d5.","Knight develops.","Exchange: a half-open e-file.","The structure is asymmetric.","d6 holds e5 and prepares g6."]},
-{id:"dutch",side:"black",eco:"A90",moves:["d4","f5","c4","Nf6","Nc3","e6","Nf3","Be7"],name:{ru:"Голландская защита",en:"Dutch Defense"},desc:{ru:"f5 сразу заявляет права на e4 — рискованно, но агрессивно.",en:"f5 immediately claims e4 — risky but aggressive."},exru:["Белые захватывают центр.","f5 заявляет права на e4.","Расширение.","Конь контролирует e4 и d5.","Конь развивается.","e6 поддерживает f5 и открывает слона.","Естественное развитие.","Классическая голландская."],exen:["White seizes the centre.","f5 claims the e4 square.","Expansion.","Knight covers e4 and d5.","Knight develops.","e6 supports f5 and frees the bishop.","Natural development.","The classical Dutch."]}];
+{id:"italian",side:"white",eco:"C54",moves:["e4","e5","Nf3","Nc6","Bc4","Bc5","c3","Nf6","d4","exd4","cxd4","Bb4+"],name:{ru:"Итальянская · Джьоко Пиано",en:"Italian · Giuoco Piano"},desc:{ru:"Главная линия: 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ — центр и борьба за темп.",en:"Main line 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+."},exru:["Захват центра.","Симметричный ответ.","Конь атакует e5.","Конь защищает e5.","Слон прицеливается к f7.","Симметричное развитие слона.","c3 готовит d4.","Конь с темпом на e4.","Прорыв в центре.","Размен.","Пешка возвращается.","Шах с темпом."],exen:["Seizes the centre.","Symmetrical reply.","Knight attacks e5.","Knight defends e5.","Bishop eyes f7.","Symmetrical bishop.","c3 prepares d4.","Tempo on e4.","The break.","Exchange.","Pawn returns.","Check with tempo."]},
+{id:"ruy",side:"white",eco:"C84",moves:["e4","e5","Nf3","Nc6","Bb5","a6","Ba4","Nf6","O-O","Be7"],name:{ru:"Испанская партия",en:"Ruy Lopez"},desc:{ru:"Закрытая испанская: слон давит на c6.",en:"Closed Ruy Lopez."},exru:["Захват центра.","Ответ.","Атака e5.","Защита e5.","Давление на c6.","Прогоняет слона.","Слон сохраняет диагональ.","Темп на e4.","Король в безопасности.","Развитие."],exen:["Centre.","Reply.","Attacks e5.","Defends e5.","Pressure on c6.","Chases bishop.","Keeps diagonal.","Tempo on e4.","King safety.","Development."]},
+{id:"scotch",side:"white",eco:"C45",moves:["e4","e5","Nf3","Nc6","d4","exd4","Nxd4","Nf6","Nxc6","bxc6","e5","Qe7"],name:{ru:"Шотландская · Мизес",en:"Scotch · Mieses"},desc:{ru:"Линия Мизеса со связкой по линии e.",en:"Mieses line."},exru:["Центр.","Ответ.","Атака e5.","Защита e5.","Ранний d4.","Размен.","Конь в центре.","Атака e4.","Размен коня.","Сдвоенные пешки.","Гонит коня.","Связка."],exen:["Centre.","Reply.","Attacks e5.","Defends e5.","Early d4.","Exchange.","Knight centre.","Hits e4.","Trade.","Doubled pawns.","Kicks knight.","Pin."]},
+{id:"sicilian",side:"white",eco:"B90",moves:["e4","c5","Nf3","d6","d4","cxd4","Nxd4","Nf6","Nc3","a6"],name:{ru:"Сицилианская · открытая",en:"Sicilian · Open"},desc:{ru:"Открытая сицилианка, Найдорф.",en:"Open Sicilian, Najdorf."},exru:["Центр.","Борьба за d4.","Развитие.","d6 держит e5.","Вскрытие.","Размен.","Конь в центре.","Атака e4.","Защита e4.","Контроль b5."],exen:["Centre.","Fights d4.","Development.","d6 holds e5.","Opening.","Exchange.","Knight centre.","Hits e4.","Defends e4.","Controls b5."]},
+{id:"french",side:"white",eco:"C14",moves:["e4","e6","d4","d5","Nc3","Nf6","Bg5","Be7","e5","Nfd7"],name:{ru:"Французская · классика",en:"French · Classical"},desc:{ru:"Классическая французская с подрывом c5.",en:"Classical French."},exru:["Центр.","Подготовка d5.","Полный центр.","Удар по e4.","Защита e4.","Атака e4.","Связка.","Разрыв связки.","Гонит коня.","Подрыв."],exen:["Centre.","Prepares d5.","Full centre.","Hits e4.","Defends e4.","Attacks e4.","Pin.","Breaks pin.","Kicks knight.","Break."]},
+{id:"caro",side:"white",eco:"B18",moves:["e4","c6","d4","d5","Nc3","dxe4","Nxe4","Bf5","Ng3","Bg6","h4","h6"],name:{ru:"Каро-Канн · классика",en:"Caro-Kann · Classical"},desc:{ru:"Слон выходит до пешечной цепи.",en:"Bishop before the chain."},exru:["Центр.","c6 готовит d5.","Центр.","Удар по e4.","Защита.","Размен.","Возврат.","Слон вне цепи.","Гонит слона.","Слон активен.","Грозит h5.","Убежище."],exen:["Centre.","c6 prepares d5.","Centre.","Hits e4.","Defence.","Exchange.","Return.","Bishop out.","Chases.","Active.","Threat h5.","Hideout."]},
+{id:"scandi",side:"white",eco:"B01",moves:["e4","d5","exd5","Qxd5","Nc3","Qa5","d4","Nf6","Nf3","Bf5"],name:{ru:"Скандинавская защита",en:"Scandinavian"},desc:{ru:"Главная линия 3…Qa5.",en:"Main line 3…Qa5."},exru:["Центр.","Удар.","Размен.","Ранний ферзь.","Темп.","Ферзь активен.","Центр.","Контроль.","Развитие.","Слон наружу."],exen:["Centre.","Strike.","Exchange.","Early queen.","Tempo.","Active queen.","Centre.","Control.","Development.","Bishop out."]},
+{id:"pirc",side:"white",eco:"B08",moves:["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","Be2","O-O"],name:{ru:"Защита Пирца",en:"Pirc Defense"},desc:{ru:"Фианкетто и подрыв центра.",en:"Fianchetto and break."},exru:["Центр.","Гибко.","Центр.","Атака e4.","Защита.","Фианкетто.","Развитие.","Большая диагональ.","Надёжно.","Рокировка."],exen:["Centre.","Flexible.","Centre.","Hits e4.","Defence.","Fianchetto.","Development.","Long diagonal.","Safe.","Castle."]},
+{id:"alekhine",side:"white",eco:"B04",moves:["e4","Nf6","e5","Nd5","d4","d6","Nf3"],name:{ru:"Защита Алехина",en:"Alekhine Defense"},desc:{ru:"Конь провоцирует пешки.",en:"Knight provokes pawns."},exru:["Центр.","Провокация.","Гонит коня.","Сильное поле.","Широкий центр.","Подрыв e5.","Развитие."],exen:["Centre.","Provocation.","Chases.","Strong square.","Broad centre.","Undermines e5.","Development."]},
+{id:"qgd",side:"white",eco:"D35",moves:["d4","d5","c4","e6","Nc3","Nf6","cxd5","exd5","Bg5","Be7"],name:{ru:"Ферзевый гамбит отказанный",en:"QGD"},desc:{ru:"Разменный вариант.",en:"Exchange variation."},exru:["Центр.","Ответ.","Гамбит.","Отказан.","Давление.","Защита.","Размен.","Линия e.","Связка.","Разрыв."],exen:["Centre.","Reply.","Gambit.","Declined.","Pressure.","Defence.","Exchange.","e-file.","Pin.","Break."]},
+{id:"dragon",side:"black",eco:"B72",moves:["e4","c5","Nf3","d6","d4","cxd4","Nxd4","Nf6","Nc3","g6","Be3","Bg7"],name:{ru:"Сицилианский дракон",en:"Sicilian Dragon"},desc:{ru:"Слон g7 — сердце дракона.",en:"The g7 bishop."},exru:["Центр.","Фланг.","Развитие.","d6.","Вскрытие.","Размен.","Конь.","Атака e4.","Защита.","Фианкетто.","Атака белых.","Дракон."],exen:["Centre.","Flank.","Development.","d6.","Opening.","Exchange.","Knight.","Hits e4.","Defence.","Fianchetto.","White attack.","Dragon."]},
+{id:"najdorf",side:"black",eco:"B92",moves:["e4","c5","Nf3","d6","d4","cxd4","Nxd4","Nf6","Nc3","a6","Bg5","e6","f4","Be7"],name:{ru:"Сицилианский Найдорф",en:"Sicilian Najdorf"},desc:{ru:"Оружие Фишера и Каспарова.",en:"Fischer's weapon."},exru:["Центр.","Фланг.","Развитие.","d6.","Открытая.","Размен.","Конь.","Атака.","Защита.","a6.","Связка.","e6.","Пространство.","Развитие."],exen:["Centre.","Flank.","Development.","d6.","Open.","Exchange.","Knight.","Attack.","Defence.","a6.","Pin.","e6.","Space.","Development."]},
+{id:"winawer",side:"black",eco:"C18",moves:["e4","e6","d4","d5","Nc3","Bb4","e5","c5","a3","Bxc3+","bxc3"],name:{ru:"Французский Винавер",en:"French Winawer"},desc:{ru:"Связка коня c3.",en:"Pinning c3."},exru:["Центр.","d5.","Центр.","Удар.","Защита.","Связка.","Закрытие.","Подрыв.","Прогоняет.","Размен.","Слабость."],exen:["Centre.","d5.","Centre.","Strike.","Defence.","Pin.","Closing.","Break.","Chases.","Trade.","Weakness."]},
+{id:"caroClass",side:"black",eco:"B19",moves:["e4","c6","d4","d5","Nc3","dxe4","Nxe4","Bf5","Ng3","Bg6","h4","h6","Nf3","Nd7"],name:{ru:"Каро-Канн · Спасский",en:"Caro-Kann · Spassky"},desc:{ru:"Самая надёжная расстановка.",en:"The solid setup."},exru:["Центр.","c6.","Центр.","Удар.","Защита.","Размен.","Возврат.","Слон.","Гонит.","Активен.","h5.","h7.","e5.","Поддержка."],exen:["Centre.","c6.","Centre.","Strike.","Defence.","Exchange.","Return.","Bishop.","Chases.","Active.","h5.","h7.","e5.","Support."]},
+{id:"grunfeld",side:"black",eco:"D86",moves:["d4","Nf6","c4","g6","Nc3","d5","cxd5","Nxd5","e4","Nxc3","bxc3","Bg7"],name:{ru:"Грюнфельд · разменный",en:"Grünfeld · Exchange"},desc:{ru:"Отдать центр, чтобы разрушить.",en:"Give the centre to break it."},exru:["Центр.","Контроль.","Расширение.","Фианкетто.","Развитие.","Удар.","Размен.","Возврат.","Идеальный центр.","Размен.","Мишень.","Давление."],exen:["Centre.","Control.","Expansion.","Fianchetto.","Development.","Strike.","Exchange.","Return.","Ideal centre.","Trade.","Target.","Pressure."]},
+{id:"kid",side:"black",eco:"E92",moves:["d4","Nf6","c4","g6","Nc3","Bg7","e4","d6","Nf3","O-O","Be2","e5"],name:{ru:"Староиндийская защита",en:"King's Indian"},desc:{ru:"Прорыв …e5 — главная идея.",en:"The …e5 break."},exru:["Центр.","Контроль.","Расширение.","Фианкетто.","Развитие.","Диагональ.","Центр.","d6.","Развитие.","Рокировка.","Слон.","Прорыв."],exen:["Centre.","Control.","Expansion.","Fianchetto.","Development.","Diagonal.","Centre.","d6.","Development.","Castle.","Bishop.","Break."]},
+{id:"nimzo",side:"black",eco:"E41",moves:["d4","Nf6","c4","e6","Nc3","Bb4","e3","O-O","Bd3","d5"],name:{ru:"Нимцо-индийская · Рубинштейн",en:"Nimzo-Indian · Rubinstein"},desc:{ru:"Связка не даёт e4.",en:"The pin prevents e4."},exru:["Центр.","Контроль.","Расширение.","e6.","Развитие.","Связка.","Рубинштейн.","Рокировка.","Диагональ.","Борьба за e4."],exen:["Centre.","Control.","Expansion.","e6.","Development.","Pin.","Rubinstein.","Castle.","Diagonal.","Fights e4."]},
+{id:"slav",side:"black",eco:"D17",moves:["d4","d5","c4","c6","Nf3","Nf6","Nc3","dxc4","a4","Bf5"],name:{ru:"Славянская · чешская",en:"Slav · Czech"},desc:{ru:"c6 держит d5, не запирая слона.",en:"c6 holds d5."},exru:["Центр.","Ответ.","Гамбит.","c6.","Развитие.","Контроль.","Давление.","Взято.","Стоп b5.","Слон f5."],exen:["Centre.","Reply.","Gambit.","c6.","Development.","Control.","Pressure.","Taken.","Stops b5.","Bf5."]},
+{id:"benoni",side:"black",eco:"A61",moves:["d4","Nf6","c4","c5","d5","e6","Nc3","exd5","cxd5","d6"],name:{ru:"Бенони · модернистская",en:"Modern Benoni"},desc:{ru:"Асимметрия и контригра.",en:"Asymmetry and counterplay."},exru:["Центр.","Контроль.","Расширение.","Удар.","Пространство.","Подрыв.","Развитие.","Размен.","Асимметрия.","d6."],exen:["Centre.","Control.","Expansion.","Strike.","Space.","Break.","Development.","Exchange.","Asymmetry.","d6."]},
+{id:"dutch",side:"black",eco:"A90",moves:["d4","f5","c4","Nf6","Nc3","e6","Nf3","Be7"],name:{ru:"Голландская защита",en:"Dutch Defense"},desc:{ru:"f5 заявляет права на e4.",en:"f5 claims e4."},exru:["Центр.","Заявка.","Расширение.","Контроль.","Развитие.","Поддержка.","Развитие.","Классика."],exen:["Centre.","Claim.","Expansion.","Control.","Development.","Support.","Development.","Classical."]}];
 const opName=o=>o.name[S.lang]||o.name.en,opDesc=o=>o.desc[S.lang]||o.desc.en,opEx=o=>S.lang==='ru'?o.exru:o.exen;
 const BOOK_FILES=['a.tsv','b.tsv','c.tsv','d.tsv','e.tsv'];
 let BOOK={},BOOKSTAT={lines:0,pos:0,ms:0,files:0,skipped:0};
@@ -1010,7 +1032,7 @@ if(bookAddLine(toks)>=2)lines++}
 return lines}
 async function loadBook(){const t0=performance.now();BOOK={};BOOKSTAT={lines:0,pos:0,ms:0,files:0,skipped:0};renderBookChip();
 for(const f of BOOK_FILES){let txt=null;
-try{const r=await fetch(f,{cache:"no-store"});if(r.ok)txt=await r.text()}catch(e){}
+try{const r=await fetch(f,{cache:"force-cache"});if(r.ok)txt=await r.text()}catch(e){}
 if(txt==null){BOOKSTAT.skipped++;renderBookChip();continue}
 BOOKSTAT.files++;BOOKSTAT.lines+=bookParseText(txt);BOOKSTAT.pos=Object.keys(BOOK).length;
 await new Promise(r=>setTimeout(r,0));renderBookChip()}
@@ -1025,7 +1047,7 @@ const pool=bk.filter(x=>x.w>=Math.max(1,mx*0.25));
 const tot=pool.reduce((a,x)=>a+x.w,0);let r=Math.random()*tot,pick=pool[0];
 for(const x of pool){r-=x.w;if(r<=0){pick=x;break}}
 const m=pickLegal(pick.uci);if(!m)return null;
-if(matNet(P,m)<0)return null;
+if(matNet(P,m)<-60)return null;
 return m}
 function detectOpening(){let best="—",bn=0;for(const o of OPENINGS){const q=newPos();let ok=0;for(let i=0;i<o.moves.length&&i<HIST.length;i++){const m=parseSAN(q,o.moves[i]);if(!m||uci(m)!==HIST[i].uci)break;doMove(q,m);ok++}if(ok>=3&&ok>bn){bn=ok;best=opName(o)}}return best}
 const AVATARS=["♞","♜","♝","♛","♚","♟","🦁","🐺","🦅","🐉","🔥","⚡","🌊","🗿","🎯","👑","🧠","🛰"];
@@ -1083,7 +1105,7 @@ const gamesOf=id=>{try{return JSON.parse(localStorage.getItem("vo.games."+id)||"
 const getGames=()=>{try{return JSON.parse(localStorage.getItem(gamesKey())||"[]")}catch(e){return[]}};
 const setGames=a=>{try{localStorage.setItem(gamesKey(),JSON.stringify(a))}catch(e){}};
 function saveGameRec(g){const a=getGames(),i=a.findIndex(x=>x.id===g.id);if(i>=0)a[i]=g;else a.unshift(g);setGames(a)}
-const SEED=[{id:"seed1",date:Date.parse("2026-11-28T19:12:00"),opp:"Vorty (1000)",res:"loss",why:"mateB",moves:["f3","e5","g4","Qh4#"],acc:22.4,opening:"Fool's mate",note:"",demo:true,tc:0,side:"w"},{id:"seed2",date:Date.parse("2026-12-01T21:05:00"),opp:"Vorty (1000)",res:"win",why:"mateW",moves:["e4","e5","Bc4","Nc6","Qh5","Nf6","Qxf7#"],acc:91.2,opening:"Scholar's mate",note:"",demo:true,tc:0,side:"w"},{id:"seed3",date:Date.parse("2026-12-03T11:40:00"),opp:"Vorty (1000)",res:"win",why:"mateW",moves:["e4","e5","Nf3","Nc6","Bc4","d6","Nc3","Bg4","Nxe5","Bxd1","Bxf7+","Ke7","Nd5#"],acc:88.6,opening:"Légal trap",note:"",demo:true,tc:0,side:"w"}];
+const SEED=[{id:"seed1",date:Date.parse("2026-11-28T19:12:00"),opp:"Vorty",res:"loss",why:"mateB",moves:["f3","e5","g4","Qh4#"],acc:22.4,opening:"Fool's mate",note:"",demo:true,tc:0,side:"w"},{id:"seed2",date:Date.parse("2026-12-01T21:05:00"),opp:"Vorty",res:"win",why:"mateW",moves:["e4","e5","Bc4","Nc6","Qh5","Nf6","Qxf7#"],acc:91.2,opening:"Scholar's mate",note:"",demo:true,tc:0,side:"w"},{id:"seed3",date:Date.parse("2026-12-03T11:40:00"),opp:"Vorty",res:"win",why:"mateW",moves:["e4","e5","Nf3","Nc6","Bc4","d6","Nc3","Bg4","Nxe5","Bxd1","Bxf7+","Ke7","Nd5#"],acc:88.6,opening:"Légal trap",note:"",demo:true,tc:0,side:"w"}];
 function ensureSeed(){if(localStorage.getItem(gamesKey())===null)setGames(SEED.map(g=>Object.assign({},g)))}
 const titleOf=e=>e<400?"I":e<700?"II":e<1000?"III":e<1400?"IV":e<1900?"V":"VI";
 const CATS=["bullet","blitz","rapid","classical"];
@@ -1109,7 +1131,7 @@ window.addEventListener("vo:leaders",e=>{mergeOnline(e.detail);renderLeaders()})
 window.addEventListener("vo:accounts",e=>{mergeOnline(e.detail);dedupeAccounts();renderLeaders()});
 function mp(){return window.MP||window.mp||window.MPAPI||null}
 function mpCall(fn,arg){const M=mp();if(M&&typeof M[fn]==="function"){try{return M[fn](arg)}catch(e){}}
-try{if(typeof window[fn]==="function")return window[fn](arg)}catch(e){}
+try{if(typeof window[fn]==="function"&&window[fn]!==offerDraw)return window[fn](arg)}catch(e){}
 return undefined}
 function pullNetworkAccounts(){const src=[];const M=mp();
 if(M){["accounts","players","leaders","users","list","rating","ratings"].forEach(k=>{try{const v=typeof M[k]==="function"?M[k]():M[k];if(Array.isArray(v))src.push.apply(src,v);else if(v&&Array.isArray(v.list))src.push.apply(src,v.list)}catch(e){}})}
@@ -1207,7 +1229,7 @@ const isPaused=()=>(pauseUser||pauseNav)&&!NET.on;
 const atLive=()=>cur===HIST.length-1;
 const stateAt=i=>{const p=newPos();for(let k=0;k<=i&&k<HIST.length;k++)doMove(p,HIST[k].move);return p};
 const refreshLegal=()=>{LEGA=legal(P)};
-function pushRep(){REP.push(C.key(P));if(REP.length>80)REP.shift()}
+function pushRep(){REP.push(C.key(P));if(REP.length>90)REP.shift()}
 function isRep(){const k=C.key(P);let n=0;for(const x of REP)if(x===k)n++;return n>=3}
 function insufficient(){const b=P.b,list=[];for(let i=0;i<64;i++){const q=b[i];if(q&&pt(q)!==6)list.push(pt(q))}if(list.length===0)return true;if(list.length===1&&(list[0]===2||list[0]===3))return true;if(list.length===2&&list.every(x=>x===3))return true;return false}
 const shouldBot=()=>!over&&!isPaused()&&atLive()&&!NET.on&&(G.mode==="watch"||(G.mode==="bot"&&P.turn!==G.side));
@@ -1226,7 +1248,7 @@ function playerLabel(color){const mini=u=>'<span class="ava mini">'+avaHTML(u)+"
 if(NET.on){const mine=color===NET.side;const u=mine?(me()||{ava:'♟'}):NET.opp;return mini(u)+esc(mine?(me()?me().name:t('guest')):(NET.opp.name||"Opponent"))+' <em>'+(mine?myElo():(NET.opp.elo||300))+'</em>'}
 if(G.mode==="self"){const m=me();return mini(m||{ava:'♟'})+(m?esc(m.name):esc(t('guest')))+' <em>'+esc(color==="w"?t('white'):t('black'))+'</em>'}
 const botSide=G.mode==="watch"?null:(G.side==="w"?"b":"w");
-if(botSide===null||color===botSide)return '<span class="ava mini">♞</span>Vorty <em>(1000)</em>';
+if(botSide===null||color===botSide)return '<span class="ava mini">♞</span>Vorty <em>engine</em>';
 const m=me();return mini(m||{ava:'♟'})+(m?esc(m.name):esc(t('guest')))+' <em>'+myElo()+'</em>'}
 const mvSVG=(id,size)=>'<svg class="mvb" viewBox="0 0 24 24" width="'+size+'" height="'+size+'"><use href="#'+id+'"/></svg>';
 function renderBoard(){const el=$("board");if(!el)return;el.innerHTML="";
@@ -1242,7 +1264,7 @@ if(premove&&(i===premove.from||i===premove.to))d.classList.add("pre");
 const tm=targets.find(m=>m.to===i)||preTargets.find(m=>m.to===i);if(tm)d.classList.add(tm.captured||tm.isEp?"cap":"dot");
 if(T.coords){if(c===0){const s=document.createElement("div");s.className="co r";s.textContent=8-r;d.appendChild(s)}if(r===7){const s=document.createElement("div");s.className="co f";s.textContent="abcdefgh"[c];d.appendChild(s)}}
 if(P.b[i])d.appendChild(pieceNode(P.b[i]));
-if(cur>=0&&HIST[cur]&&HIST[cur].move.to===i&&HIST[cur].badge&&HIST[cur].badge.svg)d.insertAdjacentHTML("beforeend",mvSVG(HIST[cur].badge.svg,16));
+if(cur>=0&&HIST[cur]&&HIST[cur].move.to===i&&HIST[cur].badge&&HIST[cur].badge.svg)d.insertAdjacentHTML("beforeend",mvSVG(HIST[cur].badge.svg,17));
 el.appendChild(d)}
 $("arrows").innerHTML=arrow?arrowSVG(arrow):"";renderTrays();renderEval();renderMoves();renderClocks();renderPm();updatePauseUI()}
 function arrowSVG(u){const f=sqIndex(u.slice(0,2)),t2=sqIndex(u.slice(2,4));const q=i=>{const v=flipped?63-i:i;return[(v%8)*12.5+6.25,Math.floor(v/8)*12.5+6.25]};const a=q(f),b=q(t2);
@@ -1254,7 +1276,8 @@ const fill=(el,arr)=>{if(!el)return;el.innerHTML="";arr.sort((a,b)=>MU[pt(a)]-MU
 fill($("capTop"),tc);fill($("capBot"),bc);$("whoTop").innerHTML=playerLabel(topColor);$("whoBot").innerHTML=playerLabel(topColor==="w"?"b":"w");
 const ta=topColor==="w"?wv-bv:bv-wv,ba=-ta;$("advTop").style.display=ta>0?"":"none";$("advTop").textContent="+"+ta;$("advBot").style.display=ba>0?"":"none";$("advBot").textContent="+"+ba;
 normalizeAvatars($("whoTop"));normalizeAvatars($("whoBot"))}
-function renderEval(){const e=$("ebar");if(!e)return;e.style.display=T.evalBar?"":"none";$("ebw").style.height=(50+clamp(lastEval,-1000,1000)/1000*46)+"%";$("ebn").textContent=Math.abs(lastEval)>29000?(lastEval>0?"M":"-M"):((lastEval>0?"+":"")+(lastEval/100).toFixed(1));e.classList.toggle("neg",lastEval<0)}
+function evalText(cp){if(Math.abs(cp)>29000)return cp>0?"M":"-M";return (cp>0?"+":"")+(cp/100).toFixed(1)}
+function renderEval(){const e=$("ebar");if(!e)return;e.style.display=T.evalBar?"":"none";$("ebw").style.height=(50+clamp(lastEval,-1000,1000)/1000*46)+"%";$("ebn").textContent=evalText(lastEval);e.classList.toggle("neg",lastEval<0)}
 function renderMoves(){const el=$("moves");if(!el)return;el.innerHTML="";
 for(let i=0;i<HIST.length;i+=2){const row=document.createElement("div");row.className="mrow";const n=document.createElement("span");n.className="no";n.textContent=(i/2+1)+".";row.appendChild(n);
 for(let k=0;k<2;k++){const idx=i+k,c=document.createElement("span");if(idx<HIST.length){const h=HIST[idx];c.className="mv"+(cur===idx?" on":"");c.innerHTML=esc(h.san)+(h.badge&&h.badge.svg?mvSVG(h.badge.svg,12):"");c.onclick=()=>goto(idx)}row.appendChild(c)}el.appendChild(row)}
@@ -1266,24 +1289,22 @@ $("clkTop").className="clock"+(!p&&P.turn===topColor&&!over?" on":"")+(tv<30?" l
 $("clkBot").className="clock"+(!p&&P.turn!==topColor&&!over?" on":"")+(bv<30?" low":"")+(p?" hold":"")}
 function renderPm(){const bar=$("pmBar");if(!bar)return;if(!premove){bar.style.display="none";return}bar.style.display="";$("pmTxt").textContent=t('pm')+": "+sqName(premove.from)+"→"+sqName(premove.to)+(premove.promo?"="+("PNBRQK"[premove.promo-1]):"");$("pmCancelT").textContent=t('cancel')}
 function setStatus(txt,icon){const s=$("status");if(s)s.innerHTML='<svg class="ico"><use href="#i-'+(icon||"play")+'"/></svg><span>'+esc(txt)+"</span>"}
-function ticker(txt){const el=$("ticker");if(!el)return;const p=isPaused();el.innerHTML='<span class="pulse'+(p?' hold':'')+'"></span><b>'+esc(txt)+"</b><span class='s'>│</span>"+(NET.on?"NET · "+esc(NET.opp.name||""):"Vorty 1000")+"<span class='s'>│</span>"+esc(me()?me().name:t('guest'))+(isOwner()?"<span class='s'>│</span>"+esc(t('owner')):"")}
+function ticker(txt){const el=$("ticker");if(!el)return;const p=isPaused();el.innerHTML='<span class="pulse'+(p?' hold':'')+'"></span><b>'+esc(txt)+"</b><span class='s'>│</span>"+(NET.on?"NET · "+esc(NET.opp.name||""):"Vorty")+"<span class='s'>│</span>"+esc(me()?me().name:t('guest'))+(isOwner()?"<span class='s'>│</span>"+esc(t('owner')):"")}
 function updatePauseUI(){const p=isPaused();const veil=$("pauseVeil");if(veil)veil.classList.toggle("on",p&&curScreen==='play'&&!over);const b=$("btnPause");if(b)b.innerHTML='<svg class="ico"><use href="#i-'+(p?'play':'pause')+'"/></svg>';$("chipNet").style.display=NET.on?"":"none";ticker(p?t('paused'):t('ready'))}
 function syncPause(){const p=isPaused();if(p){stopClock();clearTimeout(botTimer);clearTimeout(watchdog);epoch++;botBusy=false;if(DR)dragEnd(false)}else if(started&&!over&&atLive()){if(S.tc>0)startClock();if(shouldBot())scheduleBot()}
 updatePauseUI();if(!over&&curScreen==='play'){if(p)setStatus(t('paused'),'pause');else setStatus(shouldBot()?t('botThink'):(NET.on&&P.turn!==NET.side?t('oppThink'):t('yourTurn')),shouldBot()?'bulb':'play')}renderHome()}
 function burst(u,capture){if(!T.motion||T.anim===0||!T.dragFx)return;const box=$("fx");if(!box)return;const rect=box.getBoundingClientRect(),sz=rect.width/8;const idx=sqIndex(u.slice(2,4)),v=flipped?63-idx:idx,x=(v%8)*sz+sz/2,y=Math.floor(v/8)*sz+sz/2;
-for(let i=0;i<(capture?16:6);i++){const p=document.createElement("div"),s=capture?4+Math.random()*4:3;p.style.cssText="position:absolute;left:"+x+"px;top:"+y+"px;width:"+s+"px;height:"+s+"px;border-radius:2px;background:"+(capture?"var(--a1)":"var(--text)")+";opacity:.9";box.appendChild(p);const ang=Math.random()*Math.PI*2,d=(capture?30:15)+Math.random()*22;
-p.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:.9},{transform:"translate("+(Math.cos(ang)*d-s/2)+"px,"+(Math.sin(ang)*d-s/2)+"px) scale(0)",opacity:0}],{duration:(capture?560:340)/(T.anim/100),easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>p.remove()}
-if(capture){const ring=document.createElement("div");ring.style.cssText="position:absolute;left:"+x+"px;top:"+y+"px;width:"+sz*.7+"px;height:"+sz*.7+"px;margin:"+(-sz*.35)+"px 0 0 "+(-sz*.35)+"px;border-radius:50%;border:2px solid var(--a1)";box.appendChild(ring);ring.animate([{transform:"scale(.4)",opacity:.85},{transform:"scale(1.5)",opacity:0}],{duration:420/(T.anim/100),easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>ring.remove()}}
+for(let i=0;i<(capture?14:5);i++){const p=document.createElement("div"),s=capture?4+Math.random()*4:3;p.style.cssText="position:absolute;left:"+x+"px;top:"+y+"px;width:"+s+"px;height:"+s+"px;border-radius:2px;background:"+(capture?"var(--a1)":"var(--text)")+";opacity:.9";box.appendChild(p);const ang=Math.random()*Math.PI*2,d=(capture?30:15)+Math.random()*22;
+p.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:.9},{transform:"translate("+(Math.cos(ang)*d-s/2)+"px,"+(Math.sin(ang)*d-s/2)+"px) scale(0)",opacity:0}],{duration:(capture?560:340)/(T.anim/100),easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>p.remove()}}
 function cellAt(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;const c=el.closest(".cell");return c&&c.parentElement===$("board")?+c.dataset.i:null}
 function cellRect(i){const v=flipped?63-i:i;const c=$("board").children[v];return c?c.getBoundingClientRect():null}
 function dragStart(i,x,y){const code=P.b[i],r=cellRect(i);if(!r)return;sel=i;renderBoard();const v=flipped?63-i:i,cell=$("board").children[v];if(cell)cell.classList.add("ghosted");
 const layer=$("dragLayer"),ghost=document.createElement("div");ghost.className="dragpc";const size=r.width*1.16;ghost.style.width=size+"px";ghost.style.height=size+"px";ghost.appendChild(pieceNode(code,""));layer.appendChild(ghost);
 const ring=document.createElement("div");ring.className="dragring";ring.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";if(T.dragFx&&T.motion)layer.appendChild(ring);
 const pool=canPre()&&!canPlay()?legal(cloneP(P)).filter(m=>pc(m.piece)===mySide()):LEGA;
-DR={from:i,ghost,ring,size,px:x,py:y,tilt:0,hover:null,lastSpark:0,targets:pool.filter(m=>m.from===i)};$("frame").classList.add("dragging");dragMove(x,y);sfx("pick")}
+DR={from:i,ghost,ring,size,px:x,py:y,tilt:0,hover:null,targets:pool.filter(m=>m.from===i)};$("frame").classList.add("dragging");dragMove(x,y);sfx("pick")}
 function dragMove(x,y){if(!DR)return;const dx=x-DR.px;DR.tilt=clamp(DR.tilt*.7+dx*.5,-14,14);DR.px=x;DR.py=y;DR.ghost.style.transform="translate("+(x-DR.size/2)+"px,"+(y-DR.size/2)+"px) rotate("+DR.tilt.toFixed(1)+"deg)";
-const i=cellAt(x,y);if(i!==DR.hover){document.querySelectorAll(".cell.drop").forEach(c=>c.classList.remove("drop"));DR.hover=i;if(i!==null&&DR.targets.some(m=>m.to===i)){const v=flipped?63-i:i,c=$("board").children[v];if(c)c.classList.add("drop")}}
-if(T.dragFx&&T.motion&&T.anim>0){const now=performance.now();if(now-DR.lastSpark>55&&Math.abs(dx)>3){DR.lastSpark=now;const s=document.createElement("div");s.className="spark";s.style.left=(x-2.5+(Math.random()*16-8))+"px";s.style.top=(y-2.5+(Math.random()*16-8))+"px";$("dragLayer").appendChild(s);s.animate([{opacity:.75,transform:"scale(1)"},{opacity:0,transform:"scale(0) translateY(14px)"}],{duration:420,easing:"ease-out"}).onfinish=()=>s.remove()}}}
+const i=cellAt(x,y);if(i!==DR.hover){document.querySelectorAll(".cell.drop").forEach(c=>c.classList.remove("drop"));DR.hover=i;if(i!==null&&DR.targets.some(m=>m.to===i)){const v=flipped?63-i:i,c=$("board").children[v];if(c)c.classList.add("drop")}}}
 function dragEnd(commit){if(!DR)return;const d=DR;DR=null;lastDragEnd=performance.now();$("frame").classList.remove("dragging");document.querySelectorAll(".cell.drop").forEach(c=>c.classList.remove("drop"));if(d.ring)d.ring.remove();
 const mv=commit&&d.hover!==null?d.targets.find(m=>m.to===d.hover):null;const fin=()=>{d.ghost.remove();document.querySelectorAll(".cell.ghosted").forEach(c=>c.classList.remove("ghosted"))};
 if(mv){const r=cellRect(mv.to);if(r&&T.motion&&T.anim>0)d.ghost.animate([{transform:d.ghost.style.transform},{transform:"translate("+(r.left+r.width/2-d.size/2)+"px,"+(r.top+r.height/2-d.size/2)+"px) rotate(0deg) scale(.92)"}],{duration:110/(T.anim/100),easing:"cubic-bezier(.3,.9,.3,1)"}).onfinish=()=>{fin();commitMove(mv)};else{fin();commitMove(mv)}}
@@ -1305,8 +1326,8 @@ const c=e.target.closest(".cell");if(!c)return;const i=+c.dataset.i;if(!canPlay(
 const st={i,x:e.clientX,y:e.clientY,active:false,id:e.pointerId};DR=null;
 const hold=setTimeout(()=>{if(!DR&&st.id!==null){dragStart(st.i,st.x,st.y);st.active=true}},130);
 const move=ev=>{if(ev.pointerId!==st.id)return;if(!st.active&&Math.hypot(ev.clientX-st.x,ev.clientY-st.y)>5){clearTimeout(hold);dragStart(st.i,st.x,st.y);st.active=true}if(st.active){ev.preventDefault();dragMove(ev.clientX,ev.clientY)}};
-const up=ev=>{if(ev.pointerId!==st.id)return;clearTimeout(hold);window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",cancel);if(st.active)dragEnd(true);st.id=null};
 const cancel=()=>{clearTimeout(hold);window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",cancel);if(st.active)dragEnd(false);st.id=null};
+const up=ev=>{if(ev.pointerId!==st.id)return;clearTimeout(hold);window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",cancel);if(st.active)dragEnd(true);st.id=null};
 window.addEventListener("pointermove",move,{passive:false});window.addEventListener("pointerup",up);window.addEventListener("pointercancel",cancel)})}
 function tapCell(i){const pre=canPre()&&!canPlay();if(!canPlay()&&!pre)return;const q=P.b[i];
 if(sel===null){if(q&&pc(q)===mySide()){sel=i;arrow=null;renderBoard()}return}
@@ -1335,21 +1356,20 @@ function endDraw(why){if(over)return;premove=null;renderPm();over={res:"draw",wh
 function finish(){stopClock();clearTimeout(botTimer);clearTimeout(watchdog);botBusy=false;epoch++;premove=null;
 const res=over.res;renderBoard();setStatus(over.why,res==="draw"?"half":"check");
 toast(res==="win"?t('youWin')+" "+over.why:res==="loss"?t('youLose')+" "+over.why:t('drawResult')+" · "+over.why,res==="win"?"ok":res==="loss"?"bad":"warn");
-if(started&&HIST.length){const g={id:"g"+Date.now(),date:Date.now(),opp:NET.on?(NET.opp.name||"Opponent"):(G.mode==="bot"?"Vorty (1000)":G.mode==="watch"?"Vorty vs Vorty":t('selfPlay')),res,why:over.why,moves:HIST.map(h=>h.san),tc:S.tc,acc:null,opening:detectOpening(),side:mySide(),note:"",demo:false,net:NET.on};
+if(started&&HIST.length){const g={id:"g"+Date.now(),date:Date.now(),opp:NET.on?(NET.opp.name||"Opponent"):(G.mode==="bot"?"Vorty":G.mode==="watch"?"Vorty vs Vorty":t('selfPlay')),res,why:over.why,moves:HIST.map(h=>h.san),tc:S.tc,acc:null,opening:detectOpening(),side:mySide(),note:"",demo:false,net:NET.on};
 G.savedId=g.id;saveGameRec(g);if(G.mode!=="self"&&G.mode!=="watch")bumpElo(res);renderGames();renderProfile();renderLeaders()}
 const box=$("mbox");box.innerHTML="<h3>"+esc(res==="win"?t('youWin'):res==="loss"?t('youLose'):t('drawResult'))+"</h3><p>"+esc(over.why)+" · "+HIST.length+" "+esc(t('moves').toLowerCase())+" · "+esc(detectOpening())+"</p><div class='ess'><button type='button' class='btn pri' id='mRe'>"+esc(t('newGame'))+"</button><button type='button' class='btn' id='mAn'>"+esc(t('analyzeThis'))+"</button><button type='button' class='btn' id='mCl'>"+esc(t('close'))+"</button></div>";
 $("modal").classList.add("on");box.querySelector("#mRe").onclick=()=>{$("modal").classList.remove("on");NET.on?go("online"):startGame()};
 box.querySelector("#mAn").onclick=()=>{$("modal").classList.remove("on");go("analyze");analyzeCurrent()};
 box.querySelector("#mCl").onclick=()=>$("modal").classList.remove("on");
 if(NET.on){NET.on=false;NET.gid=null;$("chipNet").style.display="none";updatePauseUI()}}
-function scheduleBot(){clearTimeout(botTimer);if(isPaused())return;botTimer=setTimeout(runBot,1000)}
+function scheduleBot(){clearTimeout(botTimer);if(isPaused())return;botTimer=setTimeout(runBot,420)}
 function pickLegal(u){if(!u)return null;return LEGA.find(x=>uci(x)===u)||null}
-function bestCapture(){let bm=null,bs=0;for(const x of LEGA)if(x.captured){const sv=seeGain(P,x);if(sv>bs&&matNet(P,x)>=0){bs=sv;bm=x}}return bm?{m:bm,sv:bs}:null}
 function materialGuard(m,mate){
 if(!m||mate)return m;
-if(matNet(P,m)>=0)return m;
+if(matNet(P,m)>=-20)return m;
 const us=P.turn;let best=null,bs=-Infinity;
-for(let i=0;i<LEGA.length;i++){const x=LEGA[i],n=matNet(P,x);if(n<0)continue;
+for(let i=0;i<LEGA.length;i++){const x=LEGA[i],n=matNet(P,x);if(n<-20)continue;
 const u=doMove(P,x),ev=C.evalWhite(P,T.trade);undoMove(P,x,u);
 const sc=(us==="w"?ev:-ev)+n*0.6;
 if(sc>bs){bs=sc;best=x}}
@@ -1358,16 +1378,15 @@ async function runBot(){if(botBusy||!shouldBot())return;const myEp=epoch;botBusy
 clearTimeout(watchdog);watchdog=setTimeout(()=>{if(botBusy&&myEp===epoch){botBusy=false;safeFallback()}},T.think+9000);
 let chosen=null,mateLine=false;
 try{if(!LEGA.length){botBusy=false;clearTimeout(watchdog);return}
-const cap=bestCapture();
-if(T.useBook&&HIST.length<40&&(!cap||cap.sv<120)){const bm=bookMove();if(bm){chosen=bm;sfx("book")}}
-if(!chosen){const r=await calc(P,{depth:T.depth,time:T.think,trade:T.trade,rep:REP.slice(-10),tactics:!!T.tactics},i=>{if(myEp!==epoch)return;lastEval=(P.turn==="w"?i.score:-i.score);renderEval()});
+if(T.useBook&&HIST.length<26){const bm=bookMove();if(bm){chosen=bm;sfx("book")}}
+if(!chosen){const r=await calc(P,{depth:T.depth,time:T.think,trade:T.trade,rep:REP.slice(-12),tactics:true},i=>{if(myEp!==epoch)return;lastEval=(P.turn==="w"?i.score:-i.score);renderEval()});
 if(myEp!==epoch||isPaused()){botBusy=false;clearTimeout(watchdog);return}
 if(r){chosen=pickLegal(r.uci);mateLine=Math.abs(r.score||0)>29000}}}catch(e){}
 clearTimeout(watchdog);botBusy=false;if(myEp!==epoch||isPaused())return;if(!chosen){safeFallback();return}
 chosen=materialGuard(chosen,mateLine);
 try{applyMove(chosen)}catch(e){safeFallback()}}
 function safeFallback(){clearTimeout(watchdog);botBusy=false;if(isPaused()||!shouldBot()||!LEGA.length){renderBoard();return}
-let m=null;try{const r=C.quick(cloneP(P));m=pickLegal(r&&r.uci)}catch(e){}if(!m){const cap=bestCapture();m=cap?cap.m:(LEGA.find(x=>x.captured)||LEGA[0])}
+let m=null;try{const r=C.quick(cloneP(P));m=pickLegal(r&&r.uci)}catch(e){}if(!m)m=LEGA[0];
 m=materialGuard(m,false);
 try{applyMove(m)}catch(e){renderBoard()}}
 function goto(i){if(i<-1||i>=HIST.length)return;if(NET.on&&!over){toast(t('noMoves'),"warn");return}
@@ -1381,9 +1400,8 @@ const n=(G.mode==="bot"&&HIST.length>=2&&P.turn===G.side)?2:1;for(let k=0;k<n&&H
 cur=HIST.length-1;P=stateAt(cur);over=null;sel=null;arrow=null;refreshLegal();REP=[C.key(newPos())];const p=newPos();for(let k=0;k<=cur;k++){doMove(p,HIST[k].move);REP.push(C.key(p))}
 syncPause();renderBoard();saveLive();sfx("ui");toast(t('undone'),"ok")}
 async function hint(){if(over||botBusy||!atLive()||isPaused())return;setStatus(t('hint'),"bulb");
-try{const r=await calc(P,{depth:Math.max(6,T.depth-2),time:1200,trade:T.trade,rep:REP.slice(-8),tactics:true});if(isPaused())return;if(r&&pickLegal(r.uci)){arrow=r.uci;renderBoard();setStatus(t('hint')+": "+r.uci,"bulb");sfx("book")}}catch(e){}}
+try{const r=await calc(P,{depth:Math.max(10,T.depth-2),time:1400,trade:T.trade,rep:REP.slice(-10),tactics:true});if(isPaused())return;if(r&&pickLegal(r.uci)){arrow=r.uci;renderBoard();setStatus(t('hint')+": "+r.uci,"bulb");sfx("book")}}catch(e){}}
 function startGame(fen,forceFlip){clearTimeout(botTimer);clearTimeout(watchdog);botBusy=false;over=null;sel=null;arrow=null;pendingPromo=null;premove=null;NET.on=false;NET.gid=null;
-if(C.ttClear)C.ttClear();
 pauseUser=false;pauseNav=false;started=true;epoch++;P=fen?fromFEN(fen):newPos();HIST=[];cur=-1;REP=[C.key(P)];refreshLegal();
 G.side=S.side==="r"?(Math.random()<.5?"w":"b"):S.side;G.mode=S.mode;G.savedId=null;
 flipped=forceFlip!==undefined?forceFlip:(G.side==="b"&&G.mode==="bot");lastEval=0;clock={w:S.tc||600,b:S.tc||600};
@@ -1416,7 +1434,7 @@ let s='[Event "VoChess"]'+NL+'[Site "VoChess"]'+NL+'[Date "'+ds+'"]'+NL+'[White 
 for(let i=0;i<sans.length;i++){if(i%2===0)body+=(i/2+1)+". ";body+=sans[i]+" ";if((i+1)%8===0)body+=NL}return s+body+res}
 function copyPGN(){if(!HIST.length){toast(t('noMoves'),"warn");return}
 const res=over?(over.res==="draw"?"1/2-1/2":(over.res==="win"?(mySide()==="w"?"1-0":"0-1"):(mySide()==="w"?"0-1":"1-0"))):"*";
-const pn=me()?me().name:t('guest'),on=NET.on?(NET.opp.name||"Opponent"):"Vorty (1000)";
+const pn=me()?me().name:t('guest'),on=NET.on?(NET.opp.name||"Opponent"):"Vorty";
 copy(pgnOf(HIST.map(h=>h.san),res,mySide()==="b"?on:pn,mySide()==="w"?on:pn))}
 function copy(txt){const ok=()=>toast(t('copied'),"ok");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok).catch(fb);else fb();
 function fb(){const ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove()}}
@@ -1432,10 +1450,13 @@ $("modal").classList.add("on");
 box.querySelector("#dA").onclick=()=>{$("modal").classList.remove("on");netSendDraw('acceptDraw');toast(t('drawAccepted'),"ok");endDraw(t('agreedDraw'))};
 box.querySelector("#dD").onclick=()=>{$("modal").classList.remove("on");netSendDraw('declineDraw');sfx("ui")}}
 function hideResign(){if(NET.on&&started&&!over){resignSide(NET.side,t('youResigned'))}}
-const BAD={brilliant:{color:"var(--bril)",svg:"mv-brilliant"},excellent:{color:"var(--excel)",svg:"mv-excellent"},best:{color:"var(--best)",svg:"mv-best"},good:{color:"var(--good)",svg:"mv-good"},decent:{color:"var(--decent)",svg:"mv-decent"},book:{color:"var(--bookc)",svg:"mv-book"},forced:{color:"var(--forcedc)",svg:"mv-forced"},inacc:{color:"var(--inacc)",svg:"mv-inacc"},mistake:{color:"var(--mist)",svg:"mv-mistake"},blunder:{color:"var(--blun)",svg:"mv-blunder"}};
-const HIER=["brilliant","excellent","best","good","decent","book","forced","inacc","mistake","blunder"];
+const BAD={brilliant:{color:"var(--bril)",svg:"mv-brilliant"},great:{color:"var(--great)",svg:"mv-great"},excellent:{color:"var(--excel)",svg:"mv-excellent"},best:{color:"var(--best)",svg:"mv-best"},good:{color:"var(--good)",svg:"mv-good"},decent:{color:"var(--decent)",svg:"mv-decent"},book:{color:"var(--bookc)",svg:"mv-book"},forced:{color:"var(--forcedc)",svg:"mv-forced"},inacc:{color:"var(--inacc)",svg:"mv-inacc"},mistake:{color:"var(--mist)",svg:"mv-mistake"},blunder:{color:"var(--blun)",svg:"mv-blunder"},miss:{color:"var(--miss)",svg:"mv-miss"}};
+const HIER=["brilliant","great","excellent","best","good","decent","book","forced","inacc","mistake","blunder","miss"];
 const badLabel=k=>k==="book"?t('theory'):t(k);
-let AN={rows:[],src:"",step:0},anAuto=null;
+const WIN_K=0.00368208;
+function winPct(cp){if(cp>=29000)return 100;if(cp<=-29000)return 0;return 50+50*(2/(1+Math.exp(-WIN_K*cp))-1)}
+function accFromLoss(wl){const eq=Math.max(0,wl)*3.2;return clamp(103.1668*Math.exp(-0.04354*eq)-3.1669,0,100)}
+let AN={rows:[],src:"",step:0,busy:false,graphWin:true,accW:0,accB:0,names:{w:"",b:""}},anAuto=null;
 function renderLegend(){const h=HIER.map(k=>'<span>'+mvSVG(BAD[k].svg,13)+" "+esc(badLabel(k))+"</span>").join("");const b=$("anLegend");if(b)b.innerHTML=h}
 function anReplay(step){const p=newPos();let lm=null;for(let i=0;i<step&&i<AN.rows.length;i++){const m=parseSAN(p,AN.rows[i].san);if(!m)break;doMove(p,m);lm=m}return{p,lm}}
 function renderAnBoard(){const el=$("anBoard");if(!el)return;el.innerHTML="";const step=clamp(AN.step||0,0,AN.rows.length);const rp=anReplay(step),p=rp.p,lm=rp.lm;const bdg=step>0?AN.rows[step-1].badge:null;
@@ -1443,50 +1464,168 @@ for(let v=0;v<64;v++){const i=flipped?63-v:v,r=Math.floor(i/8),c=i%8;const d=doc
 if(lm&&(i===lm.from||i===lm.to))d.classList.add("last");
 if(T.coords){if(c===0){const s=document.createElement("div");s.className="co r";s.textContent=8-r;d.appendChild(s)}if(r===7){const s=document.createElement("div");s.className="co f";s.textContent="abcdefgh"[c];d.appendChild(s)}}
 if(p.b[i])d.appendChild(pieceNode(p.b[i]));if(lm&&bdg&&i===lm.to)d.insertAdjacentHTML("beforeend",mvSVG(bdg.svg,18));el.appendChild(d)}
-$("anStep").textContent=step+"/"+AN.rows.length}
+$("anStep").textContent=step+"/"+AN.rows.length;
+const row=step>0?AN.rows[step-1]:null;
+const wp=row?row.winAfter:(AN.rows.length?winPct(0):50);
+$("anWfill").style.width=clamp(wp,0,100)+"%";
+const bl=$("anBest");
+if(!row){bl.innerHTML='<span class="hint">'+esc(t('noReview'))+'</span>';return}
+const bits=[];
+bits.push('<b>'+esc(badLabel(row.badge.kind))+'</b> · '+esc(row.side==="w"?t('white'):t('black'))+' '+esc(row.san));
+bits.push(t('winChance')+': '+row.winBefore.toFixed(0)+'% → '+row.winAfter.toFixed(0)+'%'+(row.loss>0.5?' (−'+row.loss.toFixed(1)+'%)':''));
+if(row.bestSan&&row.bestSan!==row.san)bits.push(t('bestIs')+': <b>'+esc(row.bestSan)+'</b>');
+if(row.pv&&row.pv.length>1)bits.push(t('pvLine')+': '+esc(row.pv.slice(0,6).map(u=>u).join(" ")));
+bits.push(t('evalT')+': '+evalText(row.evalAfter)+(row.deep?' · '+t('deepDone'):''));
+bl.innerHTML=bits.join("<br>")}
 function renderAnPlayBtn(){const b=$("btnAnPlay");if(!b)return;
 b.innerHTML='<svg class="ico"><use href="#i-'+(anAuto?'pause':'play')+'"/></svg><span>'+esc(anAuto?t('anPause'):t('anPlay'))+'</span>'}
 function anStop(){if(anAuto){clearInterval(anAuto);anAuto=null}renderAnPlayBtn()}
 function anPlayToggle(){
 if(anAuto){anStop();sfx("ui");return}
-if(!AN.rows.length){toast(t('noGame'),"warn");return}
+if(!AN.rows.length){toast(t('noReview'),"warn");return}
 if(AN.step>=AN.rows.length){AN.step=0;renderAnBoard()}
 anAuto=setInterval(()=>{
 if(curScreen!=="analyze"||!AN.rows.length){anStop();return}
 if(AN.step>=AN.rows.length){anStop();return}
-AN.step++;renderAnBoard();sfx("move");
+AN.step++;renderAnBoard();renderReview();sfx("move");
 if(AN.step>=AN.rows.length)anStop()},1000);
 renderAnPlayBtn();sfx("ui")}
-function anNav(d){anStop();if(d==="first")AN.step=0;else if(d==="last")AN.step=AN.rows.length;else AN.step=clamp((AN.step||0)+(d==="next"?1:-1),0,AN.rows.length);renderAnBoard();sfx("ui")}
-async function analyzeMoves(sans,label){if(!sans.length){toast(t('noMoves'),"warn");return}
-anStop();$("anState").textContent=t('analyzing');$("anProg").style.display="";const rows=[],p=newPos(),rep=[C.key(p)];
-for(let i=0;i<sans.length;i++){const m=parseSAN(p,sans[i]);if(!m)break;const san=toSAN(p,m),u=uci(m),L=legal(p);
-const inBook=!!(BOOK[fenKey(p)]&&BOOK[fenKey(p)].find(x=>x.uci===u));const evB=C.evalWhite(p,T.trade);let best=u;
-if(!inBook){try{const r=await calc(p,{depth:6,time:350,trade:T.trade,rep:rep.slice(-8),tactics:true});if(r&&r.uci)best=r.uci}catch(e){}}
-const mover=p.turn;doMove(p,m);rep.push(C.key(p));const evA=C.evalWhite(p,T.trade),w=i%2===0,before=w?evB:-evB,after=w?evA:-evA;
-const cpl=Math.max(0,Math.round(before-after)),missed=before>29000&&after<29000;let hl=0;try{hl=C.hangingLoss(p.b,mover)}catch(e){}
-let kind;if(inBook)kind="book";else if(L.length<=1)kind="forced";else if(missed||cpl>=300)kind="blunder";else if(cpl>=150)kind="mistake";else if(cpl>=60)kind="inacc";
-else if(u===best&&hl>=250&&cpl<=40)kind="brilliant";else if(u===best&&cpl<=12)kind="excellent";else if(u===best)kind="best";else if(cpl<=25)kind="good";else kind="decent";
-const bd=Object.assign({},BAD[kind]);bd.kind=kind;rows.push({i,san,cpl,badge:bd,evalWhite:evA,side:w?"w":"b"});
-$("anBar").style.width=Math.round((i+1)/sans.length*100)+"%";$("anTxt").textContent=(i+1)+" / "+sans.length+" · "+san+" · "+badLabel(kind);
-await new Promise(r=>setTimeout(r,0))}
-AN.rows=rows;AN.src=label;AN.step=rows.length;$("anState").textContent=t('done');renderAnalysis();renderAnBoard();renderAnPlayBtn();
-const acc=accOf(rows);toast(t('accuracy')+" "+acc.toFixed(1)+"%","ok");
-if(label==="current"){rows.forEach(r=>{if(HIST[r.i])HIST[r.i].badge=r.badge});renderBoard();if(G.savedId){const g=getGames().find(x=>x.id===G.savedId);if(g){g.acc=acc;saveGameRec(g);renderGames();renderProfile()}}}}
-function accOf(rows){if(!rows.length)return 0;const mine=rows.filter(r=>r.side===mySide()),use=mine.length?mine:rows;const avg=use.reduce((a,r)=>a+Math.min(400,r.cpl),0)/use.length;return clamp(103.1668*Math.exp(-0.04354*avg)-3.1669,0,100)}
-function renderAnalysis(){const rows=AN.rows,acc=accOf(rows);$("anAcc").textContent=acc.toFixed(1)+"%";
-const W=600,H=128,mid=H/2;let path="M0 "+mid,area="M0 "+mid,marks="";
-rows.forEach((r,i)=>{const x=(i+1)/Math.max(1,rows.length)*W,y=mid-clamp(r.evalWhite,-800,800)/800*(mid-8);path+=" L"+x.toFixed(1)+" "+y.toFixed(1);area+=" L"+x.toFixed(1)+" "+y.toFixed(1);
-if(["inacc","mistake","blunder"].includes(r.badge.kind))marks+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="'+r.badge.color+'" stroke="var(--pitch)" stroke-width="1"/>'});
-area+=" L"+W+" "+mid+" Z";
-$("graph").innerHTML='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--text)" stop-opacity=".4"/><stop offset=".5" stop-color="var(--a1)" stop-opacity=".18"/><stop offset="1" stop-color="var(--a1)" stop-opacity=".04"/></linearGradient></defs><line x1="0" y1="'+mid+'" x2="'+W+'" y2="'+mid+'" stroke="var(--line2)"/><path d="'+area+'" fill="url(#ga)"/><path d="'+path+'" fill="none" stroke="var(--a1)" stroke-width="2"/>'+marks;
-const cnt=k=>rows.filter(r=>r.badge.kind===k).length;
-$("anSummary").innerHTML=HIER.filter(k=>k!=="book"&&k!=="forced").map(k=>'<div class="kpi" style="--kc:'+BAD[k].color+'"><div class="k">'+mvSVG(BAD[k].svg,12)+" "+esc(badLabel(k))+'</div><div class="v">'+cnt(k)+"</div></div>").join("")+'<div class="kpi" style="--kc:var(--a2)"><div class="k">'+esc(t('accuracy'))+'</div><div class="v">'+acc.toFixed(1)+"%</div></div>";
-const tb=$("anRows");tb.innerHTML="";
-for(let i=0;i<rows.length;i+=2){const a=rows[i],b=rows[i+1],tr=document.createElement("tr");
-const cell=r=>r?'<td><span class="mono sel-ok">'+esc(r.san)+'</span>'+mvSVG(r.badge.svg,14)+'</td><td class="mono sel-ok">'+(r.evalWhite/100).toFixed(2)+"</td>":"<td>—</td><td>—</td>";
-tr.innerHTML='<td class="mono">'+(i/2+1)+"</td>"+cell(a)+cell(b)+'<td class="mono">'+(a?a.cpl:0)+(b?" / "+b.cpl:"")+"</td>";
-tr.onclick=()=>{anStop();AN.step=a.i+1;renderAnBoard()};tr.ondblclick=()=>{if(AN.src==="current"){go("play");goto(a.i)}};tb.appendChild(tr)}}
+function anNav(d){anStop();if(d==="first")AN.step=0;else if(d==="last")AN.step=AN.rows.length;else AN.step=clamp((AN.step||0)+(d==="next"?1:-1),0,AN.rows.length);renderAnBoard();renderReview();sfx("ui")}
+function renderReview(){const el=$("rvList");if(!el)return;
+$("rvCount").textContent=AN.rows.length;
+if(!AN.rows.length){el.innerHTML='<div class="empty"><div class="big">♟</div>'+esc(t('noReview'))+'</div>';return}
+el.innerHTML=AN.rows.map((r,i)=>{
+const b=r.badge,no=Math.floor(i/2)+1+(r.side==="w"?".":"...");
+const dl=r.loss>0.5?("−"+r.loss.toFixed(1)+"%"):"✓";
+return '<button type="button" class="rv'+(AN.step===i+1?" on":"")+'" style="--bc:'+b.color+'" data-act="rvJump" data-v="'+(i+1)+'">'+
+'<span class="no2">'+no+'</span>'+mvSVG(b.svg,20)+
+'<span><span class="san">'+esc(r.san)+'</span><span class="lbl">'+esc(badLabel(r.kind))+'</span></span>'+
+'<span class="dl">'+dl+'<small>'+evalText(r.evalAfter)+'</small></span></button>'}).join("");
+const on=el.querySelector(".rv.on");if(on&&el.scrollHeight>el.clientHeight)el.scrollTop=Math.max(0,on.offsetTop-el.clientHeight/2)}
+function dialSVG(v,color){const r=38,c=2*Math.PI*r,off=c*(1-clamp(v,0,100)/100);
+return '<svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="'+r+'" fill="none" stroke="var(--over)" stroke-width="9"/>'+
+'<circle cx="46" cy="46" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 46 46)"/>'+
+'<text x="46" y="52" text-anchor="middle" font-family="var(--mono)" font-size="21" font-weight="800" fill="'+color+'">'+v.toFixed(1)+'</text></svg>'}
+function renderAnalysis(){const rows=AN.rows;
+const accs={w:[],b:[]},cpls={w:[],b:[]};
+rows.forEach(r=>{if(r.kind==="book"||r.kind==="forced")return;accs[r.side].push(accFromLoss(r.loss));cpls[r.side].push(r.cpl)});
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+AN.accW=accs.w.length?avg(accs.w):0;AN.accB=accs.b.length?avg(accs.b):0;
+const all=accs.w.concat(accs.b);const total=all.length?avg(all):0;
+$("anAcc").textContent=total?total.toFixed(1)+"%":"—";
+const nw=AN.names.w||t('white'),nb=AN.names.b||t('black');
+$("accDials").innerHTML=
+'<div class="accdial"><div class="sd">'+esc(t('white'))+'</div>'+dialSVG(AN.accW,"var(--sqL)")+'<div class="nm">'+esc(nw)+'</div><div class="sub">'+t('acpl')+' '+avg(cpls.w).toFixed(0)+'</div></div>'+
+'<div class="accdial"><div class="sd">'+esc(t('black'))+'</div>'+dialSVG(AN.accB,"var(--a2)")+'<div class="nm">'+esc(nb)+'</div><div class="sub">'+t('acpl')+' '+avg(cpls.b).toFixed(0)+'</div></div>';
+const cnt=k=>rows.filter(r=>r.kind===k).length;
+$("anSummary").innerHTML=HIER.filter(k=>k!=="book"&&k!=="forced").map(k=>'<div class="kpi" style="--kc:'+BAD[k].color+'"><div class="k">'+mvSVG(BAD[k].svg,12)+" "+esc(badLabel(k))+'</div><div class="v">'+cnt(k)+"</div></div>").join("")+
+'<div class="kpi" style="--kc:var(--a1)"><div class="k">'+esc(t('movesReviewed'))+'</div><div class="v">'+rows.length+'</div></div>';
+renderGraph();renderReview()}
+function renderGraph(){const rows=AN.rows,W=600,H=132,mid=H/2;
+$("graphMode").textContent=AN.graphWin?"%":"♟";
+$("btnGraph").textContent=AN.graphWin?t('graphCp'):t('graphWin');
+if(!rows.length){$("graph").innerHTML='<line x1="0" y1="'+mid+'" x2="'+W+'" y2="'+mid+'" stroke="var(--line2)"/>';return}
+const yOf=r=>AN.graphWin?(H-4-(r.winAfterWhite/100)*(H-8)):(mid-clamp(r.evalAfter,-900,900)/900*(mid-6));
+let path="M0 "+yOf(rows[0]).toFixed(1),area="M0 "+H+" L0 "+yOf(rows[0]).toFixed(1),marks="";
+rows.forEach((r,i)=>{const x=(i+1)/rows.length*W,y=yOf(r);path+=" L"+x.toFixed(1)+" "+y.toFixed(1);area+=" L"+x.toFixed(1)+" "+y.toFixed(1);
+if(["inacc","mistake","blunder","miss"].includes(r.kind))marks+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.6" fill="'+BAD[r.kind].color+'" stroke="var(--pitch)" stroke-width="1"/>'});
+area+=" L"+W+" "+H+" Z";
+const base=AN.graphWin?mid:mid;
+const cursor=AN.step>0?((AN.step)/rows.length*W):-1;
+$("graph").innerHTML='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd8" stop-opacity=".38"/><stop offset=".5" stop-color="var(--a1)" stop-opacity=".14"/><stop offset="1" stop-color="#2a211a" stop-opacity=".3"/></linearGradient></defs>'+
+'<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="var(--line2)" stroke-dasharray="4 4"/>'+
+'<path d="'+area+'" fill="url(#ga)"/><path d="'+path+'" fill="none" stroke="var(--a1)" stroke-width="2"/>'+marks+
+(cursor>=0?'<line x1="'+cursor.toFixed(1)+'" y1="0" x2="'+cursor.toFixed(1)+'" y2="'+H+'" stroke="var(--a2)" stroke-width="1.6" opacity=".85"/>':'')}
+function classify(r){
+const wl=r.loss;
+if(r.book)return "book";
+if(r.only)return "forced";
+if(r.isBest){
+if(r.sacrifice&&wl<=2.5)return "brilliant";
+if(r.gap>=14&&wl<=3)return "great";
+if(wl<=0.6)return "best";
+if(wl<=2)return "excellent";
+if(wl<=5)return "good";
+}
+if(r.winBefore>=68&&r.winAfter<50&&wl>=14)return "miss";
+if(wl>=30)return "blunder";
+if(wl>=20)return "mistake";
+if(wl>=10)return "inacc";
+if(wl<=5)return "good";
+return "decent"}
+async function analyzeMoves(sans,label){
+if(!sans.length){toast(t('noMoves'),"warn");return}
+if(AN.busy){toast(t('analyzing'),"warn");return}
+anStop();AN.busy=true;AN.rows=[];AN.src=label;AN.step=0;
+AN.names=label==="current"?{w:(mySide()==="w"?(me()?me().name:t('guest')):"Vorty"),b:(mySide()==="b"?(me()?me().name:t('guest')):"Vorty")}:{w:t('white'),b:t('black')};
+$("anState").textContent=t('pass1');$("anProg").style.display="";
+renderAnBoard();renderReview();renderAnalysis();
+const D=Math.max(8,Math.min(20,T.anDepth|0)),fastD=Math.max(6,Math.min(10,D-6));
+const p=newPos(),rep=[C.key(p)],items=[];
+for(let i=0;i<sans.length;i++){
+const m=parseSAN(p,sans[i]);if(!m)break;
+const L=legal(p);
+items.push({p:cloneP(p),m,san:toSAN(p,m),u:uci(m),only:L.length<=1,book:!!(BOOK[fenKey(p)]&&BOOK[fenKey(p)].find(x=>x.uci===uci(m))),rep:rep.slice(-10),side:p.turn,i});
+doMove(p,m);rep.push(C.key(p))}
+if(!items.length){AN.busy=false;$("anState").textContent=t('ready');$("anProg").style.display="none";toast(t('noMoves'),"warn");return}
+const rows=[];
+for(let i=0;i<items.length;i++){
+const it=items[i];
+const rb=await calc(it.p,{depth:fastD,time:200,trade:T.trade,rep:it.rep,tactics:true});
+const q=cloneP(it.p);doMove(q,it.m);
+const ra=await calc(q,{depth:fastD,time:180,trade:T.trade,rep:it.rep.concat([C.key(q)]).slice(-10),tactics:true});
+const scB=rb&&typeof rb.score==="number"?rb.score:C.evalSide(it.p,T.trade);
+const scA=ra&&typeof ra.score==="number"?ra.score:-C.evalWhite(q,T.trade);
+const evB=(it.side==="w"?scB:-scB),evA=(it.side==="w"?-scA:scA);
+const bestU=rb&&rb.uci?rb.uci:it.u;
+let bestSan=it.san;
+if(bestU!==it.u){const bm=legal(it.p).find(x=>uci(x)===bestU);if(bm)bestSan=toSAN(it.p,bm)}
+const second=rb&&typeof rb.second==="number"?rb.second:scB;
+rows.push({i,san:it.san,u:it.u,side:it.side,only:it.only,book:it.book,bestU,bestSan,
+evalBefore:evB,evalAfter:evA,winBefore:(it.side==="w"?winPct(evB):100-winPct(evB)),winAfter:(it.side==="w"?winPct(evA):100-winPct(evA)),
+winAfterWhite:winPct(evA),gap:Math.max(0,scB-second),pv:(rb&&rb.pv)||[it.u],deep:false,
+sacrifice:(seeGain(it.p,it.m)<-60)||(C.hangingLoss(q.b,it.side)>=250),cpl:0,loss:0,kind:"decent",badge:BAD.decent});
+$("anBar").style.width=Math.round((i+1)/items.length*55)+"%";
+$("anTxt").textContent=t('pass1')+" "+(i+1)+"/"+items.length;
+if(i%2===0)await new Promise(r=>setTimeout(r,0))}
+const need=[];
+rows.forEach((r,i)=>{const wl=Math.max(0,r.winBefore-r.winAfter);if(!r.book&&!r.only&&(wl>=7||r.u!==r.bestU))need.push(i)});
+if(T.deepReview&&need.length){
+$("anState").textContent=t('pass2');
+for(let n=0;n<need.length;n++){
+const i=need[n],it=items[i],r=rows[i];
+const rb=await calc(it.p,{depth:D,time:900,trade:T.trade,rep:it.rep,tactics:true});
+const q=cloneP(it.p);doMove(q,it.m);
+const ra=await calc(q,{depth:Math.max(8,D-2),time:700,trade:T.trade,rep:it.rep.concat([C.key(q)]).slice(-10),tactics:true});
+if(rb&&typeof rb.score==="number"){
+const scB=rb.score,evB=(it.side==="w"?scB:-scB);
+r.evalBefore=evB;r.winBefore=(it.side==="w"?winPct(evB):100-winPct(evB));
+r.bestU=rb.uci||r.bestU;
+if(r.bestU!==r.u){const bm=legal(it.p).find(x=>uci(x)===r.bestU);if(bm)r.bestSan=toSAN(it.p,bm)}
+r.pv=rb.pv||r.pv;
+const sec=typeof rb.second==="number"?rb.second:scB;r.gap=Math.max(0,scB-sec);
+r.sacrifice=(seeGain(it.p,it.m)<-60)||(C.hangingLoss(q.b,it.side)>=250)}
+if(ra&&typeof ra.score==="number"){
+const scA=ra.score,evA=(it.side==="w"?-scA:scA);
+r.evalAfter=evA;r.winAfter=(it.side==="w"?winPct(evA):100-winPct(evA));r.winAfterWhite=winPct(evA)}
+r.deep=true;
+$("anBar").style.width=(55+Math.round((n+1)/need.length*45))+"%";
+$("anTxt").textContent=t('pass2')+" "+(n+1)+"/"+need.length+" · "+r.san;
+await new Promise(z=>setTimeout(z,0))}}
+rows.forEach(r=>{
+r.loss=Math.max(0,r.winBefore-r.winAfter);
+r.cpl=Math.max(0,Math.round(r.evalBefore-r.evalAfter));
+r.isBest=(r.u===r.bestU);
+r.kind=classify(r);r.badge=BAD[r.kind]||BAD.decent});
+AN.rows=rows;AN.step=rows.length;AN.busy=false;
+$("anState").textContent=t('done');$("anBar").style.width="100%";
+$("anTxt").textContent=rows.length+" "+t('movesReviewed')+(need.length&&T.deepReview?" · "+need.length+" "+t('deepDone'):"");
+renderAnalysis();renderAnBoard();renderAnPlayBtn();
+const total=(()=>{const a=[];rows.forEach(r=>{if(r.kind!=="book"&&r.kind!=="forced")a.push(accFromLoss(r.loss))});return a.length?a.reduce((x,y)=>x+y,0)/a.length:0})();
+toast(t('accuracy')+" "+total.toFixed(1)+"%","ok");
+if(label==="current"){rows.forEach(r=>{if(HIST[r.i])HIST[r.i].badge=r.badge});renderBoard();
+if(G.savedId){const g=getGames().find(x=>x.id===G.savedId);if(g){const mine=rows.filter(r=>r.side===mySide()&&r.kind!=="book"&&r.kind!=="forced");g.acc=mine.length?mine.reduce((a,r)=>a+accFromLoss(r.loss),0)/mine.length:total;saveGameRec(g);renderGames();renderProfile()}}}
+setTimeout(()=>{if(!AN.busy)$("anProg").style.display="none"},1400)}
 function analyzeCurrent(){if(!HIST.length){toast(t('noGame'),"warn");return}go("analyze");analyzeMoves(HIST.map(h=>h.san),"current")}
 function analyzePGN(){const raw=$("pgnIn").value.trim();if(!raw){toast(t('needPgn'),"warn");return}
 const clean=raw.replace(/\[[^\]]*\]/g," ").replace(/\{[^}]*\}/g," ").replace(/\([^)]*\)/g," ").replace(/\d+\.(\.\.)?/g," ").replace(/1-0|0-1|1\/2-1\/2|\*/g," ");
@@ -1535,7 +1674,7 @@ CATS.map(c=>'<td class="num'+(c===ldSortBy?' hot':'')+'">'+r[c]+'</td>').join(""
 normalizeAvatars(tb)}
 window.renderLeaders=renderLeaders;
 function renderBots(){$("botCount").textContent="1";
-$("botList").innerHTML='<div class="botrow"><span class="ava">♞</span><span class="bn"><b>Vorty</b><em>ELO 1000</em></span><button type="button" class="btn pri sm" data-act="pickBot">'+esc(t('playMenu'))+'</button></div>'}
+$("botList").innerHTML='<div class="botrow"><span class="ava">♞</span><span class="bn"><b>Vorty</b><em>depth '+T.depth+' · '+T.think+'ms</em></span><button type="button" class="btn pri sm" data-act="pickBot">'+esc(t('playMenu'))+'</button></div>'}
 const ENG={player:"",cat:"blitz"};
 function renderEngine(){if(!isOwner())return;const sel=$("engPlayer");if(!sel)return;pullNetworkAccounts();
 const players=allPlayers();if(!ENG.player||!players.some(p=>p.name===ENG.player))ENG.player=players[0]?players[0].name:"";
@@ -1600,12 +1739,12 @@ $("hAppearance").textContent=t('appearance');$("lbAccent").textContent=t('accent
 $("hBoard").textContent=t('board');$("lbLight").textContent=t('lightSq');$("lbDark").textContent=t('darkSq');$("lbBoardSize").textContent=t('boardSize');$("lbCoords").textContent=t('coords');$("lbEvalBar").textContent=t('evalBar');
 $("hPieces").textContent=t('pieces');$("lbWhiteP").textContent=t('whiteP');$("lbBlackP").textContent=t('blackP');$("lbOutline").textContent=t('outline');$("lbPScale").textContent=t('pScale');
 $("hIface").textContent=t('iface');$("lbLang").textContent=t('lang');$("lbFont").textContent=t('fontS');$("lbRadius").textContent=t('radius');$("lbGlow").textContent=t('glow');$("lbGrain").textContent=t('grain');$("lbAnim").textContent=t('anim');$("lbVol").textContent=t('vol');
-$("lbDepth").textContent=t('depth');$("lbThink").textContent=t('think');$("lbTrade").textContent=t('trade');$("btnBookReload").textContent=t('bookReload');
-$("lbPre").textContent=t('premove');$("lbMotion").textContent="✨ "+t('anim');$("lbSound").textContent="🔊 "+t('vol');$("lbFx").textContent="✨ "+t('pScale');$("lbDrag").textContent=t('dragM');$("lbAutoQ").textContent=t('autoQ');$("lbBook").textContent=t('bookOn');$("lbTactics").textContent=t('tactics');
+$("lbDepth").textContent=t('depth');$("lbThink").textContent=t('think');$("lbAnDepth").textContent=t('anDepth');$("lbTrade").textContent=t('trade');$("btnBookReload").textContent=t('bookReload');
+$("lbPre").textContent=t('premove');$("lbMotion").textContent="✨ "+t('anim');$("lbSound").textContent="🔊 "+t('vol');$("lbFx").textContent="✨ "+t('pScale');$("lbDrag").textContent=t('dragM');$("lbAutoQ").textContent=t('autoQ');$("lbBook").textContent=t('bookOn');$("lbDeep").textContent=t('deepReview');
 $("dragNote").textContent=COARSE?t('dragTouch'):t('dragMouse');$("dragNote").className="note"+(COARSE?" warn":"");$("togDrag").classList.toggle("off",COARSE);
 $("hOpen").textContent=t('openingsT');$("oSearch").placeholder=t('search');const os=$("oSide").options;os[0].textContent=t('vAll');os[1].textContent=t('asWhite');os[2].textContent=t('asBlack');$("btnPlayHere").textContent=t('playHere');
-$("hAn").textContent=t('analyzeT');$("anHint").textContent=t('pastePgn');$("btnAnPgn").textContent=t('anPgn');$("btnAnCur").textContent=t('anCur');$("hGraph").textContent=t('graph');$("hAnMoves").textContent=t('moves');$("hAnBoard").textContent=t('anBoard');
-$("thW").textContent=t('white');$("thB").textContent=t('black');$("thEw").textContent=t('evalT');$("thEb").textContent=t('evalT');$("thLoss").textContent=t('loss');$("anState").textContent=t('ready');
+$("hAn").textContent=t('analyzeT');$("anHint").textContent=t('pastePgn');$("btnAnPgn").textContent=t('anPgn');$("btnAnCur").textContent=t('anCur');$("hGraph").textContent=t('graph');$("hAcc").textContent=t('hAcc');$("hAnBoard").textContent=t('anBoard');$("hReview").textContent=t('hReview');
+$("anState").textContent=AN.busy?t('analyzing'):t('ready');
 $("hGames").textContent=t('library');$("gSearch").placeholder=t('search');const gr=$("gRes").options;gr[0].textContent=t('allRes');gr[1].textContent=t('wins');gr[2].textContent=t('losses');gr[3].textContent=t('draws');
 const gs=$("gSort").options;gs[0].textContent=t('newest');gs[1].textContent=t('oldest');gs[2].textContent=t('byAcc');gs[3].textContent=t('byLen');gs[4].textContent=t('manual');$("btnSaveFilter").textContent=t('saveFilter');$("btnClearSel").textContent=t('cancel');
 $("thDate").textContent=t('date');$("thOpp").textContent=t('opponent');$("thRes").textContent=t('result');$("thMoves").textContent=t('moves');$("thAcc").textContent=t('accuracy');$("thOpen").textContent=t('opening');$("gEmptyT").textContent=t('emptyG');
@@ -1624,7 +1763,7 @@ const wb=$("segWin").children;wb[0].textContent="±50";wb[1].textContent="±100"
 const cb=$("segCat").children;cb[0].textContent=t('bullet');cb[1].textContent=t('blitz');cb[2].textContent=t('rapid');cb[3].textContent=t('classical');$("lbRated").textContent=t('rated');
 const rb=$("segRated").children;rb[0].textContent=t('rated');rb[1].textContent=t('unrated');
 $("discT").textContent=t('discT');$("discList").innerHTML=[t('disc1'),t('disc2'),t('disc3'),t('disc4')].map((x,i)=>'<li><b>'+(i+1)+'.</b><span>'+esc(x)+'</span></li>').join("");$("discHint").textContent=t('discHint');
-$("chipBot").textContent="Vorty 1000";renderTabs();renderWinInfo();renderBookChip()}
+$("chipBot").textContent="Vorty "+T.depth;renderTabs();renderWinInfo();renderBookChip();renderLegend()}
 const NAV=[["home","home","i-home"],["online","play","i-play"],["pult","pult","i-cog"],["open","open","i-book"],["analyze","analyze","i-chart"],["games","games","i-lib"],["leaders","lead","i-crown"],["profile","profile","i-user"]];
 let curScreen="home";
 function renderTabs(){const own=isOwner();
@@ -1643,18 +1782,18 @@ if(v==="leaders"){renderLeaders();srvLeaders().then(()=>{if(curScreen==="leaders
 if(v==="engine"){renderEngine();srvLeaders().then(()=>{if(curScreen==="engine")renderEngine()})}
 if(v==="bots")renderBots();
 if(v==="open"){renderOpenings();renderOpening()}
-if(v==="analyze"){renderAnBoard();renderAnPlayBtn()}
-if(v==="online"){renderWinInfo();pushMatchState();setTimeout(()=>{const b=$("btnFindGame");if(b)b.disabled=false},0);setTimeout(()=>{const b=$("btnFindGame");if(b)b.disabled=false},400)}
+if(v==="analyze"){renderAnBoard();renderAnPlayBtn();renderReview();renderAnalysis()}
+if(v==="online"){renderWinInfo();pushMatchState();setTimeout(()=>{const b=$("btnFindGame");if(b)b.disabled=false},0)}
 if(v==="home")renderHome();if(v==="pult")renderPult();
 fitBoard();if(v==="play")renderBoard();normalizeAvatars(el||document);sfx("ui")}
 function renderHome(){const live=(()=>{try{return JSON.parse(localStorage.getItem("vo.live")||"null")}catch(e){return null}})();
-const cards=[{v:"online",i:"i-play",c:"var(--a1)",b:t('playMenu'),s:t('playMenuS'),big:true},{v:"pult",i:"i-cog",c:"var(--a2)",b:t('cPult'),s:t('cPultS')},{v:"open",i:"i-book",c:"var(--ok)",b:t('cOpen'),s:t('cOpenS')},{v:"analyze",i:"i-chart",c:"var(--a3)",b:t('cAn'),s:t('cAnS')},{v:"leaders",i:"i-crown",c:"var(--warn)",b:t('cLead'),s:t('cLeadS')},{v:"profile",i:"i-user",c:"var(--info)",b:t('cProf'),s:t('cProfS')},{v:"games",i:"i-lib",c:"var(--decent)",b:t('cGames'),s:t('cGamesS')}];
+const cards=[{v:"online",i:"i-play",c:"var(--a1)",b:t('playMenu'),s:t('playMenuS'),big:true},{v:"analyze",i:"i-chart",c:"var(--a3)",b:t('cAn'),s:t('cAnS')},{v:"pult",i:"i-cog",c:"var(--a2)",b:t('cPult'),s:t('cPultS')},{v:"open",i:"i-book",c:"var(--ok)",b:t('cOpen'),s:t('cOpenS')},{v:"leaders",i:"i-crown",c:"var(--warn)",b:t('cLead'),s:t('cLeadS')},{v:"profile",i:"i-user",c:"var(--info)",b:t('cProf'),s:t('cProfS')},{v:"games",i:"i-lib",c:"var(--decent)",b:t('cGames'),s:t('cGamesS')}];
 if(isOwner())cards.push({v:"engine",i:"i-key",c:"var(--a3)",b:t('cEng'),s:t('cEngS')});
 let html=cards.map(c=>'<button type="button" class="card'+(c.big?" big":"")+'" style="--cc:'+c.c+'" data-act="go" data-v="'+c.v+'"><span class="ci"><svg class="ico"><use href="#'+c.i+'"/></svg></span><span><b>'+esc(c.b)+"</b><span>"+esc(c.s)+"</span></span></button>").join("");
 const resumable=(started&&HIST.length&&!over&&!NET.on)||(live&&live.ucis&&live.ucis.length);
 if(resumable){const paused=isPaused()&&started&&HIST.length&&!over;html+='<button type="button" class="card" style="--cc:var(--warn)" data-act="continue"><span class="ci"><svg class="ico"><use href="#i-'+(paused?'play':'refresh')+'"/></svg></span><span><b>'+esc(t('continueG'))+'</b><span>'+HIST.length+" · "+esc(paused?t('pausedS'):t('runningS'))+'</span></span></button>'}
 $("homeCards").innerHTML=html}
-function refreshAll(){applyTheme();applyTexts();renderPult();renderBoard();renderOpening();renderProfile();renderHome();renderGames();renderLeaders();renderBots();renderLegend();renderAnBoard();fitBoard();normalizeAvatars(document)}
+function refreshAll(){applyTheme();applyTexts();renderPult();renderBoard();renderOpening();renderProfile();renderHome();renderGames();renderLeaders();renderBots();renderLegend();renderAnBoard();renderReview();renderAnalysis();fitBoard();normalizeAvatars(document)}
 function setTheme(id){const th=THEMES.find(x=>x.id===id);if(!th)return;T.theme=th.id;T.bg=th.bg;T.acc=th.acc;T.sqL=th.sqL;T.sqD=th.sqD;T.pcW=th.pw;T.pcB=th.pb;T.pcO=th.po;T.autoSurf=1;T.autoText=1;const bi=BOARDS.findIndex(b=>b.l===th.sqL&&b.d===th.sqD);T.board=bi>=0?BOARDS[bi].id:'custom';saveT();refreshAll()}
 function randomTheme(){const th=THEMES[Math.floor(Math.random()*THEMES.length)],b=BOARDS[Math.floor(Math.random()*BOARDS.length)];T.theme=th.id;T.bg=th.bg;T.acc=ACCENTS[Math.floor(Math.random()*ACCENTS.length)];T.sqL=b.l;T.sqD=b.d;T.board=b.id;T.autoSurf=1;T.autoText=1;T.pcW=lum(b.l)>.5?'#fffaf0':'#f0f0f0';T.pcB=mix(th.acc,'#000000',.72);T.pcO=mix(T.pcB,'#ffffff',.35);saveT();refreshAll();toast(t('random')+" ✓","ok");sfx("book")}
 function bindRange(id,get,set,fmt,after){const el=$(id);if(!el)return;el.value=get();const upd=()=>{const v=+el.value;set(v);el.style.setProperty("--p",((v-el.min)/(el.max-el.min)*100)+"%");const l=$("lbl"+id.slice(1));if(l)l.textContent=fmt?fmt(v):v;saveT();if(after)after(v)};el.oninput=upd;upd()}
@@ -1670,8 +1809,9 @@ bindRange("rGlow",()=>T.glow,v=>T.glow=v,v=>v+"%",()=>applyTheme());
 bindRange("rGrain",()=>T.grain,v=>T.grain=v,v=>v+"%",()=>applyTheme());
 bindRange("rAnim",()=>T.anim,v=>T.anim=v,v=>v+"%");
 bindRange("rVol",()=>T.vol,v=>T.vol=v,v=>v+"%");
-bindRange("rDepth",()=>T.depth,v=>T.depth=v);
-bindRange("rThink",()=>T.think,v=>T.think=v);
+bindRange("rDepth",()=>T.depth,v=>T.depth=v,null,()=>{renderBots();$("chipBot").textContent="Vorty "+T.depth});
+bindRange("rThink",()=>T.think,v=>T.think=v,null,()=>renderBots());
+bindRange("rAnDepth",()=>T.anDepth,v=>T.anDepth=v);
 bindRange("rTrade",()=>T.trade,v=>T.trade=v,null,()=>{lastEval=C.evalWhite(P,T.trade);renderEval()});
 const re=$("rEngElo");re.oninput=()=>{const v=+re.value;re.style.setProperty("--p",((v-100)/3400*100)+"%");$("lblEngElo").textContent=v};
 $("engPlayer").onchange=e=>{ENG.player=e.target.value;renderEngine()};
@@ -1689,6 +1829,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){hideResign
 window.addEventListener("pagehide",hideResign);
 $("btnSound").onclick=()=>{T.sound=T.sound?0:1;saveT();$("btnSound").innerHTML='<svg class="ico"><use href="#i-'+(T.sound?'snd':'mute')+'"/></svg>';$("btnSound").classList.toggle("live",!!T.sound);document.querySelectorAll('[data-act="th"][data-k="sound"]').forEach(b=>b.classList.toggle("on",!!T.sound));if(T.sound){ac();sfx("capture")}};
 $("modal").onclick=e=>{if(e.target===$("modal")&&!pendingPromo)$("modal").classList.remove("on")};
+$("graph").addEventListener("click",e=>{if(!AN.rows.length)return;const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left)/r.width;AN.step=clamp(Math.round(x*AN.rows.length),0,AN.rows.length);anStop();renderAnBoard();renderReview();renderGraph()});
 document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();
 if(k==="m"){$("btnSound").click();return}
 if(k==="escape"){if(premove){clearPremove();return}closeDrawer();$("modal").classList.remove("on");if(DR)dragEnd(false);return}
@@ -1701,6 +1842,8 @@ else if(k==="f"){flipped=!flipped;renderBoard()}else if(k==="h")hint();else if(k
 let rt=null;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fitBoard();if(curScreen==="play")renderBoard();renderOpening();renderPreview();renderAnBoard()},120)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id,k=b.dataset.k;
 if(a==="go"){if(v==="profile"){VIEW=null;OTHER=null}go(v)}
+else if(a==="rvJump"){anStop();AN.step=+v;renderAnBoard();renderReview();renderGraph();sfx("ui")}
+else if(a==="graphToggle"){AN.graphWin=!AN.graphWin;renderGraph();sfx("ui")}
 else if(a==="ldProfile")openProfile(v);
 else if(a==="profBack"){VIEW=null;OTHER=null;go("leaders")}
 else if(a==="pickBot"){S.mode="bot";saveS();$("segMode").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v==="bot"));$("rowSide").style.display="";go("new")}
@@ -1745,18 +1888,18 @@ else if(a==="undo")undoUI();
 else if(a==="hint")hint();
 else if(a==="nav")nav(b.dataset.d);
 else if(a==="anNav")anNav(b.dataset.d);
-else if(a==="flip"){flipped=!flipped;renderBoard();sfx("ui")}
+else if(a==="flip"){flipped=!flipped;renderBoard();renderAnBoard();sfx("ui")}
 else if(a==="pgn")copyPGN();
 else if(a==="drawOffer")offerDraw();
 else if(a==="resign"){if(over||!started)return;if(HIST.length<2&&!NET.on){endDraw(t('agreedDraw'));return}resignSide(mySide(),t('resignedS'))}
 else if(a==="randomTheme")randomTheme();
 else if(a==="exportTheme"){download("vochess-theme.json",JSON.stringify(T,null,2),"application/json");toast(t('export')+" ✓","ok")}
 else if(a==="shareTheme"){try{const enc=btoa(unescape(encodeURIComponent(JSON.stringify(T)))).replace(/\+/g,'-').replace(/\//g,'_');copy(location.origin+location.pathname+"#t="+enc)}catch(e){}}
-else if(a==="importTheme"){const inp=document.createElement("input");inp.type="file";inp.accept="application/json,.json";inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{Object.assign(T,JSON.parse(rd.result));if(COARSE)T.drag=0;saveT();refreshAll();toast(t('import')+" ✓","ok")}catch(e){toast(t('imgBad'),"bad")}};rd.readAsText(f)};inp.click()}
+else if(a==="importTheme"){const inp=document.createElement("input");inp.type="file";inp.accept="application/json,.json";inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(o&&typeof o==="object"){delete o.__proto__;delete o.constructor;delete o.prototype;Object.keys(o).forEach(kk=>{if(kk in TDEF)T[kk]=o[kk]})}if(COARSE)T.drag=0;saveT();refreshAll();toast(t('import')+" ✓","ok")}catch(e){toast(t('imgBad'),"bad")}};rd.readAsText(f)};inp.click()}
 else if(a==="resetTheme"){const old=Object.assign({},T);Object.assign(T,TDEF);if(COARSE)T.drag=0;saveT();refreshAll();toast(t('reset'),"warn",()=>{Object.assign(T,old);saveT();refreshAll()})}
 else if(a==="anCur")analyzeCurrent();
 else if(a==="anPgn")analyzePGN();
-else if(a==="anExport"){if(!AN.rows.length){toast(t('noGame'),"warn");return}copy(pgnOf(AN.rows.map(r=>r.san),"*","White","Black"))}
+else if(a==="anExport"){if(!AN.rows.length){toast(t('noReview'),"warn");return}copy(pgnOf(AN.rows.map(r=>r.san),"*",AN.names.w||"White",AN.names.b||"Black"))}
 else if(a==="onav")oNav(b.dataset.d);
 else if(a==="ostep"){oStep=+v;renderOpening();sfx("ui")}
 else if(a==="oflip"){oFlip=!oFlip;renderOpening();sfx("ui")}
@@ -1813,19 +1956,17 @@ $("ldSort").value="blitz";
 $("rowSide").style.display=S.mode==="bot"?"":"none";
 $("btnSound").innerHTML='<svg class="ico"><use href="#i-'+(T.sound?'snd':'mute')+'"/></svg>';$("btnSound").classList.toggle("live",!!T.sound);
 document.querySelectorAll('[data-act="th"]').forEach(b=>{const k=b.dataset.k;b.classList.toggle("on",k==='drag'?!!T.drag&&!COARSE:!!T[k])});
-renderLegend();renderPult();renderOpenings();renderGames();renderLeaders();renderBots();renderProfile();renderHome();renderAnBoard();renderAnPlayBtn();
+renderLegend();renderPult();renderOpenings();renderGames();renderLeaders();renderBots();renderProfile();renderHome();renderAnBoard();renderAnPlayBtn();renderReview();renderAnalysis();
 refreshLegal();fitBoard();renderBoard();renderOpening();setStatus(t('yourTurn'),"play");paintAva($("btnAva"),me());
 (function(){const m=me();if(m&&m.img)AVA_REG[m.id]=m.img;accounts().forEach(a=>{const s=avaStore(a.id)||a.img;if(s)AVA_REG[a.id]=s})})();
 pushMatchState();
-loadBook().then(s=>{renderBoard();renderPult();if(!s.pos)toast(t('bookMissing'),"warn")});
+loadBook().then(s=>{renderBoard();renderPult()});
 srvLeaders().then(()=>{renderLeaders();if(curScreen==="engine")renderEngine()});
 verifyOwner();
 let lastTok=srvToken();
-setInterval(()=>{const tk=srvToken();if(tk!==lastTok){lastTok=tk;verifyOwner()}
-dedupeAccounts();
-const b=$("btnFindGame");if(b&&b.disabled&&curScreen==="online")b.disabled=false},4000);
+setInterval(()=>{const tk=srvToken();if(tk!==lastTok){lastTok=tk;verifyOwner()}dedupeAccounts()},6000);
 showDisclaimer();window.addEventListener("beforeunload",()=>{hideResign();saveLive()});
 </script>
-<script src="mp.js?v=36"></script>
+<script src="mp.js?v=37"></script>
 </body>
 </html>
